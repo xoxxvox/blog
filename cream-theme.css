@@ -2038,3 +2038,25 @@ body {
     transition-timing-function: var(--ease-drag);
   }
 }
+
+
+/* === Umbra-Blog Page Width Alignment === */
+:root {
+  --grid-max-width: 1504px;
+  --grid-margin: 32px;
+}
+.page-shell {
+  max-width: 1504px;
+}
+@media (min-width: 1025px) {
+  .main-grid {
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+@media (max-width: 1024px) {
+  :root { --grid-margin: 20px; }
+}
+@media (max-width: 768px) {
+  :root { --grid-margin: 14px; }
+}
