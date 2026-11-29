@@ -3125,14 +3125,55 @@ body.is-auth-gate {
 #authModalBackdrop.is-gate-page {
   z-index: 95;
   background-color: var(--bg-page);
-  background-image: linear-gradient(to right, var(--hairline) 1px, transparent 1px);
-  background-size: calc(min(1504px, 100vw) / 12) 100%;
-  background-position: center top;
+  background-image: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
 #authModalBackdrop.is-gate-page #authModalClose {
   display: none;
+}
+
+/* === 后台可控顶部公告栏 === */
+.site-announcement-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  margin-bottom: 12px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--hairline-strong);
+  border-left: 3px solid var(--accent);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+.site-announcement-bar[hidden] {
+  display: none;
+}
+.site-announcement-badge {
+  flex: none;
+  padding: 2px 6px;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.site-announcement-text {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-secondary);
+}
+.site-announcement-link {
+  flex: none;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-announcement-link:hover {
+  text-decoration: underline;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -252,7 +252,12 @@ export async function githubGetFile(env, filePath) {
   const encodedPath = filePath.split("/").map(encodeURIComponent).join("/");
   const res = await githubFetch(
     env,
-    `/repos/${env.GITHUB_OWNER}/${env.GITHUB_REPO}/contents/${encodedPath}?ref=${encodeURIComponent(branch)}`
+    `/repos/${env.GITHUB_OWNER}/${env.GITHUB_REPO}/contents/${encodedPath}?ref=${encodeURIComponent(branch)}`,
+    {
+      cache: "no-store",
+      cf: { cacheTtl: 0, cacheEverything: false },
+      headers: { "Cache-Control": "no-cache" },
+    }
   );
   if (res.status === 404) return null;
   if (!res.ok) {

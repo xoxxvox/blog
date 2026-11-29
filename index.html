@@ -3119,7 +3119,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="./cream-theme.css?v=swiss-grid5" />
+  <link rel="stylesheet" href="./cream-theme.css?v=swiss-grid7" />
 </head>
 <body>
   <canvas id="appleMeshCanvas" aria-hidden="true"></canvas>
@@ -3140,6 +3140,11 @@
   </div>
 
   <div class="page-shell is-expand-prep" id="top">
+    <div class="site-announcement-bar" id="siteAnnouncementBar" role="region" aria-label="站点公告" hidden>
+      <span class="site-announcement-badge">NOTICE</span>
+      <span class="site-announcement-text" id="siteAnnouncementText"></span>
+      <a class="site-announcement-link" id="siteAnnouncementLink" target="_blank" rel="noopener noreferrer" hidden>查看详情 ↗</a>
+    </div>
     <header class="top-bar">
       <div class="brand" id="brandBtn" tabindex="0" role="button" aria-label="返回首页">
         <div class="brand-icon">
@@ -3322,6 +3327,7 @@
                 <img id="profileAvatarImg" src="./assets/site-logo.png" alt="XXOXOVX 头像" onerror="this.onerror=null;this.src='./assets/site-logo.png';" />
               </div>
               <div class="profile-name" id="profileNameEl">XXOXOVX</div>
+              <div class="profile-tags" id="profileTagsEl" hidden></div>
             </div>
             <figure class="profile-photo-frame" id="profilePhotoFrame">
               <img id="profilePhotoImg" alt="个人照片" loading="lazy" />
@@ -3839,7 +3845,7 @@
       <div class="auth-split-shell">
         <aside class="auth-split-showcase" aria-label="博客刊物导览">
           <div class="auth-split-top tabular">
-            <span class="auth-split-brand"><i aria-hidden="true"></i><span>XXOXOVX // BLOG</span></span>
+            <span class="auth-split-brand"><i aria-hidden="true"></i><span id="authSplitBrandTitle">XXOXOVX // BLOG</span></span>
             <span>NO. 01 / 2026</span>
           </div>
           <figure class="auth-split-figure" aria-hidden="true">
@@ -4798,7 +4804,8 @@
       document.getElementById("profileNameEl").textContent = profile.profileName || "";
       const tagsEl = document.getElementById("profileTagsEl");
       if (tagsEl) {
-        const tags = Array.isArray(profile.tags) ? profile.tags : [];
+        const tags = Array.isArray(profile.tags) ? profile.tags.filter(Boolean) : [];
+        tagsEl.hidden = tags.length === 0;
         tagsEl.innerHTML = tags.map((t) => `<span class="profile-tag">${escapeHtml(t)}</span>`).join("");
       }
       const baseRows = [
@@ -4815,8 +4822,51 @@
       }
     }
 
+    let appliedCustomHeadHtml = "";
+    function upsertMetaTag(attrName, attrValue, content) {
+      const selector = `meta[${attrName}="${attrValue}"]`;
+      let el = document.head.querySelector(selector);
+      if (!content) {
+        if (el) el.remove();
+        return;
+      }
+      if (!el) {
+        el = document.createElement("meta");
+        el.setAttribute(attrName, attrValue);
+        document.head.appendChild(el);
+      }
+      el.setAttribute("content", content);
+    }
+
+    function applyCustomHeadHtml(rawHtml) {
+      const nextHtml = String(rawHtml || "").trim();
+      if (nextHtml === appliedCustomHeadHtml) return;
+      appliedCustomHeadHtml = nextHtml;
+      document.head.querySelectorAll("[data-admin-custom-head='1']").forEach((node) => node.remove());
+      if (!nextHtml) return;
+      try {
+        const tpl = document.createElement("template");
+        tpl.innerHTML = nextHtml;
+        Array.from(tpl.content.childNodes).forEach((node) => {
+          if (node.nodeType !== Node.ELEMENT_NODE) return;
+          if (node.tagName === "SCRIPT") {
+            const s = document.createElement("script");
+            Array.from(node.attributes).forEach((a) => s.setAttribute(a.name, a.value));
+            s.textContent = node.textContent;
+            s.setAttribute("data-admin-custom-head", "1");
+            document.head.appendChild(s);
+          } else {
+            const clone = node.cloneNode(true);
+            clone.setAttribute("data-admin-custom-head", "1");
+            document.head.appendChild(clone);
+          }
+        });
+      } catch {}
+    }
+
     // Profile rendering
     function applyProfile(profile, isSiteDefault = false) {
+      if (!profile) return;
       if (profile.siteLogo) {
         const logoEl = document.getElementById("brandLogoImg");
         if (logoEl) {
@@ -4829,13 +4879,13 @@
         }
         if (typeof updateFaviconForTheme === "function") updateFaviconForTheme();
       }
-      if (!profile) return;
       if (profile.sitePalette) {
         const remotePal = normalizePalette(profile.sitePalette);
+        const remoteToken = `${remotePal}:${profile.sitePaletteUpdatedAt || ""}`;
         const lastSeen = localStorage.getItem("xxoxovx-site-palette-seen");
         const manual = localStorage.getItem("xxoxovx-palette-manual") === "1";
-        if (remotePal !== lastSeen || !manual) {
-          localStorage.setItem("xxoxovx-site-palette-seen", remotePal);
+        if (remoteToken !== lastSeen || !manual) {
+          localStorage.setItem("xxoxovx-site-palette-seen", remoteToken);
           localStorage.removeItem("xxoxovx-palette-manual");
           applyPalette(remotePal);
         }
@@ -4848,6 +4898,8 @@
       const normalizedSiteTitle = !profile.siteTitle || profile.siteTitle === "XXOXOVX · Blog" ? "XXOXOVX  ·  BLOG" : profile.siteTitle;
       document.title = normalizedSiteTitle;
       document.getElementById("brandTitleEl").textContent = normalizedSiteTitle;
+      const authSplitBrandEl = document.getElementById("authSplitBrandTitle");
+      if (authSplitBrandEl) authSplitBrandEl.textContent = normalizedSiteTitle;
       document.getElementById("brandSubEl").textContent = profile.siteSub || "";
       document.getElementById("heroKickerText").textContent = profile.heroKicker || "";
       document.getElementById("heroTitleEl").textContent = profile.heroTitle || "";
@@ -4856,10 +4908,48 @@
       const ftDesc = document.getElementById("footerDescEl");
       const ftBadge = document.getElementById("footerBadgeEl");
       const ftCopy = document.getElementById("footerCopyrightEl");
-      if (ftTitle && profile.footerTitle) ftTitle.textContent = profile.footerTitle;
-      if (ftDesc && profile.footerDesc) ftDesc.textContent = profile.footerDesc;
-      if (ftBadge && profile.footerBadge) ftBadge.textContent = profile.footerBadge;
-      if (ftCopy && profile.footerCopyright) ftCopy.textContent = profile.footerCopyright;
+      if (ftTitle && profile.footerTitle !== undefined) ftTitle.textContent = profile.footerTitle;
+      if (ftDesc && profile.footerDesc !== undefined) ftDesc.textContent = profile.footerDesc;
+      if (ftBadge && profile.footerBadge !== undefined) ftBadge.textContent = profile.footerBadge;
+      if (ftCopy && profile.footerCopyright !== undefined) ftCopy.textContent = profile.footerCopyright;
+
+      // 顶部公告栏
+      const annBar = document.getElementById("siteAnnouncementBar");
+      const annText = document.getElementById("siteAnnouncementText");
+      const annLink = document.getElementById("siteAnnouncementLink");
+      if (annBar && annText) {
+        const text = String(profile.announcementText || "").trim();
+        const enabled = Boolean(profile.announcementEnabled) && Boolean(text);
+        annBar.hidden = !enabled;
+        annText.textContent = text;
+        if (annLink) {
+          const href = safeUrl(profile.announcementLink || "");
+          annLink.hidden = !href;
+          if (href) annLink.href = href;
+          else annLink.removeAttribute("href");
+        }
+      }
+
+      // SEO / OG / 搜索引擎收录 / 自定义 Head
+      upsertMetaTag("property", "og:title", normalizedSiteTitle);
+      if (profile.seoDescription !== undefined) {
+        const desc = String(profile.seoDescription || "").trim() || String(profile.heroSub || "").trim();
+        upsertMetaTag("name", "description", desc);
+        upsertMetaTag("property", "og:description", desc);
+      }
+      if (profile.seoKeywords !== undefined) {
+        upsertMetaTag("name", "keywords", String(profile.seoKeywords || "").trim());
+      }
+      if (profile.ogImage !== undefined) {
+        upsertMetaTag("property", "og:image", String(profile.ogImage || "").trim());
+      }
+      if (profile.allowIndexing !== undefined) {
+        upsertMetaTag("name", "robots", profile.allowIndexing === false ? "noindex, nofollow" : "index, follow");
+      }
+      if (profile.customHeadHtml !== undefined) {
+        applyCustomHeadHtml(profile.customHeadHtml);
+      }
+
       const rows = Math.min(12, Math.max(1, Math.round(Number(profile.homeCardRows) || 4)));
       PAGE_SIZE = rows * 2;
       document.documentElement.style.setProperty("--home-card-rows", rows);
