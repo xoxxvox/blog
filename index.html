@@ -6268,8 +6268,12 @@ async function fetchCurrentUser() {
         pageShell.inert = false;
         pageShell.classList.remove("is-expand-prep");
       }
-      requestAnimationFrame(() => moveCatIndicator(document.querySelector(".cat-pill.is-active")));
-      document.getElementById("mainContent")?.focus?.();
+      window.scrollTo({ top: 0, behavior: "instant" });
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, behavior: "instant" });
+        moveCatIndicator(document.querySelector(".cat-pill.is-active"));
+        if (typeof window.__bsSyncParallax === "function") window.__bsSyncParallax();
+      });
     }
     document.getElementById("authGuestBrowseBtn")?.addEventListener("click", () => {
       try { sessionStorage.setItem("xxoxovx_guest_gate_passed", "1"); } catch {}
@@ -6311,7 +6315,7 @@ async function fetchCurrentUser() {
       authModalBackdrop.setAttribute("aria-hidden", "true");
       const pageShell = document.getElementById("top");
       if (pageShell) pageShell.inert = false;
-      lastAuthTriggerEl?.focus?.();
+      lastAuthTriggerEl?.focus?.({ preventScroll: true });
       lastAuthTriggerEl = null;
     }
 
