@@ -3118,6 +3118,23 @@ html[data-theme="dark"][data-palette="purple"] {
   }
 }
 
+/* === 全屏独立登录页模式（开屏撕裂后进入，登录成功后切入主页） === */
+body.is-auth-gate {
+  overflow: hidden;
+}
+#authModalBackdrop.is-gate-page {
+  z-index: 95;
+  background-color: var(--bg-page);
+  background-image: linear-gradient(to right, var(--hairline) 1px, transparent 1px);
+  background-size: calc(min(1504px, 100vw) / 12) 100%;
+  background-position: center top;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+#authModalBackdrop.is-gate-page #authModalClose {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tear-v1-splash .t1-half,
   .tear-v1-splash .wm-char,

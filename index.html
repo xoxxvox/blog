@@ -3119,7 +3119,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="./cream-theme.css?v=swiss-grid4" />
+  <link rel="stylesheet" href="./cream-theme.css?v=swiss-grid5" />
 </head>
 <body>
   <canvas id="appleMeshCanvas" aria-hidden="true"></canvas>
@@ -4648,10 +4648,40 @@
     applyThemeMode(localStorage.getItem("xxoxovx-theme") || "system");
     applyPalette(localStorage.getItem("xxoxovx-palette") || "vermilion");
 
+    let splashRevealed = false;
+    function revealPostSplashView() {
+      splashRevealed = true;
+      const pageShell = document.getElementById("top");
+      const isLoggedIn = typeof currentUser !== "undefined" && Boolean(currentUser);
+      if (isLoggedIn) {
+        document.body.classList.remove("is-auth-gate");
+        const backdrop = document.getElementById("authModalBackdrop");
+        if (backdrop) {
+          backdrop.classList.remove("is-gate-page", "is-open");
+          backdrop.setAttribute("aria-hidden", "true");
+        }
+        if (pageShell) pageShell.classList.remove("is-expand-prep");
+      } else {
+        document.body.classList.add("is-auth-gate");
+        if (pageShell) pageShell.classList.add("is-expand-prep");
+        if (typeof enterAuthGatePage === "function") {
+          enterAuthGatePage();
+        } else {
+          const backdrop = document.getElementById("authModalBackdrop");
+          if (backdrop) {
+            backdrop.classList.add("is-gate-page", "is-open");
+            backdrop.setAttribute("aria-hidden", "false");
+          }
+        }
+      }
+    }
+
     (function initIntroSplash() {
       const splash = document.getElementById("introSplash");
-      const pageShell = document.getElementById("top");
-      if (!splash) return;
+      if (!splash) {
+        revealPostSplashView();
+        return;
+      }
       const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const timers = [];
       let closed = false;
@@ -4688,7 +4718,7 @@
         document.removeEventListener("keydown", onEscSkip);
         splash.setAttribute("data-phase", "tear");
         splash.classList.add("is-done");
-        if (pageShell) pageShell.classList.remove("is-expand-prep");
+        revealPostSplashView();
         setTimeout(() => { splash.style.display = "none"; }, reduced || instant ? 240 : 620);
       }
 
@@ -4705,7 +4735,7 @@
       timers.push(setTimeout(() => splash.setAttribute("data-phase", "badge"), 960));
       timers.push(setTimeout(() => splash.setAttribute("data-phase", "crack"), 1760));
       timers.push(setTimeout(() => splash.setAttribute("data-phase", "tear"), 2340));
-      timers.push(setTimeout(() => { if (pageShell) pageShell.classList.remove("is-expand-prep"); }, 2580));
+      timers.push(setTimeout(() => { revealPostSplashView(); }, 2580));
       timers.push(setTimeout(() => {
         splash.classList.add("is-done");
         document.removeEventListener("keydown", onEscSkip);
@@ -5570,6 +5600,7 @@ async function fetchCurrentUser() {
           if (saved) {
             currentUser = JSON.parse(saved);
             syncAuthUI();
+            if (splashRevealed && currentUser) unlockAuthGateToHome();
             return;
           }
         } catch {}
@@ -5580,6 +5611,7 @@ async function fetchCurrentUser() {
         const data = await res.json();
         currentUser = data.user || null;
         syncAuthUI();
+        if (splashRevealed && currentUser) unlockAuthGateToHome();
       } catch {}
     }
 
@@ -5815,6 +5847,28 @@ authError.textContent = "";
       setRobotState("", isReg ? "欢迎新朋友！请填写注册信息并验证邮箱。" : "哔哔，是谁在那里？");
     }
 
+    function enterAuthGatePage() {
+      const pageShell = document.getElementById("top");
+      document.body.classList.add("is-auth-gate");
+      if (pageShell) pageShell.classList.add("is-expand-prep");
+      setAppearanceOpen(false);
+      setAccountMenuOpen(false);
+      authError.textContent = "";
+      clearAllAuthFieldErrors();
+      updatePasswordStrengthUI();
+      syncAuthUI();
+      authModalBackdrop.classList.add("is-gate-page", "is-open");
+      authModalBackdrop.setAttribute("aria-hidden", "false");
+    }
+
+    function unlockAuthGateToHome() {
+      const pageShell = document.getElementById("top");
+      document.body.classList.remove("is-auth-gate");
+      authModalBackdrop.classList.remove("is-gate-page", "is-open");
+      authModalBackdrop.setAttribute("aria-hidden", "true");
+      if (pageShell) pageShell.classList.remove("is-expand-prep");
+    }
+
     function openAuthModal(initialTab = "account") {
       setAppearanceOpen(false);
       setAccountMenuOpen(false);
@@ -5826,13 +5880,14 @@ authError.textContent = "";
       clearAllAuthFieldErrors();
       updatePasswordStrengthUI();
       setRobotState("", authMode === "register" ? "欢迎新朋友！请填写注册信息。" : "哔哔，是谁在那里？");
-syncAuthUI();
+      syncAuthUI();
       authModalBackdrop.classList.add("is-open");
       authModalBackdrop.setAttribute("aria-hidden", "false");
     }
 
-    function closeAuthModal() {
-      authModalBackdrop.classList.remove("is-open");
+    function closeAuthModal(force = false) {
+      if (!force && !currentUser && authModalBackdrop.classList.contains("is-gate-page")) return;
+      authModalBackdrop.classList.remove("is-open", "is-gate-page");
       authModalBackdrop.setAttribute("aria-hidden", "true");
     }
 
@@ -6028,7 +6083,7 @@ syncAuthUI();
         try { sessionStorage.setItem(LOCAL_ADMIN_KEY, JSON.stringify(currentUser)); } catch {}
         recordAccountHistory(currentUser);
         syncTopAuthBar();
-        closeAuthModal();
+        unlockAuthGateToHome();
         setTimeout(() => { authForm.reset(); syncAuthUI(); }, 230);
         showToast(isDemoAdmin ? "已登录本地预览管理员账号" : "已登录本地预览登录用户账号");
         return;
@@ -6046,7 +6101,7 @@ syncAuthUI();
         currentUser = data.user;
         recordAccountHistory(currentUser);
         syncTopAuthBar();
-        closeAuthModal();
+        unlockAuthGateToHome();
         setTimeout(() => { authForm.reset(); syncAuthUI(); }, 230);
         showToast(authMode === "register" ? `欢迎加入，${currentUser.username}` : `欢迎回来，${currentUser.username}`);
         if (state.currentPostId) loadComments(state.currentPostId);
@@ -6160,13 +6215,9 @@ syncAuthUI();
       try { await fetch("/api/auth", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "logout" }) }); } catch {}
       currentUser = null;
       syncTopAuthBar();
-      closeAuthModal();
       closeConsolePage();
-      setTimeout(() => {
-        switchAuthMode("login");
-        syncAuthUI();
-        if (reopenLogin) openAuthModal();
-      }, 230);
+      switchAuthMode("login");
+      enterAuthGatePage();
       showToast(reopenLogin ? "已退出当前账号，请登录" : "已退出登录");
       if (state.currentPostId) loadComments(state.currentPostId);
     }
