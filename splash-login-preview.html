@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-palette="vermilion" data-speed="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>XXOXOVX · BLOG — 撕裂式开屏与登录页动效预览</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700;800;900&display=swap" />
+  <style>
+    :root {
+      --font-sans: "Helvetica Neue", Helvetica, "Public Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+      --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+      --motion-fast: 150ms;
+      --motion-enter: 220ms;
+      --motion-exit: 170ms;
+      --speed: 1;
+      --radius: 2px;
+      --toolbar-h: 52px;
+    }
+
+    html[data-speed="0.5"] { --speed: 2; }
+    html[data-speed="0.25"] { --speed: 4; }
+
+    /* 01 瑞士朱红 */
+    html, html[data-palette="vermilion"] {
+      --bg-page: #fafafa; --bg-card: #ffffff; --bg-subcard: #f1f2f4; --bg-hover: #e9ebee;
+      --text-primary: #09090b; --text-secondary: #3f3f46; --text-muted: #52525b;
+      --line-strong: #18181b; --hairline: #e4e4e7; --hairline-strong: #d4d4d8;
+      --accent: #c9321b; --accent-soft: rgba(201, 50, 27, 0.08); --accent-contrast: #ffffff;
+      --panel-inv-bg: #0c0c0e; --panel-inv-fg: #f4f4f5; --panel-inv-muted: #a1a1aa; --panel-inv-line: #27272a;
+    }
+    html[data-theme="dark"], html[data-theme="dark"][data-palette="vermilion"] {
+      --bg-page: #0e0e10; --bg-card: #161619; --bg-subcard: #1e1e22; --bg-hover: #27272d;
+      --text-primary: #f4f4f5; --text-secondary: #c4c4cc; --text-muted: #9a9aa6;
+      --line-strong: #e4e4e7; --hairline: #2a2a30; --hairline-strong: #3f3f46;
+      --accent: #f87171; --accent-soft: rgba(248, 113, 113, 0.14); --accent-contrast: #1b0909;
+      --panel-inv-bg: #09090b; --panel-inv-fg: #f4f4f5; --panel-inv-muted: #9a9aa6; --panel-inv-line: #27272e;
+    }
+
+    /* 02 普鲁士蓝 */
+    html[data-palette="prussian"] {
+      --bg-page: #f6f8fa; --bg-card: #ffffff; --bg-subcard: #eaeff5; --bg-hover: #dfe6ef;
+      --text-primary: #0f172a; --text-secondary: #334155; --text-muted: #52627a;
+      --line-strong: #0f172a; --hairline: #dce3ec; --hairline-strong: #c6d1df;
+      --accent: #1d4ed8; --accent-soft: rgba(29, 78, 216, 0.09); --accent-contrast: #ffffff;
+      --panel-inv-bg: #0b1120; --panel-inv-fg: #eef2f8; --panel-inv-muted: #94a3b8; --panel-inv-line: #1e293b;
+    }
+    html[data-theme="dark"][data-palette="prussian"] {
+      --bg-page: #0b0f17; --bg-card: #131a26; --bg-subcard: #1b2434; --bg-hover: #243045;
+      --text-primary: #eef2f8; --text-secondary: #b8c4d9; --text-muted: #8b9bb4;
+      --line-strong: #dce4f2; --hairline: #243044; --hairline-strong: #334460;
+      --accent: #60a5fa; --accent-soft: rgba(96, 165, 250, 0.14); --accent-contrast: #081426;
+      --panel-inv-bg: #070b12; --panel-inv-fg: #eef2f8; --panel-inv-muted: #8b9bb4; --panel-inv-line: #243044;
+    }
+
+    /* 03 松烟墨绿 */
+    html[data-palette="pine"] {
+      --bg-page: #f5f6f4; --bg-card: #fbfcfa; --bg-subcard: #eaede8; --bg-hover: #dfe4dc;
+      --text-primary: #141c18; --text-secondary: #39463f; --text-muted: #55645c;
+      --line-strong: #141c18; --hairline: #dce1da; --hairline-strong: #c6cfc3;
+      --accent: #1b5e43; --accent-soft: rgba(27, 94, 67, 0.09); --accent-contrast: #ffffff;
+      --panel-inv-bg: #0f1613; --panel-inv-fg: #edf2ef; --panel-inv-muted: #97a89e; --panel-inv-line: #24312b;
+    }
+    html[data-theme="dark"][data-palette="pine"] {
+      --bg-page: #0d1210; --bg-card: #141c19; --bg-subcard: #1c2622; --bg-hover: #25332d;
+      --text-primary: #edf2ef; --text-secondary: #b6c4bc; --text-muted: #8b9c92;
+      --line-strong: #dce5df; --hairline: #24312b; --hairline-strong: #34473e;
+      --accent: #52b788; --accent-soft: rgba(82, 183, 136, 0.14); --accent-contrast: #071b12;
+      --panel-inv-bg: #090d0b; --panel-inv-fg: #edf2ef; --panel-inv-muted: #8b9c92; --panel-inv-line: #24312b;
+    }
+
+    /* 04 焦糖赤陶 */
+    html[data-palette="terracotta"] {
+      --bg-page: #f7f4ef; --bg-card: #fdfcfa; --bg-subcard: #eee8df; --bg-hover: #e5ddd1;
+      --text-primary: #1f1b18; --text-secondary: #4a423b; --text-muted: #665c53;
+      --line-strong: #1f1b18; --hairline: #e2dad0; --hairline-strong: #cfc4b6;
+      --accent: #9a4a24; --accent-soft: rgba(154, 74, 36, 0.09); --accent-contrast: #ffffff;
+      --panel-inv-bg: #171310; --panel-inv-fg: #f0ebe4; --panel-inv-muted: #a69c90; --panel-inv-line: #332d28;
+    }
+    html[data-theme="dark"][data-palette="terracotta"] {
+      --bg-page: #141210; --bg-card: #1c1916; --bg-subcard: #26221e; --bg-hover: #302b26;
+      --text-primary: #f0ebe4; --text-secondary: #bfb6aa; --text-muted: #988e82;
+      --line-strong: #e6dfd5; --hairline: #2e2924; --hairline-strong: #433c35;
+      --accent: #dc8d5c; --accent-soft: rgba(220, 141, 92, 0.15); --accent-contrast: #1e1108;
+      --panel-inv-bg: #0f0d0b; --panel-inv-fg: #f0ebe4; --panel-inv-muted: #988e82; --panel-inv-line: #2e2924;
+    }
+
+    /* 05 勃艮第红 */
+    html[data-palette="burgundy"] {
+      --bg-page: #f8f6f5; --bg-card: #ffffff; --bg-subcard: #efeae9; --bg-hover: #e5dedd;
+      --text-primary: #1a1416; --text-secondary: #473a3e; --text-muted: #66565b;
+      --line-strong: #1a1416; --hairline: #e4dcde; --hairline-strong: #cfc2c6;
+      --accent: #881d36; --accent-soft: rgba(136, 29, 54, 0.09); --accent-contrast: #ffffff;
+      --panel-inv-bg: #140f11; --panel-inv-fg: #f5eff2; --panel-inv-muted: #a8969e; --panel-inv-line: #30252a;
+    }
+    html[data-theme="dark"][data-palette="burgundy"] {
+      --bg-page: #110e10; --bg-card: #1a1518; --bg-subcard: #241d21; --bg-hover: #2f262b;
+      --text-primary: #f5eff2; --text-secondary: #c7b8bf; --text-muted: #9d8c94;
+      --line-strong: #ebe0e5; --hairline: #2e2429; --hairline-strong: #44363d;
+      --accent: #e3748d; --accent-soft: rgba(227, 116, 141, 0.15); --accent-contrast: #22080e;
+      --panel-inv-bg: #0c090b; --panel-inv-fg: #f5eff2; --panel-inv-muted: #9d8c94; --panel-inv-line: #2e2429;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      background-color: var(--bg-page); color: var(--text-primary);
+      font-family: var(--font-sans); font-size: 14px; line-height: 1.5;
+      font-variant-numeric: tabular-nums lining-nums;
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .mono { font-family: var(--font-mono); }
+    .tabular { font-variant-numeric: tabular-nums lining-nums; }
+
+    /* Control Bar */
+    .preview-bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+      min-height: var(--toolbar-h); padding: 8px 18px;
+      background-color: var(--bg-card); border-bottom: 2px solid var(--line-strong);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .pb-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pb-label {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-right: 4px;
+    }
+    .pb-btn {
+      height: 30px; padding: 0 11px; border-radius: var(--radius);
+      border: 1px solid var(--hairline-strong); background: transparent;
+      color: var(--text-secondary); font-size: 12px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: background-color var(--motion-fast) ease, border-color var(--motion-fast) ease, color var(--motion-fast) ease, transform 130ms var(--ease-out);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .pb-btn:hover { border-color: var(--line-strong); color: var(--text-primary); }
+    }
+    .pb-btn:active { transform: scale(0.97); }
+    .pb-btn.is-active { background-color: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+    .pb-btn.is-replay { border-color: var(--line-strong); color: var(--text-primary); }
+    .pb-timer {
+      font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
+      color: var(--accent); background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+      border-radius: var(--radius); padding: 4px 8px; min-width: 74px; text-align: center;
+    }
+    .pb-sep { width: 1px; height: 18px; background-color: var(--hairline-strong); margin: 0 2px; }
+    .pb-swatch {
+      width: 18px; height: 18px; border-radius: var(--radius); border: 1.5px solid transparent; padding: 0;
+      transition: transform 130ms var(--ease-out), border-color 140ms ease;
+    }
+    .pb-swatch.is-active { border-color: var(--line-strong); outline: 1px solid var(--bg-card); outline-offset: -3px; }
+    .pb-swatch:active { transform: scale(0.92); }
+    .sw-vermilion { background: #c9321b; }
+    .sw-prussian { background: #1d4ed8; }
+    .sw-pine { background: #1b5e43; }
+    .sw-terracotta { background: #9a4a24; }
+    .sw-burgundy { background: #881d36; }
+
+    /* Stage & Swiss Grid */
+    .stage {
+      position: relative; height: calc(100dvh - var(--toolbar-h));
+      min-height: 580px; margin-top: var(--toolbar-h); overflow: hidden;
+    }
+    .swiss-bg-grid {
+      position: absolute; inset: 0; max-width: 1504px; margin-inline: auto; padding-inline: 32px;
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px;
+      pointer-events: none; opacity: 0.42; z-index: 0;
+    }
+    .swiss-bg-grid > span { border-left: 1px solid var(--hairline); border-right: 1px solid var(--hairline); height: 100%; }
+
+    .variant-view {
+      position: absolute; inset: 0; z-index: 1; display: none;
+      align-items: center; justify-content: center;
+      padding: clamp(18px, 3.5vw, 40px); overflow: hidden;
+    }
+    .variant-view.is-active { display: flex; }
+
+    /* Shared Auth Form */
+    .form-slot { display: flex; flex-direction: column; gap: 16px; }
+    .auth-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 3px;
+      border-radius: var(--radius); background-color: var(--bg-subcard); border: 1px solid var(--hairline);
+    }
+    .auth-tab {
+      height: 32px; border: 1px solid transparent; border-radius: var(--radius);
+      background: transparent; color: var(--text-secondary); font-size: 13px; font-weight: 600;
+      transition: background-color var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out), transform 130ms var(--ease-out);
+    }
+    .auth-tab:active { transform: scale(0.97); }
+    .auth-tab.is-active { background-color: var(--bg-card); border-color: var(--hairline-strong); color: var(--text-primary); }
+
+    .auth-form { display: flex; flex-direction: column; gap: 12px; }
+    .auth-field { display: flex; flex-direction: column; gap: 5px; }
+    .auth-field[hidden] { display: none; }
+    .auth-label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .auth-field label { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+    .auth-input-wrap { position: relative; display: flex; align-items: center; }
+    .auth-input {
+      width: 100%; height: 40px; padding: 0 12px; border-radius: var(--radius);
+      border: 1px solid var(--hairline-strong); background-color: var(--bg-page);
+      color: var(--text-primary); font-size: 13.5px;
+      transition: border-color var(--motion-fast) var(--ease-out), background-color var(--motion-fast) var(--ease-out);
+    }
+    .auth-input-wrap .auth-input { padding-right: 40px; }
+    .auth-input::placeholder { color: var(--text-muted); opacity: 0.72; }
+    @media (hover: hover) and (pointer: fine) {
+      .auth-input:hover { border-color: var(--text-muted); }
+    }
+    .auth-input:focus { outline: none; border-color: var(--line-strong); background-color: var(--bg-card); }
+
+    .pwd-toggle {
+      position: absolute; right: 5px; width: 30px; height: 30px; border: 0; border-radius: var(--radius);
+      background: transparent; color: var(--text-muted); display: inline-grid; place-items: center;
+      transition: color var(--motion-fast) ease, background-color var(--motion-fast) ease, transform 130ms var(--ease-out);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .pwd-toggle:hover { color: var(--text-primary); background-color: var(--bg-subcard); }
+    }
+    .pwd-toggle:active { transform: scale(0.95); }
+
+    .inline-code-row { display: flex; gap: 8px; }
+    .inline-code-row .auth-input { flex: 1; min-width: 0; }
+    .btn-secondary {
+      height: 40px; padding: 0 13px; border-radius: var(--radius);
+      border: 1px solid var(--hairline-strong); background: transparent;
+      color: var(--text-primary); font-size: 12.5px; font-weight: 600; white-space: nowrap;
+      transition: border-color var(--motion-fast) ease, color var(--motion-fast) ease, transform 130ms var(--ease-out);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .btn-secondary:hover { border-color: var(--line-strong); color: var(--accent); }
+    }
+    .btn-secondary:active { transform: scale(0.97); }
+
+    .btn-primary {
+      width: 100%; height: 42px; border-radius: var(--radius);
+      border: 1px solid var(--accent); background-color: var(--accent); color: var(--accent-contrast);
+      font-size: 13.5px; font-weight: 600; letter-spacing: 0.02em;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: filter var(--motion-fast) ease, transform 130ms var(--ease-out);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover { filter: brightness(0.94); }
+    }
+    .btn-primary:active { transform: scale(0.97); }
+
+    .link-btn {
+      border: 0; background: transparent; padding: 0; color: var(--accent);
+      font-size: 12px; font-weight: 600; transition: opacity var(--motion-fast) ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .link-btn:hover { opacity: 0.78; }
+    }
+
+    .auth-foot-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-top: 12px; border-top: 1px solid var(--hairline); font-size: 12px; color: var(--text-muted);
+    }
+    .auth-status { min-height: 18px; font-family: var(--font-mono); font-size: 11.5px; color: var(--accent); }
+
+    .brand-mark-row { display: inline-flex; align-items: center; gap: 10px; }
+    .brand-logo-box {
+      width: 30px; height: 30px; padding: 2px; border: 1px solid var(--line-strong);
+      border-radius: var(--radius); background: var(--bg-card); overflow: hidden; flex-shrink: 0;
+    }
+    .brand-logo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* 45ms Stagger */
+    .stagger-item {
+      opacity: 0; transform: translate3d(0, 10px, 0);
+      transition: opacity calc(240ms * var(--speed)) var(--ease-out), transform calc(280ms * var(--speed)) var(--ease-out);
+    }
+    .is-revealed .stagger-item { opacity: 1; transform: translate3d(0, 0, 0); }
+    .is-revealed .s-1 { transition-delay: calc(0ms * var(--speed)); }
+    .is-revealed .s-2 { transition-delay: calc(45ms * var(--speed)); }
+    .is-revealed .s-3 { transition-delay: calc(90ms * var(--speed)); }
+    .is-revealed .s-4 { transition-delay: calc(135ms * var(--speed)); }
+    .is-revealed .s-5 { transition-delay: calc(180ms * var(--speed)); }
+    .is-revealed .s-6 { transition-delay: calc(225ms * var(--speed)); }
+
+    /* Shared Tear Overlay */
+    .tear-overlay { position: absolute; inset: 0; z-index: 20; cursor: pointer; overflow: hidden; }
+    .tear-overlay.is-done { pointer-events: none; }
+
+    .corner-tag {
+      position: absolute; font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 7px;
+      opacity: 0; transition: opacity calc(240ms * var(--speed)) var(--ease-out); pointer-events: none;
+    }
+    .corner-tag.tl { top: 24px; left: 28px; }
+    .corner-tag.tr { top: 24px; right: 28px; }
+    .corner-tag.bl { bottom: 24px; left: 28px; }
+    .corner-tag.br { bottom: 24px; right: 28px; }
+    .corner-dot { width: 7px; height: 7px; display: inline-block; background-color: var(--accent); }
+
+    .wordmark-row {
+      display: inline-flex; align-items: baseline; flex-wrap: nowrap; white-space: nowrap;
+      font-weight: 800; letter-spacing: -0.045em; line-height: 1;
+      transition: opacity calc(240ms * var(--speed)) var(--ease-out), transform calc(280ms * var(--speed)) var(--ease-in-out);
+    }
+    .wm-char-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.06em; }
+    .wm-char {
+      display: inline-block; transform: translate3d(0, 110%, 0); opacity: 0;
+      transition: transform calc(340ms * var(--speed)) var(--ease-out), opacity calc(220ms * var(--speed)) var(--ease-out);
+    }
+    .wm-space { display: inline-block; width: 0.3em; }
+
+    .hero-badge {
+      position: absolute; display: inline-flex; align-items: flex-start; justify-content: center;
+      line-height: 0.82; font-weight: 900; letter-spacing: -0.06em;
+      opacity: 0; transform: scale(1.06); user-select: none;
+      transition: opacity calc(280ms * var(--speed)) var(--ease-out), transform calc(380ms * var(--speed)) var(--ease-out);
+    }
+    .hero-badge-sup {
+      font-family: var(--font-mono); font-size: 0.28em; font-weight: 700;
+      letter-spacing: 0.02em; line-height: 1; margin-top: 0.14em; margin-left: 0.08em;
+    }
+
+    /* Centered Swiss Login Card (Variant 1 & 3) */
+    .swiss-login-card {
+      position: relative; z-index: 2; width: min(440px, 100%);
+      background-color: var(--bg-card); border: 1px solid var(--hairline);
+      border-top: 3px solid var(--line-strong); border-radius: var(--radius);
+      padding: 28px 28px 24px; display: flex; flex-direction: column; gap: 16px;
+      opacity: 0; transform: scale(0.95); pointer-events: none;
+      transition: opacity calc(280ms * var(--speed)) var(--ease-out), transform calc(360ms * var(--speed)) var(--ease-out);
+    }
+    .swiss-login-card.is-landed { opacity: 1; transform: scale(1); pointer-events: auto; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--hairline); }
+    .card-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+    .card-code {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em;
+      color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: var(--radius);
+    }
+
+    /* VARIANT 1 — 经典横向撕裂 (3.42s) */
+    .t1-half {
+      position: absolute; left: 0; right: 0; height: 50%; overflow: hidden;
+      background-color: var(--panel-inv-bg); color: var(--panel-inv-fg); will-change: transform;
+    }
+    .t1-half-top { top: 0; }
+    .t1-half-bot { top: 50%; }
+    .t1-mirror { position: absolute; left: 0; width: 100%; height: 200%; display: grid; place-items: center; }
+    .t1-half-top .t1-mirror { top: 0; }
+    .t1-half-bot .t1-mirror { top: -100%; }
+    .t1-mirror .corner-tag { color: var(--panel-inv-muted); }
+    .t1-mirror .wordmark-row { font-size: clamp(32px, 6.2vw, 84px); }
+    .t1-mirror .hero-badge { font-size: clamp(132px, 24vw, 290px); }
+    .t1-mirror .hero-badge-sup { color: var(--accent); }
+    .t1-seam-line {
+      position: absolute; left: 0; right: 0; height: 2px; background-color: var(--accent);
+      transform: scaleX(0); opacity: 0;
+      transition: transform calc(260ms * var(--speed)) var(--ease-out), opacity calc(180ms * var(--speed)) var(--ease-out);
+    }
+    .t1-half-top .t1-seam-line { bottom: 0; transform-origin: center; }
+    .t1-half-bot .t1-seam-line { top: 0; transform-origin: center; }
+
+    #v1Overlay[data-phase="wordmark"] .corner-tag,
+    #v1Overlay[data-phase="badge"] .corner-tag,
+    #v1Overlay[data-phase="crack"] .corner-tag { opacity: 1; }
+    #v1Overlay[data-phase="wordmark"] .wm-char { transform: translate3d(0, 0, 0); opacity: 1; }
+    #v1Overlay[data-phase="badge"] .wordmark-row,
+    #v1Overlay[data-phase="crack"] .wordmark-row,
+    #v1Overlay[data-phase="tear"] .wordmark-row { opacity: 0; transform: scale(0.92); }
+    #v1Overlay[data-phase="badge"] .hero-badge,
+    #v1Overlay[data-phase="crack"] .hero-badge,
+    #v1Overlay[data-phase="tear"] .hero-badge { opacity: 1; transform: scale(1); }
+    #v1Overlay[data-phase="crack"] .t1-half { transition: transform calc(320ms * var(--speed)) var(--ease-out); }
+    #v1Overlay[data-phase="crack"] .t1-half-top { transform: translate3d(0, -18px, 0); }
+    #v1Overlay[data-phase="crack"] .t1-half-bot { transform: translate3d(0, 18px, 0); }
+    #v1Overlay[data-phase="crack"] .t1-seam-line { transform: scaleX(1); opacity: 1; }
+    #v1Overlay[data-phase="tear"] .t1-half { transition: transform calc(580ms * var(--speed)) var(--ease-in-out); }
+    #v1Overlay[data-phase="tear"] .t1-half-top { transform: translate3d(0, -104%, 0); }
+    #v1Overlay[data-phase="tear"] .t1-half-bot { transform: translate3d(0, 104%, 0); }
+    #v1Overlay[data-phase="tear"] .t1-seam-line { opacity: 0; }
+
+    /* VARIANT 2 — 主题色中轴对开撕裂 (3.42s) */
+    .t2-half {
+      position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden;
+      background-color: var(--accent); color: var(--accent-contrast); will-change: transform;
+    }
+    .t2-half-left { left: 0; }
+    .t2-half-right { left: 50%; }
+    .t2-mirror { position: absolute; top: 0; width: 200%; height: 100%; display: grid; place-items: center; }
+    .t2-half-left .t2-mirror { left: 0; }
+    .t2-half-right .t2-mirror { left: -100%; }
+    .t2-mirror .corner-tag { color: var(--accent-contrast); opacity: 0; }
+    .t2-mirror .corner-dot { background-color: var(--accent-contrast); }
+    .t2-mirror .wordmark-row { font-size: clamp(28px, 5.4vw, 76px); }
+    .t2-mirror .hero-badge { font-size: clamp(120px, 22vw, 270px); }
+    .t2-mirror .hero-badge-sup { opacity: 0.82; }
+    .t2-seam-line {
+      position: absolute; top: 0; bottom: 0; width: 2px; background-color: var(--accent-contrast);
+      transform: scaleY(0); opacity: 0;
+      transition: transform calc(260ms * var(--speed)) var(--ease-out), opacity calc(180ms * var(--speed)) var(--ease-out);
+    }
+    .t2-half-left .t2-seam-line { right: 0; transform-origin: center; }
+    .t2-half-right .t2-seam-line { left: 0; transform-origin: center; }
+
+    #v2Overlay[data-phase="wordmark"] .corner-tag,
+    #v2Overlay[data-phase="badge"] .corner-tag,
+    #v2Overlay[data-phase="crack"] .corner-tag { opacity: 0.85; }
+    #v2Overlay[data-phase="wordmark"] .wm-char { transform: translate3d(0, 0, 0); opacity: 1; }
+    #v2Overlay[data-phase="badge"] .wordmark-row,
+    #v2Overlay[data-phase="crack"] .wordmark-row,
+    #v2Overlay[data-phase="tear"] .wordmark-row { opacity: 0; transform: scale(0.92); }
+    #v2Overlay[data-phase="badge"] .hero-badge,
+    #v2Overlay[data-phase="crack"] .hero-badge,
+    #v2Overlay[data-phase="tear"] .hero-badge { opacity: 1; transform: scale(1); }
+    #v2Overlay[data-phase="crack"] .t2-half { transition: transform calc(320ms * var(--speed)) var(--ease-out); }
+    #v2Overlay[data-phase="crack"] .t2-half-left { transform: translate3d(-18px, 0, 0); }
+    #v2Overlay[data-phase="crack"] .t2-half-right { transform: translate3d(18px, 0, 0); }
+    #v2Overlay[data-phase="crack"] .t2-seam-line { transform: scaleY(1); opacity: 0.7; }
+    #v2Overlay[data-phase="tear"] .t2-half { transition: transform calc(580ms * var(--speed)) var(--ease-in-out); }
+    #v2Overlay[data-phase="tear"] .t2-half-left { transform: translate3d(-104%, 0, 0); }
+    #v2Overlay[data-phase="tear"] .t2-half-right { transform: translate3d(104%, 0, 0); }
+    #v2Overlay[data-phase="tear"] .t2-seam-line { opacity: 0; }
+
+    .v2-dual-shell {
+      position: relative; z-index: 2; width: min(980px, 100%); min-height: 520px;
+      background-color: var(--bg-card); border: 1px solid var(--line-strong);
+      border-top: 3px solid var(--accent); border-radius: var(--radius);
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); overflow: hidden;
+      opacity: 0; transform: scale(0.96); pointer-events: none;
+      transition: opacity calc(280ms * var(--speed)) var(--ease-out), transform calc(360ms * var(--speed)) var(--ease-out);
+    }
+    .v2-dual-shell.is-landed { opacity: 1; transform: scale(1); pointer-events: auto; }
+    .v2-col-left {
+      grid-column: span 5; background-color: var(--panel-inv-bg); color: var(--panel-inv-fg);
+      padding: clamp(28px, 3.8vw, 42px); display: flex; flex-direction: column;
+      justify-content: space-between; gap: 24px; border-right: 1px solid var(--panel-inv-line);
+    }
+    .v2-left-top {
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em;
+      color: var(--panel-inv-muted); padding-bottom: 14px; border-bottom: 1px solid var(--panel-inv-line);
+    }
+    .v2-badge-label { display: inline-flex; align-items: center; gap: 7px; color: var(--panel-inv-fg); font-weight: 700; }
+    .v2-badge-label i { width: 8px; height: 8px; background-color: var(--accent); display: inline-block; }
+    .v2-headline { font-size: clamp(32px, 4.2vw, 50px); font-weight: 800; line-height: 0.96; letter-spacing: -0.045em; margin: 0 0 12px; }
+    .v2-headline .dot { color: var(--accent); }
+    .v2-desc { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--panel-inv-muted); }
+    .v2-left-foot {
+      padding-top: 14px; border-top: 1px solid var(--panel-inv-line);
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; color: var(--panel-inv-muted);
+    }
+    .v2-pill { padding: 2px 8px; border: 1px solid var(--accent); color: var(--accent); border-radius: var(--radius); font-weight: 700; }
+    .v2-col-right { grid-column: span 7; padding: clamp(28px, 4vw, 44px); display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+
+    /* VARIANT 3 — 瑞士三段错位撕裂 (3.28s) */
+    .t3-band {
+      position: absolute; left: 0; right: 0; height: 33.3334%; overflow: hidden;
+      background-color: var(--bg-subcard); color: var(--text-primary); will-change: transform;
+    }
+    .t3-band-top { top: 0; }
+    .t3-band-mid { top: 33.3333%; }
+    .t3-band-bot { top: 66.6666%; }
+    .t3-mirror { position: absolute; left: 0; width: 100%; height: 300%; display: grid; place-items: center; }
+    .t3-band-top .t3-mirror { top: 0; }
+    .t3-band-mid .t3-mirror { top: -100%; }
+    .t3-band-bot .t3-mirror { top: -200%; }
+    .t3-grid-lines {
+      position: absolute; inset: 0; max-width: 1504px; margin-inline: auto; padding-inline: 32px;
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; pointer-events: none; opacity: 0.65;
+    }
+    .t3-grid-lines > span { border-left: 1px solid var(--hairline-strong); border-right: 1px solid var(--hairline-strong); height: 100%; }
+    .t3-mirror .corner-tag { color: var(--text-muted); }
+    .t3-mirror .wordmark-row { font-size: clamp(32px, 6.2vw, 84px); position: relative; z-index: 2; }
+    .t3-mirror .hero-badge { font-size: clamp(128px, 23vw, 280px); position: absolute; z-index: 2; }
+    .t3-mirror .hero-badge .dot { color: var(--accent); }
+    .t3-cut-line {
+      position: absolute; left: 0; right: 0; height: 2px; background-color: var(--line-strong);
+      transform: scaleX(0); opacity: 0; z-index: 3;
+      transition: transform calc(240ms * var(--speed)) var(--ease-out), opacity calc(160ms * var(--speed)) var(--ease-out);
+    }
+    .t3-band-top .t3-cut-line { bottom: 0; transform-origin: left center; }
+    .t3-band-mid .t3-cut-line-top { top: 0; transform-origin: right center; background-color: var(--accent); }
+    .t3-band-mid .t3-cut-line-bot { bottom: 0; transform-origin: left center; background-color: var(--accent); }
+    .t3-band-bot .t3-cut-line { top: 0; transform-origin: right center; }
+
+    #v3Overlay[data-phase="wordmark"] .corner-tag,
+    #v3Overlay[data-phase="badge"] .corner-tag,
+    #v3Overlay[data-phase="crack"] .corner-tag { opacity: 1; }
+    #v3Overlay[data-phase="wordmark"] .wm-char { transform: translate3d(0, 0, 0); opacity: 1; }
+    #v3Overlay[data-phase="badge"] .wordmark-row,
+    #v3Overlay[data-phase="crack"] .wordmark-row,
+    #v3Overlay[data-phase="tear"] .wordmark-row { opacity: 0; transform: scale(0.92); }
+    #v3Overlay[data-phase="badge"] .hero-badge,
+    #v3Overlay[data-phase="crack"] .hero-badge,
+    #v3Overlay[data-phase="tear"] .hero-badge { opacity: 1; transform: scale(1); }
+    #v3Overlay[data-phase="crack"] .t3-band { transition: transform calc(300ms * var(--speed)) var(--ease-out); }
+    #v3Overlay[data-phase="crack"] .t3-band-top { transform: translate3d(0, -12px, 0); }
+    #v3Overlay[data-phase="crack"] .t3-band-mid { transform: translate3d(20px, 0, 0); }
+    #v3Overlay[data-phase="crack"] .t3-band-bot { transform: translate3d(0, 12px, 0); }
+    #v3Overlay[data-phase="crack"] .t3-cut-line { transform: scaleX(1); opacity: 1; }
+    #v3Overlay[data-phase="tear"] .t3-band { transition: transform calc(560ms * var(--speed)) var(--ease-in-out); }
+    #v3Overlay[data-phase="tear"] .t3-band-top { transform: translate3d(0, -104%, 0); }
+    #v3Overlay[data-phase="tear"] .t3-band-mid { transform: translate3d(104%, 0, 0); }
+    #v3Overlay[data-phase="tear"] .t3-band-bot { transform: translate3d(0, 104%, 0); }
+    #v3Overlay[data-phase="tear"] .t3-cut-line { opacity: 0; }
+
+    /* Responsive & Reduced Motion */
+    @media (max-width: 820px) {
+      .swiss-bg-grid, .t3-grid-lines { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-inline: 16px; gap: 12px; }
+      .swiss-bg-grid > span:nth-child(n+5), .t3-grid-lines > span:nth-child(n+5) { display: none; }
+      .v2-col-left, .v2-col-right { grid-column: 1 / -1; }
+      .v2-col-left { border-right: 0; border-bottom: 1px solid var(--panel-inv-line); }
+      .v2-dual-shell { min-height: 0; }
+      .corner-tag.tl { top: 14px; left: 16px; }
+      .corner-tag.tr { top: 14px; right: 16px; }
+      .corner-tag.bl { bottom: 14px; left: 16px; }
+      .corner-tag.br { bottom: 14px; right: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .t1-half, .t2-half, .t3-band, .wm-char, .wordmark-row, .hero-badge,
+      .swiss-login-card, .v2-dual-shell, .stagger-item {
+        transform: none !important; transition-property: opacity !important;
+      }
+      .tear-overlay { transition: opacity 240ms ease; }
+      .tear-overlay[data-phase="tear"] { opacity: 0; }
+    }
+    html[data-reduced="true"] .t1-half,
+    html[data-reduced="true"] .t2-half,
+    html[data-reduced="true"] .t3-band,
+    html[data-reduced="true"] .wm-char,
+    html[data-reduced="true"] .wordmark-row,
+    html[data-reduced="true"] .hero-badge,
+    html[data-reduced="true"] .swiss-login-card,
+    html[data-reduced="true"] .v2-dual-shell,
+    html[data-reduced="true"] .stagger-item {
+      transform: none !important; transition-property: opacity !important;
+    }
+    html[data-reduced="true"] .tear-overlay { transition: opacity 240ms ease; }
+    html[data-reduced="true"] .tear-overlay[data-phase="tear"] { opacity: 0; }
+  </style>
+</head>
+<body>
+  <header class="preview-bar" role="toolbar" aria-label="撕裂式开屏动效控制栏">
+    <div class="pb-group">
+      <span class="pb-label">方案</span>
+      <button class="pb-btn is-active" type="button" data-variant="1">1 · 经典横向撕裂 (3.42s)</button>
+      <button class="pb-btn" type="button" data-variant="2">2 · 主题色中轴对开 (3.42s)</button>
+      <button class="pb-btn" type="button" data-variant="3">3 · 瑞士三段错位 (3.28s)</button>
+      <span class="pb-sep" aria-hidden="true"></span>
+      <button class="pb-btn is-replay" id="replayBtn" type="button" title="重播当前方案 (快捷键 R)">↻ 重播</button>
+      <span class="pb-timer tabular" id="timerBadge">0.00s</span>
+    </div>
+
+    <div class="pb-group">
+      <span class="pb-label">倍率</span>
+      <button class="pb-btn is-active" type="button" data-speed-btn="1">1×</button>
+      <button class="pb-btn" type="button" data-speed-btn="0.5">0.5×</button>
+      <button class="pb-btn" type="button" data-speed-btn="0.25">0.25×</button>
+      <span class="pb-sep" aria-hidden="true"></span>
+      <button class="pb-swatch sw-vermilion is-active" type="button" data-pal="vermilion" title="01 瑞士朱红" aria-label="01 瑞士朱红"></button>
+      <button class="pb-swatch sw-prussian" type="button" data-pal="prussian" title="02 普鲁士蓝" aria-label="02 普鲁士蓝"></button>
+      <button class="pb-swatch sw-pine" type="button" data-pal="pine" title="03 松烟墨绿" aria-label="03 松烟墨绿"></button>
+      <button class="pb-swatch sw-terracotta" type="button" data-pal="terracotta" title="04 焦糖赤陶" aria-label="04 焦糖赤陶"></button>
+      <button class="pb-swatch sw-burgundy" type="button" data-pal="burgundy" title="05 勃艮第红" aria-label="05 勃艮第红"></button>
+      <span class="pb-sep" aria-hidden="true"></span>
+      <button class="pb-btn" id="themeToggleBtn" type="button">深色</button>
+      <button class="pb-btn" id="reducedToggleBtn" type="button" title="模拟 prefers-reduced-motion: reduce">减弱动态</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="swiss-bg-grid" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- VARIANT 1 -->
+    <section class="variant-view is-active" id="view-1" aria-label="方案 1：经典横向撕裂">
+      <div class="swiss-login-card" id="v1Card">
+        <div class="card-head stagger-item s-1">
+          <div class="brand-mark-row">
+            <div class="brand-logo-box">
+              <img src="./assets/site-logo.png" alt="XXOXOVX" onerror="this.style.display='none'" />
+            </div>
+            <div><h2 class="card-title">XXOXOVX · BLOG</h2></div>
+          </div>
+          <span class="card-code">X26 // AUTH</span>
+        </div>
+        <div id="v1FormSlot" class="form-slot"></div>
+      </div>
+
+      <div class="tear-overlay" id="v1Overlay" data-phase="init" title="点击或按 Esc 跳过开屏">
+        <div class="t1-half t1-half-top">
+          <div class="t1-mirror" data-mirror="v1"></div>
+          <div class="t1-seam-line" aria-hidden="true"></div>
+        </div>
+        <div class="t1-half t1-half-bot">
+          <div class="t1-mirror" data-mirror="v1"></div>
+          <div class="t1-seam-line" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VARIANT 2 -->
+    <section class="variant-view" id="view-2" aria-label="方案 2：主题色中轴对开撕裂">
+      <div class="v2-dual-shell" id="v2Shell">
+        <aside class="v2-col-left">
+          <div class="v2-left-top tabular">
+            <span class="v2-badge-label"><i></i><span>XXOXOVX · ARCHIVE</span></span>
+            <span>NO. 01 / 2026</span>
+          </div>
+          <div>
+            <h1 class="v2-headline">XXOXOVX<span class="dot">.</span></h1>
+            <p class="v2-desc">记录软路由折腾、网络自动化与云原生 Serverless 实践。在纯净通透的秩序感中，保持克制而高效的数字生活。</p>
+          </div>
+          <div class="v2-left-foot tabular">
+            <span class="v2-pill">XX01 // READY</span>
+            <span>D1 + GITHUB SYNC</span>
+          </div>
+        </aside>
+        <div class="v2-col-right form-slot" id="v2FormSlot"></div>
+      </div>
+
+      <div class="tear-overlay" id="v2Overlay" data-phase="init" title="点击或按 Esc 跳过开屏">
+        <div class="t2-half t2-half-left">
+          <div class="t2-mirror" data-mirror="v2"></div>
+          <div class="t2-seam-line" aria-hidden="true"></div>
+        </div>
+        <div class="t2-half t2-half-right">
+          <div class="t2-mirror" data-mirror="v2"></div>
+          <div class="t2-seam-line" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VARIANT 3 -->
+    <section class="variant-view" id="view-3" aria-label="方案 3：瑞士三段错位撕裂">
+      <div class="swiss-login-card" id="v3Card">
+        <div class="card-head stagger-item s-1">
+          <div class="brand-mark-row">
+            <div class="brand-logo-box">
+              <img src="./assets/site-logo.png" alt="XXOXOVX" onerror="this.style.display='none'" />
+            </div>
+            <div><h2 class="card-title">XXOXOVX · BLOG</h2></div>
+          </div>
+          <span class="card-code">GRID // 03</span>
+        </div>
+        <div id="v3FormSlot" class="form-slot"></div>
+      </div>
+
+      <div class="tear-overlay" id="v3Overlay" data-phase="init" title="点击或按 Esc 跳过开屏">
+        <div class="t3-band t3-band-top">
+          <div class="t3-mirror" data-mirror="v3"></div>
+          <div class="t3-cut-line" aria-hidden="true"></div>
+        </div>
+        <div class="t3-band t3-band-mid">
+          <div class="t3-mirror" data-mirror="v3"></div>
+          <div class="t3-cut-line t3-cut-line-top" aria-hidden="true"></div>
+          <div class="t3-cut-line t3-cut-line-bot" aria-hidden="true"></div>
+        </div>
+        <div class="t3-band t3-band-bot">
+          <div class="t3-mirror" data-mirror="v3"></div>
+          <div class="t3-cut-line" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <template id="authFormTpl">
+    <div class="stagger-item s-1" data-auth-header>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;">
+        <h2 style="margin:0;font-size:20px;font-weight:700;letter-spacing:-0.02em;" data-form-title>账号登录</h2>
+        <span class="mono" style="font-size:10.5px;letter-spacing:0.08em;color:var(--text-muted);">CLOUDFLARE D1</span>
+      </div>
+    </div>
+
+    <div class="auth-tabs stagger-item s-2" role="tablist" data-auth-tabs>
+      <button class="auth-tab is-active" type="button" data-mode="login">登录</button>
+      <button class="auth-tab" type="button" data-mode="register">注册</button>
+    </div>
+
+    <form class="auth-form" data-auth-form novalidate>
+      <div class="auth-field stagger-item s-3" data-field="username">
+        <label>用户名</label>
+        <input class="auth-input" type="text" autocomplete="username" placeholder="请输入用户名" required />
+      </div>
+      <div class="auth-field" data-field="email" hidden>
+        <label>邮箱</label>
+        <input class="auth-input" type="email" placeholder="如：name@example.com" />
+      </div>
+      <div class="auth-field" data-field="code" hidden>
+        <label>邮箱验证码</label>
+        <div class="inline-code-row">
+          <input class="auth-input" type="text" inputmode="numeric" maxlength="6" placeholder="输入 6 位验证码" />
+          <button class="btn-secondary" type="button" data-send-code>发送验证码</button>
+        </div>
+      </div>
+      <div class="auth-field" data-field="invite" hidden>
+        <label>邀请码（选填）</label>
+        <input class="auth-input" type="text" placeholder="留空注册普通账号" />
+      </div>
+      <div class="auth-field stagger-item s-4" data-field="password">
+        <div class="auth-label-row">
+          <label data-pwd-label>密码</label>
+          <button class="link-btn" type="button" data-forgot-btn>忘记密码？</button>
+        </div>
+        <div class="auth-input-wrap">
+          <input class="auth-input" type="password" placeholder="请输入密码" required />
+          <button class="pwd-toggle" type="button" aria-label="显示密码" data-pwd-toggle>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="auth-field" data-field="confirm" hidden>
+        <label>确认密码</label>
+        <input class="auth-input" type="password" placeholder="请再次输入密码" />
+      </div>
+      <div class="auth-status" data-auth-status aria-live="polite"></div>
+      <div class="stagger-item s-5">
+        <button class="btn-primary" type="submit" data-submit-btn>登录进入档案</button>
+      </div>
+    </form>
+
+    <div class="auth-foot-bar stagger-item s-6">
+      <span>支持游客只读浏览</span>
+      <button class="link-btn" type="button" data-guest-btn>直接进入首页 →</button>
+    </div>
+  </template>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const timerBadge = document.getElementById("timerBadge");
+      const replayBtn = document.getElementById("replayBtn");
+      const themeToggleBtn = document.getElementById("themeToggleBtn");
+      const reducedToggleBtn = document.getElementById("reducedToggleBtn");
+
+      let currentVariant = "1";
+      let speedMult = 1;
+      let activeTimers = [];
+      let rafTimerId = null;
+      let startTime = 0;
+
+      function isReduced() {
+        return htmlEl.getAttribute("data-reduced") === "true" ||
+          (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      }
+
+      function clearTimers() {
+        activeTimers.forEach((t) => clearTimeout(t));
+        activeTimers = [];
+        if (rafTimerId) { cancelAnimationFrame(rafTimerId); rafTimerId = null; }
+      }
+
+      function schedule(fn, ms) {
+        const id = setTimeout(fn, ms * speedMult);
+        activeTimers.push(id);
+        return id;
+      }
+
+      function startClock(stopAtMs) {
+        startTime = performance.now();
+        const limit = stopAtMs * speedMult;
+        function tick(now) {
+          const elapsed = now - startTime;
+          timerBadge.textContent = `${(Math.min(elapsed, limit) / 1000).toFixed(2)}s`;
+          if (elapsed < limit) rafTimerId = requestAnimationFrame(tick);
+        }
+        rafTimerId = requestAnimationFrame(tick);
+      }
+
+      function buildWordmarkHTML(text) {
+        let charIndex = 0;
+        return Array.from(text).map((ch) => {
+          if (ch === " ") return '<span class="wm-space" aria-hidden="true"></span>';
+          const delay = charIndex * 28;
+          charIndex += 1;
+          return `<span class="wm-char-mask"><span class="wm-char" style="transition-delay:calc(${delay}ms * var(--speed));">${ch}</span></span>`;
+        }).join("");
+      }
+
+      function populateMirrors() {
+        const v1HTML = `
+          <span class="corner-tag tl"><i class="corner-dot"></i>XXOXOVX // BLOG</span>
+          <span class="corner-tag tr">ISSUE 2026 · NO.01</span>
+          <span class="corner-tag bl">ZÜRICH 12-COL SYSTEM</span>
+          <span class="corner-tag br">CLICK / ESC TO SKIP</span>
+          <div class="wordmark-row" aria-hidden="true">${buildWordmarkHTML("XXOXOVX BLOG")}</div>
+          <div class="hero-badge" aria-hidden="true">X<span class="hero-badge-sup">26</span></div>
+        `;
+        document.querySelectorAll('[data-mirror="v1"]').forEach((el) => { el.innerHTML = v1HTML; });
+
+        const v2HTML = `
+          <span class="corner-tag tl"><i class="corner-dot"></i>XXOXOVX // ARCHIVE</span>
+          <span class="corner-tag tr">ACCENT AXIS · 2026</span>
+          <span class="corner-tag bl">CLOUDFLARE D1 AUTH</span>
+          <span class="corner-tag br">CLICK / ESC TO SKIP</span>
+          <div class="wordmark-row" aria-hidden="true">${buildWordmarkHTML("XXOXOVX ARCHIVE")}</div>
+          <div class="hero-badge" aria-hidden="true">XX<span class="hero-badge-sup">01</span></div>
+        `;
+        document.querySelectorAll('[data-mirror="v2"]').forEach((el) => { el.innerHTML = v2HTML; });
+
+        const v3HTML = `
+          <div class="t3-grid-lines" aria-hidden="true">${"<span></span>".repeat(12)}</div>
+          <span class="corner-tag tl"><i class="corner-dot"></i>SWISS 3-BAND SHEAR</span>
+          <span class="corner-tag tr">NO. 03 / 2026</span>
+          <span class="corner-tag bl">XXOXOVX EDITORIAL</span>
+          <span class="corner-tag br">CLICK / ESC TO SKIP</span>
+          <div class="wordmark-row" aria-hidden="true">${buildWordmarkHTML("XXOXOVX BLOG")}</div>
+          <div class="hero-badge" aria-hidden="true">X<span class="dot">·</span>26</div>
+        `;
+        document.querySelectorAll('[data-mirror="v3"]').forEach((el) => { el.innerHTML = v3HTML; });
+      }
+
+      function mountAuthForm(container, hideTopTitle = false) {
+        const clone = document.getElementById("authFormTpl").content.cloneNode(true);
+        container.innerHTML = "";
+        container.appendChild(clone);
+        if (hideTopTitle) {
+          const hdr = container.querySelector("[data-auth-header]");
+          if (hdr) hdr.style.display = "none";
+        }
+        const tabs = container.querySelectorAll(".auth-tab");
+        const titleEl = container.querySelector("[data-form-title]");
+        const submitBtn = container.querySelector("[data-submit-btn]");
+        const statusEl = container.querySelector("[data-auth-status]");
+        const forgotBtn = container.querySelector("[data-forgot-btn]");
+        const pwdLabel = container.querySelector("[data-pwd-label]");
+        const fields = {
+          username: container.querySelector('[data-field="username"]'),
+          email: container.querySelector('[data-field="email"]'),
+          code: container.querySelector('[data-field="code"]'),
+          invite: container.querySelector('[data-field="invite"]'),
+          confirm: container.querySelector('[data-field="confirm"]'),
+        };
+        let mode = "login";
+        function setMode(next) {
+          mode = next;
+          statusEl.textContent = "";
+          tabs.forEach((t) => t.classList.toggle("is-active", t.dataset.mode === next));
+          if (next === "login") {
+            if (titleEl) titleEl.textContent = "账号登录";
+            fields.username.hidden = false; fields.email.hidden = true; fields.code.hidden = true;
+            fields.invite.hidden = true; fields.confirm.hidden = true;
+            pwdLabel.textContent = "密码"; forgotBtn.textContent = "忘记密码？"; submitBtn.textContent = "登录进入档案";
+          } else if (next === "register") {
+            if (titleEl) titleEl.textContent = "创建账号";
+            fields.username.hidden = false; fields.email.hidden = false; fields.code.hidden = false;
+            fields.invite.hidden = false; fields.confirm.hidden = false;
+            pwdLabel.textContent = "密码"; forgotBtn.textContent = "已有账号？"; submitBtn.textContent = "注册并登录";
+          } else {
+            if (titleEl) titleEl.textContent = "重置密码";
+            fields.username.hidden = true; fields.email.hidden = false; fields.code.hidden = false;
+            fields.invite.hidden = true; fields.confirm.hidden = true;
+            pwdLabel.textContent = "新密码"; forgotBtn.textContent = "返回登录"; submitBtn.textContent = "确认重置密码";
+          }
+        }
+        tabs.forEach((btn) => btn.addEventListener("click", () => setMode(btn.dataset.mode)));
+        forgotBtn.addEventListener("click", () => setMode(mode === "forgot" || mode === "register" ? "login" : "forgot"));
+        const pwdToggle = container.querySelector("[data-pwd-toggle]");
+        const pwdInput = container.querySelector('[data-field="password"] input');
+        if (pwdToggle && pwdInput) {
+          pwdToggle.addEventListener("click", () => {
+            const show = pwdInput.type === "password";
+            pwdInput.type = show ? "text" : "password";
+            pwdToggle.setAttribute("aria-label", show ? "隐藏密码" : "显示密码");
+          });
+        }
+        const sendCodeBtn = container.querySelector("[data-send-code]");
+        if (sendCodeBtn) sendCodeBtn.addEventListener("click", () => { statusEl.textContent = "PREVIEW // 验证码已发送（演示模式）"; });
+        const guestBtn = container.querySelector("[data-guest-btn]");
+        if (guestBtn) guestBtn.addEventListener("click", () => { statusEl.textContent = "GUEST // 将以只读身份进入 XXOXOVX · BLOG"; });
+        container.querySelector("[data-auth-form]").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const label = mode === "login" ? "登录验证通过" : mode === "register" ? "注册成功" : "密码已重置";
+          statusEl.textContent = `OK // ${label}（演示预览）`;
+        });
+      }
+
+      populateMirrors();
+      mountAuthForm(document.getElementById("v1FormSlot"), true);
+      mountAuthForm(document.getElementById("v2FormSlot"), false);
+      mountAuthForm(document.getElementById("v3FormSlot"), true);
+
+      const configs = {
+        "1": { overlay: document.getElementById("v1Overlay"), target: document.getElementById("v1Card"), formHost: document.getElementById("v1Card"), totalMs: 3420, tWordmark: 40, tBadge: 960, tCrack: 1760, tTear: 2340, tLand: 2580, tReveal: 2740 },
+        "2": { overlay: document.getElementById("v2Overlay"), target: document.getElementById("v2Shell"), formHost: document.getElementById("v2FormSlot"), totalMs: 3420, tWordmark: 40, tBadge: 960, tCrack: 1760, tTear: 2340, tLand: 2580, tReveal: 2740 },
+        "3": { overlay: document.getElementById("v3Overlay"), target: document.getElementById("v3Card"), formHost: document.getElementById("v3Card"), totalMs: 3280, tWordmark: 40, tBadge: 880, tCrack: 1640, tTear: 2180, tLand: 2440, tReveal: 2600 },
+      };
+
+      function resetVariant(cfg) {
+        cfg.overlay.classList.remove("is-done");
+        cfg.overlay.setAttribute("data-phase", "init");
+        cfg.target.classList.remove("is-landed");
+        cfg.formHost.classList.remove("is-revealed");
+        void cfg.overlay.offsetWidth;
+      }
+
+      function skipVariant(v) {
+        clearTimers();
+        const cfg = configs[v];
+        if (!cfg) return;
+        cfg.overlay.setAttribute("data-phase", "tear");
+        cfg.overlay.classList.add("is-done");
+        cfg.target.classList.add("is-landed");
+        cfg.formHost.classList.add("is-revealed");
+      }
+
+      function runVariant(v) {
+        clearTimers();
+        const cfg = configs[v];
+        if (!cfg) return;
+        resetVariant(cfg);
+        if (isReduced()) {
+          startClock(280);
+          schedule(() => {
+            cfg.overlay.setAttribute("data-phase", "tear");
+            cfg.overlay.classList.add("is-done");
+            cfg.target.classList.add("is-landed");
+            cfg.formHost.classList.add("is-revealed");
+          }, 120);
+          return;
+        }
+        startClock(cfg.totalMs);
+        schedule(() => cfg.overlay.setAttribute("data-phase", "wordmark"), cfg.tWordmark);
+        schedule(() => cfg.overlay.setAttribute("data-phase", "badge"), cfg.tBadge);
+        schedule(() => cfg.overlay.setAttribute("data-phase", "crack"), cfg.tCrack);
+        schedule(() => cfg.overlay.setAttribute("data-phase", "tear"), cfg.tTear);
+        schedule(() => cfg.target.classList.add("is-landed"), cfg.tLand);
+        schedule(() => { cfg.formHost.classList.add("is-revealed"); cfg.overlay.classList.add("is-done"); }, cfg.tReveal);
+      }
+
+      Object.keys(configs).forEach((k) => configs[k].overlay.addEventListener("click", () => skipVariant(k)));
+
+      document.querySelectorAll("[data-variant]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentVariant = btn.dataset.variant;
+          document.querySelectorAll("[data-variant]").forEach((b) => b.classList.toggle("is-active", b.dataset.variant === currentVariant));
+          document.querySelectorAll(".variant-view").forEach((el) => el.classList.toggle("is-active", el.id === `view-${currentVariant}`));
+          runVariant(currentVariant);
+        });
+      });
+
+      replayBtn.addEventListener("click", () => runVariant(currentVariant));
+
+      document.querySelectorAll("[data-speed-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = btn.dataset.speedBtn;
+          htmlEl.setAttribute("data-speed", val);
+          speedMult = val === "0.5" ? 2 : val === "0.25" ? 4 : 1;
+          document.querySelectorAll("[data-speed-btn]").forEach((b) => b.classList.toggle("is-active", b === btn));
+          runVariant(currentVariant);
+        });
+      });
+
+      document.querySelectorAll("[data-pal]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          htmlEl.setAttribute("data-palette", btn.dataset.pal);
+          document.querySelectorAll("[data-pal]").forEach((b) => b.classList.toggle("is-active", b === btn));
+        });
+      });
+
+      themeToggleBtn.addEventListener("click", () => {
+        const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        htmlEl.setAttribute("data-theme", next);
+        themeToggleBtn.textContent = next === "dark" ? "浅色" : "深色";
+        themeToggleBtn.classList.toggle("is-active", next === "dark");
+      });
+
+      reducedToggleBtn.addEventListener("click", () => {
+        const next = htmlEl.getAttribute("data-reduced") === "true" ? "false" : "true";
+        htmlEl.setAttribute("data-reduced", next);
+        reducedToggleBtn.classList.toggle("is-active", next === "true");
+        runVariant(currentVariant);
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+        if (e.key === "r" || e.key === "R") { e.preventDefault(); runVariant(currentVariant); }
+        else if (e.key === "Escape") skipVariant(currentVariant);
+      });
+
+      requestAnimationFrame(() => runVariant(currentVariant));
+    })();
+  </script>
+</body>
+</html>
