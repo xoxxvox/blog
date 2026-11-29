@@ -2484,7 +2484,7 @@ body {
   align-items: end !important;
   padding: 40px 32px !important;
   background-color: var(--bg-card) !important;
-  border: 1px solid var(--border) !important;
+  border: 1px solid var(--hairline) !important;
   border-top: 3px solid var(--line-strong, var(--text-primary)) !important;
 }
 .hero-card > div:first-child {
@@ -2515,11 +2515,11 @@ body {
   padding: 0 !important;
   margin-bottom: 14px !important;
 }
-.hero-kicker::before {
-  content: "";
+.hero-kicker .kicker-dot {
   display: inline-block;
   width: 8px;
   height: 8px;
+  border-radius: 0;
   background-color: var(--accent);
   flex-shrink: 0;
 }
@@ -2552,16 +2552,38 @@ body {
   .workspace-grid > aside,
   .workspace-grid > .left-rail,
   .workspace-grid > .sidebar-col,
-  .site-rail-layout > aside {
+  .main-grid > aside,
+  .main-grid > .left-col,
+  .site-rail-layout > aside,
+  .site-rail-layout > .site-rail-nav,
+  .site-rail-layout > :first-child {
     grid-column: span 3 !important;
     min-width: 0;
   }
   .workspace-grid > main,
   .workspace-grid > .right-main,
   .workspace-grid > .content-col,
+  .main-grid > main,
+  .main-grid > .right-col,
   .site-rail-layout > .site-rail-main,
-  .site-rail-layout > main {
+  .site-rail-layout > main,
+  .site-rail-layout > :last-child {
     grid-column: span 9 !important;
+    min-width: 0;
+  }
+}
+@media (max-width: 1023px) {
+  .workspace-grid,
+  .main-grid,
+  .site-rail-layout {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+  .workspace-grid > *,
+  .main-grid > *,
+  .site-rail-layout > * {
+    grid-column: 1 / -1 !important;
     min-width: 0;
   }
 }
@@ -2570,7 +2592,7 @@ body {
 .profile-card,
 .contact-card {
   background-color: var(--bg-card) !important;
-  border: 1px solid var(--border) !important;
+  border: 1px solid var(--hairline) !important;
   border-top: 2px solid var(--line-strong, var(--text-primary)) !important;
   padding: 24px !important;
 }
@@ -2592,12 +2614,13 @@ body {
 }
 
 /* Featured Geometric Accent Block */
-.featured-carousel {
+.featured-carousel,
+.carousel-box {
   background-color: var(--bg-card) !important;
-  border: 1px solid var(--border) !important;
+  border: 1px solid var(--hairline) !important;
   border-top: 2px solid var(--line-strong, var(--text-primary)) !important;
   border-left: 4px solid var(--accent) !important;
-  padding: 28px 32px !important;
+  padding: 24px 52px !important;
 }
 
 /* Article Index Rows: 12-Column Timetable Precision */
@@ -2609,7 +2632,7 @@ body {
   padding: 20px 14px !important;
   background-color: var(--bg-card) !important;
   border: none !important;
-  border-bottom: 1px solid var(--border) !important;
+  border-bottom: 1px solid var(--hairline) !important;
   transition: background-color 140ms var(--ease-swiss) !important;
 }
 .article-card.swiss-index-row .article-index-num {
@@ -2657,7 +2680,7 @@ body {
 /* Footer: Flat 12-Column Swiss Colophon */
 .footer-card {
   background-color: var(--bg-card) !important;
-  border: 1px solid var(--border) !important;
+  border: 1px solid var(--hairline) !important;
   border-top: 2px solid var(--line-strong, var(--text-primary)) !important;
   padding: 28px 32px !important;
 }
@@ -2674,10 +2697,11 @@ body {
   .hero-card > .clock-widget {
     grid-column: 1 / -1 !important;
     border-left: none !important;
-    border-top: 1px solid var(--border) !important;
+    border-top: 1px solid var(--hairline) !important;
     padding: 14px 0 0 0 !important;
   }
   .hero-card > div:first-child { border-top: none !important; padding-top: 0 !important; }
+  .carousel-box { padding: 18px 42px !important; }
   .article-card.swiss-index-row {
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     gap: 8px !important;
