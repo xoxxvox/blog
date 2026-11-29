@@ -3119,84 +3119,50 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="./cream-theme.css?v=swiss-grid2" />
+  <link rel="stylesheet" href="./cream-theme.css?v=swiss-grid3" />
 </head>
 <body>
   <canvas id="appleMeshCanvas" aria-hidden="true"></canvas>
   <a class="skip-link" href="#mainContent">跳至正文内容</a>
-  <div class="intro-splash" id="introSplash" aria-hidden="true">
-    <div class="intro-card">
-      <div class="intro-card-sheen"></div>
-      <div class="robot-buddy" id="introRobotBuddy">
-        <div class="robot-bubble" id="introRobotBubble">正在初始化博客档案…</div>
-        <svg class="robot-head-svg" viewBox="0 0 108 68" fill="none">
-          <line x1="54" y1="6" x2="54" y2="16" stroke="var(--robot-ink)" stroke-width="3" stroke-linecap="round" />
-          <circle cx="54" cy="5" r="4.5" fill="var(--accent)" stroke="var(--robot-ink)" stroke-width="2.5" />
-          <rect x="7" y="29" width="9" height="22" rx="4.5" fill="var(--robot-accent)" stroke="var(--robot-ink)" stroke-width="2.5" />
-          <rect x="92" y="29" width="9" height="22" rx="4.5" fill="var(--robot-accent)" stroke="var(--robot-ink)" stroke-width="2.5" />
-          <rect x="16" y="16" width="76" height="52" rx="14" fill="var(--robot-body)" stroke="var(--robot-ink)" stroke-width="3" />
-          <rect x="26" y="25" width="56" height="33" rx="8" fill="var(--robot-screen)" stroke="var(--robot-ink)" stroke-width="2" />
-          <path d="M30 29 H40" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-linecap="round" />
-          <g class="robot-eyes-track" id="introRobotEyesTrack">
-            <circle class="robot-eye" cx="43" cy="39" r="5" fill="var(--robot-eye)" />
-            <circle class="robot-eye" cx="65" cy="39" r="5" fill="var(--robot-eye)" />
-          </g>
-          <circle cx="54" cy="49" r="2.2" fill="var(--robot-eye)" />
-        </svg>
-      </div>
-      <div class="robot-paws">
-        <div class="robot-paw"><span></span><span></span><span></span></div>
-        <div class="robot-paw"><span></span><span></span><span></span></div>
-      </div>
-      <div class="robot-feet">
-        <div class="robot-foot"></div>
-        <div class="robot-foot"></div>
-      </div>
-      <div class="intro-blog-stage">
-        <div class="intro-sheet s-code">
-          <div class="intro-code-dots"><i></i><i></i><i></i></div>
-          <div class="intro-code-bar c-kw"></div>
-          <div class="intro-code-bar c-fn"></div>
-          <div class="intro-code-bar c-str"></div>
-          <span class="intro-code-tag">CODE // SH</span>
+  <div class="intro-splash swiss-splash" id="introSplash" aria-hidden="true">
+    <div class="swiss-splash-grid-bg" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="swiss-splash-frame">
+      <div class="swiss-splash-top">
+        <div class="swiss-splash-kicker">
+          <i class="swiss-splash-square"></i>
+          <span>NO. 01 // EDITORIAL ARCHIVE</span>
         </div>
-        <div class="intro-sheet s-index">
-          <span class="intro-idx-pill"># ARCHIVE</span>
-          <div class="intro-idx-line" style="width: 82%;"></div>
-          <div class="intro-idx-line" style="width: 58%;"></div>
-          <span class="intro-idx-pill" style="margin-top: auto;"># NOTES</span>
+        <div class="swiss-splash-meta tabular">ZÜRICH 12-COL · CLICK TO SKIP</div>
+      </div>
+      <div class="swiss-splash-body">
+        <div class="swiss-splash-main">
+          <div class="swiss-splash-display">XXOXOVX<span class="swiss-splash-dot">.</span></div>
+          <div class="swiss-splash-edition">BLOG — 个人技术档案</div>
+          <div class="swiss-splash-sub" id="introBrandSub">软路由折腾 · 网络自动化 · 云原生 SERVERLESS</div>
         </div>
-        <div class="intro-sheet s-post" id="introHeroSheet">
-          <div class="intro-post-head">
-            <span>POST // 01</span>
-            <span class="intro-post-dot"></span>
+        <div class="swiss-splash-aside">
+          <div class="swiss-splash-block">
+            <span class="swiss-splash-block-k">ISSUE</span>
+            <span class="swiss-splash-block-v tabular">2026</span>
           </div>
-          <div class="intro-post-title-row">
-            <span class="intro-post-title-bar"></span>
-            <span class="intro-post-cursor"></span>
-          </div>
-          <div class="intro-post-quote">
-            <span></span>
-          </div>
-          <div class="intro-post-lines">
-            <i></i>
-            <i></i>
-          </div>
-          <div class="intro-pen-badge" aria-hidden="true">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg>
-          </div>
+          <ul class="swiss-splash-index tabular" id="introTopicChips">
+            <li class="swiss-splash-item is-lit"><span>01</span><span>GRID SYSTEM</span></li>
+            <li class="swiss-splash-item"><span>02</span><span>TYPOGRAPHY</span></li>
+            <li class="swiss-splash-item"><span>03</span><span>ARCHIVE INDEX</span></li>
+          </ul>
         </div>
       </div>
-      <div>
-        <div class="intro-brand-title">XXOXOVX · BLOG</div>
-        <div class="intro-brand-sub" id="introBrandSub" style="margin-top:4px;">EDITORIAL ARCHIVE // 正在索引文章与技术手稿…</div>
+      <div class="swiss-splash-foot">
+        <div class="swiss-splash-track"><span></span></div>
+        <div class="swiss-splash-status tabular">
+          <span id="introStatusText">INDEXING MANUSCRIPTS</span>
+          <span>12-COL / FLAT</span>
+        </div>
       </div>
-      <div class="intro-topic-chips" id="introTopicChips">
-        <span class="intro-topic-chip is-lit">软路由与网络</span>
-        <span class="intro-topic-chip">效率工具</span>
-        <span class="intro-topic-chip">云原生实践</span>
-      </div>
-      <div class="intro-progress-pill"><span></span></div>
     </div>
   </div>
   <div class="progress-track" aria-hidden="true">
@@ -4672,88 +4638,34 @@
     (function initIntroSplash() {
       const splash = document.getElementById("introSplash");
       const pageShell = document.getElementById("top");
-      const buddy = document.getElementById("introRobotBuddy");
-      const bubble = document.getElementById("introRobotBubble");
-      const eyesTrack = document.getElementById("introRobotEyesTrack");
       if (!splash) return;
-
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const timers = [];
       let closed = false;
-
-      function onMouseMove(e) {
-        if (closed || !eyesTrack || !buddy) return;
-        const rect = buddy.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        const dx = e.clientX - cx;
-        const dy = e.clientY - cy;
-        const dist = Math.hypot(dx, dy) || 1;
-        const factor = Math.min(1, dist / 240);
-        eyesTrack.style.transform = `translate(${((dx / dist) * 4.5 * factor).toFixed(2)}px, ${((dy / dist) * 3.2 * factor).toFixed(2)}px)`;
-      }
-      function onMouseLeave() {
-        if (eyesTrack) eyesTrack.style.transform = "translate(0px, 0px)";
-      }
 
       function finishSplash() {
         if (closed) return;
         closed = true;
         timers.forEach((t) => clearTimeout(t));
         timers.length = 0;
-        window.removeEventListener("mousemove", onMouseMove);
-        window.removeEventListener("mouseleave", onMouseLeave);
-
-        const centerCard = document.getElementById("introHeroSheet") || splash.querySelector(".intro-card") || splash;
-        const fromRect = centerCard.getBoundingClientRect();
-
         splash.classList.add("is-leaving");
-        setTimeout(() => { splash.style.display = "none"; }, 360);
-
-        if (pageShell) {
-          pageShell.classList.remove("is-expand-prep");
-          const toRect = pageShell.getBoundingClientRect();
-          if (fromRect.width > 0 && toRect.width > 0 && pageShell.animate) {
-            const dx = fromRect.left + fromRect.width / 2 - (toRect.left + toRect.width / 2);
-            const dy = fromRect.top + fromRect.height / 2 - (toRect.top + toRect.height / 2);
-            const sx = Math.max(0.12, fromRect.width / toRect.width);
-            const sy = Math.max(0.12, fromRect.height / toRect.height);
-            pageShell.animate(
-              [
-                { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`, opacity: 0.25 },
-                { transform: "translate3d(0, 0, 0) scale(1, 1)", opacity: 1 }
-              ],
-              { duration: 380, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
-            );
-          }
-        }
+        if (pageShell) pageShell.classList.remove("is-expand-prep");
+        setTimeout(() => { splash.style.display = "none"; }, reduced ? 120 : 300);
       }
 
-      const chips = Array.from(splash.querySelectorAll(".intro-topic-chip"));
-      const subEl = document.getElementById("introBrandSub");
-
-      if (buddy && bubble) {
-        buddy.addEventListener("click", (e) => {
-          e.stopPropagation();
-          bubble.textContent = "手稿索引就绪，马上展开 ";
-          buddy.classList.remove("is-tapped");
-          void buddy.offsetWidth;
-          buddy.classList.add("is-tapped");
-          setTimeout(() => buddy.classList.remove("is-tapped"), 440);
-        });
-      }
+      const items = Array.from(splash.querySelectorAll(".swiss-splash-item"));
+      const statusEl = document.getElementById("introStatusText");
       splash.addEventListener("click", finishSplash);
-      window.addEventListener("mousemove", onMouseMove, { passive: true });
-      window.addEventListener("mouseleave", onMouseLeave);
-
+      if (reduced) {
+        timers.push(setTimeout(finishSplash, 260));
+        return;
+      }
+      timers.push(setTimeout(() => { items[1]?.classList.add("is-lit"); }, 260));
       timers.push(setTimeout(() => {
-        chips[1]?.classList.add("is-lit");
-      }, 340));
-      timers.push(setTimeout(() => {
-        chips[2]?.classList.add("is-lit");
-        if (bubble) bubble.textContent = "文章与技术手稿已就绪 ";
-        if (subEl) subEl.textContent = "NOTES & TECH // 手稿归档完成，欢迎阅读";
-      }, 640));
-      timers.push(setTimeout(finishSplash, 1020));
+        items[2]?.classList.add("is-lit");
+        if (statusEl) statusEl.textContent = "ARCHIVE READY";
+      }, 540));
+      timers.push(setTimeout(finishSplash, 880));
     })();
     const syncSystemTheme = () => { if (currentThemeMode === "system") applyThemeMode("system"); };
     if (systemDarkQuery.addEventListener) systemDarkQuery.addEventListener("change", syncSystemTheme);
