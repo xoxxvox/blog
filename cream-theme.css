@@ -2168,3 +2168,109 @@ html {
     padding: 18px 18px calc(16px + env(safe-area-inset-bottom, 0px));
   }
 }
+
+
+/* === Reader & TOC Umbra-Blog Polish === */
+.reader-shell {
+  max-width: 1220px;
+  width: 100%;
+  margin-inline: auto;
+  gap: 28px;
+}
+.reader-container {
+  padding: 36px 48px 48px;
+}
+.reader-body {
+  max-width: 100%;
+  font-size: 15.5px;
+  line-height: 1.92;
+}
+.reader-lead {
+  border: 0;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  background: color-mix(in srgb, var(--bg-raised) 62%, transparent);
+  padding: 14px 18px;
+  margin-bottom: 24px;
+}
+.reader-body blockquote {
+  border-left: 3px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  background: color-mix(in srgb, var(--bg-raised) 62%, transparent);
+  padding: 12px 18px;
+}
+.code-wrap {
+  border-radius: 14px;
+  border: 1px solid var(--hairline);
+  background-color: var(--bg-page);
+  overflow: hidden;
+}
+.code-copy {
+  border-radius: 8px;
+}
+.reader-body code {
+  border-radius: 6px;
+  padding: 2px 6px;
+  background-color: var(--bg-raised);
+  border: 1px solid var(--hairline);
+  font-size: 0.9em;
+}
+.reader-body pre code {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+}
+.reader-body img,
+.reader-body .md-table-wrap {
+  border-radius: 14px;
+}
+
+/* TOC Sidebar Card & Inner Elements */
+.toc-aside {
+  border-radius: var(--radius-card);
+  padding: 18px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-card);
+}
+.reader-progress-card {
+  border-radius: var(--radius-inner);
+  padding: 10px 12px;
+  background-color: var(--bg-raised);
+  border: 1px solid var(--hairline);
+}
+.toc-link {
+  border-radius: 10px;
+  border-left: 0;
+  padding: 8px 12px;
+  transition: background-color var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out);
+}
+.toc-link.is-active {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  font-weight: var(--weight-strong);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.toc-aside .bot-console-status,
+.bot-console-status {
+  border-radius: var(--radius-control);
+  border: 1px solid var(--hairline);
+  background-color: var(--bg-raised);
+  padding: 8px 12px;
+}
+.reader-actions-bar,
+.comment-item,
+.comment-guest-bar {
+  border-radius: var(--radius-inner);
+}
+
+@media (max-width: 768px) {
+  .reader-container {
+    padding: 22px 18px 32px;
+  }
+  .toc-aside {
+    padding: 14px;
+    border-radius: var(--radius-panel);
+  }
+}
