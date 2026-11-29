@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light" data-palette="blue">
+<html lang="zh-CN" data-theme="light" data-palette="vermilion">
 <head>
   <meta charset="UTF-8" />
-  <script>try{var m=localStorage.getItem("xxoxovx-theme")||"system",d=window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",m==="system"?(d?"dark":"light"):m);}catch{}</script>
+  <script>try{var m=localStorage.getItem("xxoxovx-theme")||"system",d=window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",m==="system"?(d?"dark":"light"):m);var pm={blue:"vermilion",green:"pine",orange:"terracotta",purple:"burgundy"},raw=localStorage.getItem("xxoxovx-palette")||"vermilion",p=pm[raw]||raw;if(/^(vermilion|prussian|pine|terracotta|burgundy)$/.test(p))document.documentElement.setAttribute("data-palette",p);}catch{}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
   <meta name="color-scheme" content="light dark" />
   <meta name="darkreader-lock" />
@@ -3119,7 +3119,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="./cream-theme.css?v=swiss-editorial5" />
+  <link rel="stylesheet" href="./cream-theme.css?v=swiss-palettes1" />
 </head>
 <body>
   <canvas id="appleMeshCanvas" aria-hidden="true"></canvas>
@@ -3247,11 +3247,12 @@
             </div>
             <div class="popover-section">
               <span class="popover-label">系统主题色</span>
-              <div class="swatch-row" role="group">
-                <button class="swatch-btn swatch-blue is-active" type="button" data-palette="blue" title="晴空蓝" aria-label="晴空蓝"></button>
-                <button class="swatch-btn swatch-purple" type="button" data-palette="purple" title="星辰紫" aria-label="星辰紫"></button>
-                <button class="swatch-btn swatch-green" type="button" data-palette="green" title="生态绿" aria-label="生态绿"></button>
-                <button class="swatch-btn swatch-orange" type="button" data-palette="orange" title="活力橙" aria-label="活力橙"></button>
+              <div class="swatch-row" role="group" aria-label="全站配色方案">
+                <button class="swatch-btn swatch-vermilion is-active" type="button" data-palette="vermilion" title="01 瑞士朱红" aria-label="01 瑞士朱红"></button>
+                <button class="swatch-btn swatch-prussian" type="button" data-palette="prussian" title="02 普鲁士蓝" aria-label="02 普鲁士蓝"></button>
+                <button class="swatch-btn swatch-pine" type="button" data-palette="pine" title="03 松烟墨绿" aria-label="03 松烟墨绿"></button>
+                <button class="swatch-btn swatch-terracotta" type="button" data-palette="terracotta" title="04 焦糖赤陶" aria-label="04 焦糖赤陶"></button>
+                <button class="swatch-btn swatch-burgundy" type="button" data-palette="burgundy" title="05 勃艮第红" aria-label="05 勃艮第红"></button>
               </div>
               <div class="custom-color-row">
                 <span class="custom-color-dot" id="customColorDot" aria-hidden="true"></span>
@@ -4390,7 +4391,25 @@
     setInterval(updateClock, 1000);
 
     // Theme & Palette
-    const VALID_PALETTES = new Set(["blue", "purple", "green", "orange"]);
+    const VALID_PALETTES = new Set(["vermilion", "prussian", "pine", "terracotta", "burgundy"]);
+    const PALETTE_BG = {
+      vermilion: { light: "#fafafa", dark: "#0e0e10" },
+      prussian: { light: "#f6f8fa", dark: "#0b0f17" },
+      pine: { light: "#f5f6f4", dark: "#0d1210" },
+      terracotta: { light: "#f7f4ef", dark: "#141210" },
+      burgundy: { light: "#f8f6f5", dark: "#110e10" },
+    };
+    function normalizePalette(value) {
+      const legacy = { blue: "vermilion", green: "pine", orange: "terracotta", purple: "burgundy" };
+      const key = legacy[value] || value;
+      return VALID_PALETTES.has(key) ? key : "vermilion";
+    }
+    function syncThemeColorMeta() {
+      const eff = htmlEl.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      const pal = normalizePalette(htmlEl.getAttribute("data-palette"));
+      const bg = (PALETTE_BG[pal] || PALETTE_BG.vermilion)[eff];
+      document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", bg));
+    }
     const VALID_MODES = new Set(["light", "dark", "system"]);
     const systemDarkQuery = window.matchMedia("(prefers-color-scheme: dark)");
     let currentThemeMode = "system";
@@ -4513,6 +4532,7 @@
         appearanceBtn.title = "外观：浅色模式";
         setIconSmooth(themeIcon, '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>');
       }
+      syncThemeColorMeta();
       updateFaviconForTheme(effective);
     }
 
@@ -4596,6 +4616,7 @@
       htmlEl.style.setProperty("--accent-contrast", luminance > 0.62 ? "#18181b" : "#ffffff");
       localStorage.setItem("xxoxovx-palette", "custom");
       localStorage.setItem("xxoxovx-custom-color", hex);
+      if (!silent) localStorage.setItem("xxoxovx-palette-manual", "1");
       swatchBtns.forEach((btn) => btn.classList.remove("is-active"));
       if (customColorInput) customColorInput.value = hex;
       if (customColorDot) customColorDot.style.backgroundColor = hex;
@@ -4603,7 +4624,7 @@
       return true;
     }
 
-    function applyPalette(palette) {
+    function applyPalette(palette, opts = {}) {
       if (palette === "custom") {
         const saved = localStorage.getItem("xxoxovx-custom-color");
         if (saved && applyCustomColor(saved, true)) return;
@@ -4611,10 +4632,12 @@
       htmlEl.style.removeProperty("--accent");
       htmlEl.style.removeProperty("--accent-soft");
       htmlEl.style.removeProperty("--accent-contrast");
-      const next = VALID_PALETTES.has(palette) ? palette : "blue";
+      const next = normalizePalette(palette);
       htmlEl.setAttribute("data-palette", next);
       localStorage.setItem("xxoxovx-palette", next);
+      if (opts && opts.manual) localStorage.setItem("xxoxovx-palette-manual", "1");
       swatchBtns.forEach((btn) => btn.classList.toggle("is-active", btn.dataset.palette === next));
+      syncThemeColorMeta();
       const computedAccent = getComputedStyle(htmlEl).getPropertyValue("--accent").trim();
       if (customColorDot && computedAccent) customColorDot.style.backgroundColor = computedAccent;
       if (customColorInput) customColorInput.value = "";
@@ -4644,7 +4667,7 @@
       localStorage.removeItem("xxoxovx-palette");
     }
     applyThemeMode(localStorage.getItem("xxoxovx-theme") || "system");
-    applyPalette(localStorage.getItem("xxoxovx-palette") || "blue");
+    applyPalette(localStorage.getItem("xxoxovx-palette") || "vermilion");
 
     (function initIntroSplash() {
       const splash = document.getElementById("introSplash");
@@ -4754,7 +4777,7 @@
         toggleThemeWithCircle("system", followSystemBtn);
       });
     }
-    swatchBtns.forEach((btn) => btn.addEventListener("click", () => applyPalette(btn.dataset.palette)));
+    swatchBtns.forEach((btn) => btn.addEventListener("click", () => applyPalette(btn.dataset.palette, { manual: true })));
     if (customColorInput) {
       customColorInput.addEventListener("input", () => {
         const hex = normalizeHexColor(customColorInput.value);
@@ -4820,6 +4843,16 @@
         if (typeof updateFaviconForTheme === "function") updateFaviconForTheme();
       }
       if (!profile) return;
+      if (profile.sitePalette) {
+        const remotePal = normalizePalette(profile.sitePalette);
+        const lastSeen = localStorage.getItem("xxoxovx-site-palette-seen");
+        const manual = localStorage.getItem("xxoxovx-palette-manual") === "1";
+        if (remotePal !== lastSeen || !manual) {
+          localStorage.setItem("xxoxovx-site-palette-seen", remotePal);
+          localStorage.removeItem("xxoxovx-palette-manual");
+          applyPalette(remotePal);
+        }
+      }
       if (isSiteDefault || !siteProfile) siteProfile = JSON.parse(JSON.stringify(profile));
       currentProfile = profile;
       if (isSiteDefault && typeof isLocalPreview !== "undefined" && isLocalPreview) {

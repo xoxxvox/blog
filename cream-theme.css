@@ -2172,3 +2172,266 @@ body.is-reader-open {
     transform: none !important;
   }
 }
+
+/* === 5 Curated Swiss Editorial Dual-Mode Palettes === */
+/* 01 瑞士朱红 (vermilion, default & legacy blue) */
+html:not([data-palette]),
+html[data-palette="blue"],
+html[data-palette="vermilion"] {
+  --bg-page: #fafafa;
+  --bg-card: #ffffff;
+  --bg-card-solid: #ffffff;
+  --bg-popover: #ffffff;
+  --bg-sidebar: #ffffff;
+  --bg-raised: #f1f2f4;
+  --bg-subcard: #f1f2f4;
+  --bg-hover: #e9ebee;
+  --bg-active: #e4e6eb;
+  --text-primary: #09090b;
+  --text-secondary: #3f3f46;
+  --text-muted: #52525b;
+  --line-strong: #18181b;
+  --ink-border: #e4e4e7;
+  --hairline: #e4e4e7;
+  --hairline-strong: #d4d4d8;
+  --paper-edge: #e4e4e7;
+  --accent: #c9321b;
+  --accent-blue: var(--accent);
+  --accent-soft: rgba(201, 50, 27, 0.08);
+  --accent-contrast: #ffffff;
+}
+html[data-theme="dark"]:not([data-palette]),
+html[data-theme="dark"][data-palette="blue"],
+html[data-theme="dark"][data-palette="vermilion"] {
+  --bg-page: #0e0e10;
+  --bg-card: #161619;
+  --bg-card-solid: #161619;
+  --bg-popover: #1b1b1f;
+  --bg-sidebar: #161619;
+  --bg-raised: #1e1e22;
+  --bg-subcard: #1e1e22;
+  --bg-hover: #27272d;
+  --bg-active: #303038;
+  --text-primary: #f4f4f5;
+  --text-secondary: #c4c4cc;
+  --text-muted: #9a9aa6;
+  --line-strong: #e4e4e7;
+  --ink-border: #2a2a30;
+  --hairline: #2a2a30;
+  --hairline-strong: #3f3f46;
+  --paper-edge: #2a2a30;
+  --accent: #f87171;
+  --accent-blue: var(--accent);
+  --accent-soft: rgba(248, 113, 113, 0.14);
+  --accent-contrast: #1b0909;
+}
+
+/* 02 普鲁士蓝 (prussian) */
+html[data-palette="prussian"] {
+  --bg-page: #f6f8fa;
+  --bg-card: #ffffff;
+  --bg-card-solid: #ffffff;
+  --bg-popover: #ffffff;
+  --bg-sidebar: #ffffff;
+  --bg-raised: #eaeff5;
+  --bg-subcard: #eaeff5;
+  --bg-hover: #dfe6ef;
+  --bg-active: #d5dfec;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #52627a;
+  --line-strong: #0f172a;
+  --ink-border: #dce3ec;
+  --hairline: #dce3ec;
+  --hairline-strong: #c6d1df;
+  --paper-edge: #dce3ec;
+  --accent: #1d4ed8;
+  --accent-blue: var(--accent);
+  --accent-soft: rgba(29, 78, 216, 0.09);
+  --accent-contrast: #ffffff;
+}
+html[data-theme="dark"][data-palette="prussian"] {
+  --bg-page: #0b0f17;
+  --bg-card: #131a26;
+  --bg-card-solid: #131a26;
+  --bg-popover: #172030;
+  --bg-sidebar: #131a26;
+  --bg-raised: #1b2434;
+  --bg-subcard: #1b2434;
+  --bg-hover: #243045;
+  --bg-active: #2c3b55;
+  --text-primary: #eef2f8;
+  --text-secondary: #b8c4d9;
+  --text-muted: #8b9bb4;
+  --line-strong: #dce4f2;
+  --ink-border: #243044;
+  --hairline: #243044;
+  --hairline-strong: #334460;
+  --paper-edge: #243044;
+  --accent: #60a5fa;
+  --accent-blue: var(--accent);
+  --accent-soft: rgba(96, 165, 250, 0.14);
+  --accent-contrast: #081426;
+}
+
+/* 03 松烟墨绿 (pine) */
+html[data-palette="pine"],
+html[data-palette="green"] {
+  --bg-page: #f5f6f4;
+  --bg-card: #fbfcfa;
+  --bg-card-solid: #fbfcfa;
+  --bg-popover: #fbfcfa;
+  --bg-sidebar: #fbfcfa;
+  --bg-raised: #eaede8;
+  --bg-subcard: #eaede8;
+  --bg-hover: #dfe4dc;
+  --bg-active: #d4dcd0;
+  --text-primary: #141c18;
+  --text-secondary: #39463f;
+  --text-muted: #55645c;
+  --line-strong: #141c18;
+  --ink-border: #dce1da;
+  --hairline: #dce1da;
+  --hairline-strong: #c6cfc3;
+  --paper-edge: #dce1da;
+  --accent: #1b5e43;
+  --accent-blue: var(--accent);
+  --accent-soft: rgba(27, 94, 67, 0.09);
+  --accent-contrast: #ffffff;
+}
+html[data-theme="dark"][data-palette="pine"],
+html[data-theme="dark"][data-palette="green"] {
+  --bg-page: #0d1210;
+  --bg-card: #141c19;
+  --bg-card-solid: #141c19;
+  --bg-popover: #18221e;
+  --bg-sidebar: #141c19;
+  --bg-raised: #1c2622;
+  --bg-subcard: #1c2622;
+  --bg-hover: #25332d;
+  --bg-active: #2f4038;
+  --text-primary: #edf2ef;
+  --text-secondary: #b6c4bc;
+  --text-muted: #8b9c92;
+  --line-strong: #dce5df;
+  --ink-border: #24312b;
+  --hairline: #24312b;
+  --hairline-strong: #34473e;
+  --paper-edge: #24312b;
+  --accent: #52b788;
+  --accent-blue: var(--accent);
+  --accent-soft: rgba(82, 183, 136, 0.14);
+  --accent-contrast: #071b12;
+}
+
+/* 04 焦糖赤陶 (terracotta) */
+html[data-palette="terracotta"],
+html[data-palette="orange"] {
+  --bg-page: #f7f4ef;
+  --bg-card: #fdfcfa;
+  --bg-card-solid: #fdfcfa;
+  --bg-popover: #fdfcfa;
+  --bg-sidebar: #fdfcfa;
+  --bg-raised: #eee8df;
+  --bg-subcard: #eee8df;
+  --bg-hover: #e5ddd1;
+  --bg-active: #dcd2c4;
+  --text-primary: #1f1b18;
+  --text-secondary: #4a423b;
+  --text-muted: #665c53;
+  --line-strong: #1f1b18;
+  --ink-border: #e2dad0;
+  --hairline: #e2dad0;
+  --hairline-strong: #cfc4b6;
+  --paper-edge: #e2dad0;
+  --accent: #9a4a24;
+  --accent-blue: var(--accent);
+  --accent-soft: rgba(154, 74, 36, 0.09);
+  --accent-contrast: #ffffff;
+}
+html[data-theme="dark"][data-palette="terracotta"],
+html[data-theme="dark"][data-palette="orange"] {
+  --bg-page: #141210;
+  --bg-card: #1c1916;
+  --bg-card-solid: #1c1916;
+  --bg-popover: #221e1a;
+  --bg-sidebar: #1c1916;
+  --bg-raised: #26221e;
+  --bg-subcard: #26221e;
+  --bg-hover: #302b26;
+  --bg-active: #3b352f;
+  --text-primary: #f0ebe4;
+  --text-secondary: #bfb6aa;
+  --text-muted: #988e82;
+  --line-strong: #e6dfd5;
+  --ink-border: #2e2924;
+  --hairline: #2e2924;
+  --hairline-strong: #433c35;
+  --paper-edge: #2e2924;
+  --accent: #dc8d5c;
+  --accent-blue: var(--accent);
+  --accent-soft: rgba(220, 141, 92, 0.15);
+  --accent-contrast: #1e1108;
+}
+
+/* 05 勃艮第红 (burgundy) */
+html[data-palette="burgundy"],
+html[data-palette="purple"] {
+  --bg-page: #f8f6f5;
+  --bg-card: #ffffff;
+  --bg-card-solid: #ffffff;
+  --bg-popover: #ffffff;
+  --bg-sidebar: #ffffff;
+  --bg-raised: #efeae9;
+  --bg-subcard: #efeae9;
+  --bg-hover: #e5dedd;
+  --bg-active: #dad2d0;
+  --text-primary: #1a1416;
+  --text-secondary: #473a3e;
+  --text-muted: #66565b;
+  --line-strong: #1a1416;
+  --ink-border: #e4dcde;
+  --hairline: #e4dcde;
+  --hairline-strong: #cfc2c6;
+  --paper-edge: #e4dcde;
+  --accent: #881d36;
+  --accent-blue: var(--accent);
+  --accent-soft: rgba(136, 29, 54, 0.09);
+  --accent-contrast: #ffffff;
+}
+html[data-theme="dark"][data-palette="burgundy"],
+html[data-theme="dark"][data-palette="purple"] {
+  --bg-page: #110e10;
+  --bg-card: #1a1518;
+  --bg-card-solid: #1a1518;
+  --bg-popover: #201a1e;
+  --bg-sidebar: #1a1518;
+  --bg-raised: #241d21;
+  --bg-subcard: #241d21;
+  --bg-hover: #2f262b;
+  --bg-active: #3a2f35;
+  --text-primary: #f5eff2;
+  --text-secondary: #c7b8bf;
+  --text-muted: #9d8c94;
+  --line-strong: #ebe0e5;
+  --ink-border: #2e2429;
+  --hairline: #2e2429;
+  --hairline-strong: #44363d;
+  --paper-edge: #2e2429;
+  --accent: #e3748d;
+  --accent-blue: var(--accent);
+  --accent-soft: rgba(227, 116, 141, 0.15);
+  --accent-contrast: #22080e;
+}
+
+/* Swatch colors for all 5 Swiss Editorial palettes */
+.swatch-vermilion, .swatch-blue { background-color: #c9321b; }
+.swatch-prussian { background-color: #1d4ed8; }
+.swatch-pine, .swatch-green { background-color: #1b5e43; }
+.swatch-terracotta, .swatch-orange { background-color: #9a4a24; }
+.swatch-burgundy, .swatch-purple { background-color: #881d36; }
+html[data-theme="dark"] .swatch-vermilion, html[data-theme="dark"] .swatch-blue { background-color: #f87171; }
+html[data-theme="dark"] .swatch-prussian { background-color: #60a5fa; }
+html[data-theme="dark"] .swatch-pine, html[data-theme="dark"] .swatch-green { background-color: #52b788; }
+html[data-theme="dark"] .swatch-terracotta, html[data-theme="dark"] .swatch-orange { background-color: #dc8d5c; }
+html[data-theme="dark"] .swatch-burgundy, html[data-theme="dark"] .swatch-purple { background-color: #e3748d; }
