@@ -1119,7 +1119,7 @@ body:has(.blog-private-reader[open]) { overflow: hidden; }
 :where(.tabular, time, .clock-time, .weather-temp, .kpi-value, .stat-value) { font-variant-numeric: tabular-nums lining-nums; }
 html.keyboard-input *, html.keyboard-input *::before, html.keyboard-input *::after { animation: none !important; }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.01ms !important; }
 }
 
@@ -1167,6 +1167,7 @@ html.keyboard-input *, html.keyboard-input *::before, html.keyboard-input *::aft
   max-width: 360px;
   max-height: 88dvh;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 20px 22px;
   gap: 14px;
   border: 1px solid var(--line-strong);
@@ -1179,6 +1180,7 @@ html.keyboard-input *, html.keyboard-input *::before, html.keyboard-input *::aft
   max-width: 380px;
   max-height: 88dvh;
   overflow-y: auto;
+  overscroll-behavior: contain;
   margin-top: 0;
   margin-bottom: 0;
   border-radius: 2px;
@@ -1537,4 +1539,74 @@ html.keyboard-input *, html.keyboard-input *::before, html.keyboard-input *::aft
 .intro-tech-scan,
 .intro-sonar-ring {
   display: none;
+}
+
+/* === Mobile-Native & Apple HIG Final Polish === */
+.profile-card,
+.articles-grid,
+.site-rail-nav,
+.reader-body,
+.account-popover,
+.appearance-popover {
+  overscroll-behavior: contain;
+}
+
+.carousel-box {
+  touch-action: pan-y;
+}
+
+.category-bar,
+#blogPrivateCategoryBar {
+  touch-action: pan-x;
+  -webkit-overflow-scrolling: touch;
+}
+
+button,
+[role="button"],
+.cat-pill,
+.page-btn,
+.tactile-btn,
+.site-rail-item,
+.rail-group-btn {
+  -webkit-touch-callout: none;
+}
+
+.top-bar {
+  padding-top: max(10px, env(safe-area-inset-top, 0px));
+}
+
+.toast {
+  top: calc(20px + env(safe-area-inset-top, 0px));
+}
+
+.footer-card {
+  padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+}
+
+.cat-pill:active,
+.page-btn:active,
+.site-rail-item:active,
+.rail-group-btn:active,
+.console-back-btn:active,
+.account-pop-item:active {
+  transform: scale(0.97);
+}
+
+@media (pointer: coarse) {
+  .tactile-btn,
+  .cat-pill,
+  .page-btn,
+  .console-back-btn,
+  .site-rail-item,
+  .rail-group-btn,
+  .account-pop-item,
+  .modal-btn-primary {
+    min-height: 44px;
+  }
+  .modal-close,
+  .contact-icon-btn,
+  .pwd-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
 }

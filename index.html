@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <script>try{var m=localStorage.getItem("xxoxovx-theme")||"system",d=window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",m==="system"?(d?"dark":"light"):m);}catch{}</script>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
   <meta name="color-scheme" content="light dark" />
   <meta name="darkreader-lock" />
   <title>XXOXOVX  ·  BLOG</title>
@@ -826,8 +826,7 @@
     }
     .carousel-content,
     .carousel-visual {
-      transition: opacity 240ms var(--spring), transform 260ms var(--spring), filter 200ms var(--ease);
-      will-change: opacity, transform, filter;
+      transition: opacity 220ms var(--ease-out), transform 240ms var(--ease-out), filter 180ms var(--ease-out);
     }
     .carousel-box.is-switch-prep .carousel-content,
     .carousel-box.is-switch-prep .carousel-visual {
@@ -1224,8 +1223,7 @@
     .comment-content { margin: 0; font-size: 13px; line-height: 1.65; color: var(--text-secondary); white-space: pre-wrap; word-break: break-word; text-wrap: pretty; }
     .wave-char {
       display: inline-block;
-      animation: waveBlurChar 420ms var(--spring) both;
-      will-change: opacity, filter, transform;
+      animation: waveBlurChar 260ms var(--ease-out) both;
     }
     .wave-tail {
       display: inline;
@@ -1506,7 +1504,7 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      transition: background-color 480ms var(--spring), border-color 300ms var(--ease);
+      transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out);
     }
     [data-theme="dark"] .theme-switch { background-color: rgba(255, 255, 255, 0.22); border-color: rgba(255, 255, 255, 0.16); }
     .theme-switch.is-checked { background-color: var(--accent); border-color: transparent; }
@@ -1517,7 +1515,7 @@
       background-color: #ffffff;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.24);
       transform: translateX(0);
-      transition: transform 520ms var(--spring);
+      transition: transform 220ms var(--ease-out);
     }
     .theme-switch.is-checked .theme-switch-thumb { transform: translateX(20px); }
     ::view-transition-old(root),
@@ -2066,16 +2064,17 @@
     .float-input-wrap .float-input { padding-right: 38px; }
     .float-input:focus { outline: none; box-shadow: var(--shadow-focus); }
     .float-label {
-      position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
-      padding: 0 5px; border-radius: 4px;
+      position: absolute; left: 10px; top: 50%; transform: translateY(-50%) scale(1);
+      transform-origin: left center;
+      padding: 0 5px; border-radius: 2px;
       font-size: 13px; color: var(--text-muted); font-weight: 400; line-height: 1.2;
       pointer-events: none;
-      transition: top 180ms var(--spring), font-size 180ms var(--spring), color 180ms var(--ease), background-color 180ms var(--ease);
+      transition: transform 180ms var(--ease-out), color 160ms var(--ease-out), background-color 160ms var(--ease-out);
     }
     .float-input:focus + .float-label,
     .float-input:not(:placeholder-shown) + .float-label,
     .float-input:-webkit-autofill + .float-label {
-      top: 0; font-size: 11px; font-weight: 500; color: var(--text-secondary);
+      transform: translateY(calc(-50% - 19px)) scale(0.85); font-weight: 500; color: var(--text-secondary);
       background-color: var(--bg-card-solid);
     }
     .float-input:focus + .float-label { color: var(--text-primary); }
@@ -2192,7 +2191,7 @@
     }
     @media (max-width: 600px) { .auth-trigger-btn #authTriggerText { max-width: 110px; } }
     @media (hover: none) {
-      .tactile-btn:hover, .modal-btn-primary:hover, .article-card:hover { transform: none; }
+      .tactile-btn:hover, .modal-btn-primary:hover, .article-card:hover, .swatch-btn:hover, .avatar-ring:hover img, .robot-buddy:hover .robot-head-svg, .bot-console-status:hover .mini-bot-svg, .account-pop-item:hover .account-pop-arrow, .app-avatar-preview:hover { transform: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
@@ -3049,7 +3048,8 @@
       .content-panel { padding: 14px; border-radius: calc(var(--nested-radius) + 14px); }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+      .tactile-btn:hover, .modal-btn-primary:hover, .article-card:hover { transform: none !important; }
     }
 
     /* Stable home sections when categories, pages and featured posts change. */
@@ -3221,7 +3221,7 @@
             <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
           </svg>
         </span>
-        <input type="search" class="search-input" id="searchInput" name="blog_search_query" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" readonly onfocus="this.removeAttribute('readonly')" placeholder="搜索文章标题或简介" aria-label="搜索文章" />
+        <input type="search" class="search-input" id="searchInput" name="blog_search_query" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" readonly onfocus="this.removeAttribute('readonly')" placeholder="搜索文章标题或简介" aria-label="搜索文章" />
         <span class="keycap">Ctrl K</span>
       </div>
 
@@ -3679,7 +3679,7 @@
                 <div class="setting-row">
                   <label class="setting-row-label" for="redeemInviteInput">绑定邀请码</label>
                   <div class="setting-row-control">
-                    <input class="auth-input" id="redeemInviteInput" type="text" placeholder="如 XXXX-XXXX-XXXX" style="flex: 1;" />
+                    <input class="auth-input" id="redeemInviteInput" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="如 XXXX-XXXX-XXXX" style="flex: 1;" />
                     <button class="tactile-btn modal-btn-primary" id="redeemInviteBtn" type="button" style="height: 36px; padding: 0 16px; border-radius: 2px; font-size: 12.5px; flex-shrink: 0;">绑定</button>
                   </div>
                 </div>
@@ -3820,7 +3820,7 @@
         <form class="auth-form" id="authForm" novalidate>
           <div class="auth-field">
             <label for="authUsername">用户名</label>
-            <input class="auth-input" id="authUsername" type="text" placeholder="请输入用户名" required />
+            <input class="auth-input" id="authUsername" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" enterkeyhint="next" placeholder="请输入用户名" required />
           </div>
           <div class="auth-field" id="authEmailField" style="display: none;">
             <label for="authEmail">邮箱</label>
@@ -3835,7 +3835,7 @@
           </div>
           <div class="auth-field" id="authInviteField" style="display: none;">
             <label for="authInviteCode">邀请码（选填）</label>
-            <input class="auth-input" id="authInviteCode" type="text" placeholder="留空注册普通账号" autocomplete="off" />
+            <input class="auth-input" id="authInviteCode" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="留空注册普通账号" autocomplete="off" />
           </div>
           <div class="auth-field">
             <label for="authPassword">密码</label>
@@ -3900,11 +3900,11 @@
           </div>
           <div class="auth-field">
             <label for="forgotUsername">用户名（选填）</label>
-            <input class="auth-input" id="forgotUsername" type="text" placeholder="同邮箱多账号时填写" />
+            <input class="auth-input" id="forgotUsername" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="同邮箱多账号时填写" />
           </div>
           <div class="auth-field">
             <label for="forgotCode">验证码 / 邀请码</label>
-            <input class="auth-input" id="forgotCode" type="text" placeholder="邮箱验证码或原邀请码" autocomplete="off" required />
+            <input class="auth-input" id="forgotCode" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="邮箱验证码或原邀请码" autocomplete="off" required />
           </div>
           <div class="auth-field">
             <label for="forgotNewPwd">新密码</label>
