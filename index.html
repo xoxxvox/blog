@@ -3119,50 +3119,20 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="./cream-theme.css?v=swiss-grid3" />
+  <link rel="stylesheet" href="./cream-theme.css?v=swiss-grid4" />
 </head>
 <body>
   <canvas id="appleMeshCanvas" aria-hidden="true"></canvas>
   <a class="skip-link" href="#mainContent">跳至正文内容</a>
-  <div class="intro-splash swiss-splash" id="introSplash" aria-hidden="true">
-    <div class="swiss-splash-grid-bg" aria-hidden="true">
-      <span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span>
+  <!-- 方案 1：经典横向撕裂开屏动画 (3.42s) -->
+  <div class="intro-splash tear-v1-splash" id="introSplash" data-phase="init" title="点击或按 Esc 跳过开屏" aria-hidden="true">
+    <div class="t1-half t1-half-top">
+      <div class="t1-mirror" data-splash-mirror="v1"></div>
+      <div class="t1-seam-line" aria-hidden="true"></div>
     </div>
-    <div class="swiss-splash-frame">
-      <div class="swiss-splash-top">
-        <div class="swiss-splash-kicker">
-          <i class="swiss-splash-square"></i>
-          <span>NO. 01 // EDITORIAL ARCHIVE</span>
-        </div>
-        <div class="swiss-splash-meta tabular">ZÜRICH 12-COL · CLICK TO SKIP</div>
-      </div>
-      <div class="swiss-splash-body">
-        <div class="swiss-splash-main">
-          <div class="swiss-splash-display">XXOXOVX<span class="swiss-splash-dot">.</span></div>
-          <div class="swiss-splash-edition">BLOG — 个人技术档案</div>
-          <div class="swiss-splash-sub" id="introBrandSub">软路由折腾 · 网络自动化 · 云原生 SERVERLESS</div>
-        </div>
-        <div class="swiss-splash-aside">
-          <div class="swiss-splash-block">
-            <span class="swiss-splash-block-k">ISSUE</span>
-            <span class="swiss-splash-block-v tabular">2026</span>
-          </div>
-          <ul class="swiss-splash-index tabular" id="introTopicChips">
-            <li class="swiss-splash-item is-lit"><span>01</span><span>GRID SYSTEM</span></li>
-            <li class="swiss-splash-item"><span>02</span><span>TYPOGRAPHY</span></li>
-            <li class="swiss-splash-item"><span>03</span><span>ARCHIVE INDEX</span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="swiss-splash-foot">
-        <div class="swiss-splash-track"><span></span></div>
-        <div class="swiss-splash-status tabular">
-          <span id="introStatusText">INDEXING MANUSCRIPTS</span>
-          <span>12-COL / FLAT</span>
-        </div>
-      </div>
+    <div class="t1-half t1-half-bot">
+      <div class="t1-mirror" data-splash-mirror="v1"></div>
+      <div class="t1-seam-line" aria-hidden="true"></div>
     </div>
   </div>
   <div class="progress-track" aria-hidden="true">
@@ -3839,7 +3809,7 @@
 
   <!-- Auth Modal -->
   <div class="contact-modal-backdrop" id="authModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" aria-hidden="true">
-    <div class="contact-modal is-robot-card" id="authModalCard">
+    <div class="contact-modal is-robot-card auth-split-modal" id="authModalCard">
       <div class="robot-buddy" id="robotBuddy" aria-hidden="true">
         <div class="robot-bubble" id="robotBubbleText">哔哔，是谁在那里？</div>
         <svg class="robot-head-svg" viewBox="0 0 108 68" fill="none">
@@ -3865,116 +3835,159 @@
         <div class="robot-foot"></div>
         <div class="robot-foot"></div>
       </div>
-      <div class="modal-head">
-        <h3 class="modal-title" id="authModalTitle">账号登录</h3>
-        <button class="tactile-btn modal-close" id="authModalClose" type="button" aria-label="关闭弹窗"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
-      </div>
-      <div id="authGuestView" style="width: 100%; display: flex; flex-direction: column; gap: 14px;">
-        <div class="auth-tabs" role="tablist">
-          <button class="auth-tab is-active" id="tabLogin" type="button">登录</button>
-          <button class="auth-tab" id="tabRegister" type="button">注册</button>
-        </div>
-        <form class="auth-form" id="authForm" novalidate>
-          <div class="auth-field">
-            <label for="authUsername">用户名</label>
-            <input class="auth-input" id="authUsername" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" enterkeyhint="next" placeholder="请输入用户名" required />
+      <!-- 方案 1 · 左右分屏：左侧内容，右侧登录注册框 -->
+      <div class="auth-split-shell">
+        <aside class="auth-split-showcase" aria-label="博客刊物导览">
+          <div class="auth-split-top tabular">
+            <span class="auth-split-brand"><i aria-hidden="true"></i><span>XXOXOVX // BLOG</span></span>
+            <span>NO. 01 / 2026</span>
           </div>
-          <div class="auth-field" id="authEmailField" style="display: none;">
-            <label for="authEmail">邮箱</label>
-            <input class="auth-input" id="authEmail" type="email" placeholder="如：name@example.com" />
+          <figure class="auth-split-figure" aria-hidden="true">
+            <svg viewBox="0 0 560 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="authEdSky" x1="0" y1="0" x2="560" y2="300" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#263440"/>
+                  <stop offset="55%" stop-color="#1a242d"/>
+                  <stop offset="100%" stop-color="#11171d"/>
+                </linearGradient>
+                <radialGradient id="authEdSun" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(415 86) rotate(90) scale(72)">
+                  <stop offset="0%" stop-color="#f5e6cf" stop-opacity="0.92"/>
+                  <stop offset="62%" stop-color="#e7c6a0" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="#e7c6a0" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="560" height="300" fill="url(#authEdSky)"/>
+              <circle cx="415" cy="86" r="72" fill="url(#authEdSun)"/>
+              <circle cx="415" cy="86" r="22" fill="#f7ebd8" fill-opacity="0.9"/>
+              <path d="M0 220 C110 164, 210 194, 320 162 C410 136, 490 164, 560 144 L560 300 L0 300 Z" fill="#18222b"/>
+              <path d="M0 248 C130 212, 250 242, 370 210 C455 186, 515 202, 560 192 L560 300 L0 300 Z" fill="#10171e"/>
+              <line x1="28" y1="268" x2="532" y2="268" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+            </svg>
+          </figure>
+          <div class="auth-split-copy">
+            <p class="auth-split-kicker tabular">EDITORIAL ARCHIVE</p>
+            <h4 class="auth-split-headline">XXOXOVX<span class="auth-split-dot">.</span></h4>
+            <p class="auth-split-desc">记录软路由折腾、网络自动化与云原生 Serverless 实践。登录后可参与评论交流并同步个人资料。</p>
           </div>
-          <div class="auth-field" id="authEmailCodeField" style="display: none;">
-            <label for="authEmailCode">邮箱验证码</label>
-            <div style="display:flex;gap:8px;">
-              <input class="auth-input" id="authEmailCode" type="text" inputmode="numeric" maxlength="6" placeholder="输入 6 位验证码" autocomplete="one-time-code" style="flex:1;" />
-              <button class="tactile-btn copy-btn" id="authSendRegCodeBtn" type="button" style="height:38px;padding:0 12px;font-size:12px;flex-shrink:0;">发送验证码</button>
+          <div class="auth-split-foot tabular">
+            <span class="auth-split-pill">X26 // AUTH</span>
+            <span>CLOUDFLARE D1</span>
+          </div>
+        </aside>
+
+        <div class="auth-split-form">
+          <div class="modal-head">
+            <h3 class="modal-title" id="authModalTitle">账号登录</h3>
+            <button class="tactile-btn modal-close" id="authModalClose" type="button" aria-label="关闭弹窗"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+          </div>
+          <div id="authGuestView" style="width: 100%; display: flex; flex-direction: column; gap: 14px;">
+            <div class="auth-tabs" role="tablist">
+              <button class="auth-tab is-active" id="tabLogin" type="button">登录</button>
+              <button class="auth-tab" id="tabRegister" type="button">注册</button>
             </div>
-          </div>
-          <div class="auth-field" id="authInviteField" style="display: none;">
-            <label for="authInviteCode">邀请码（选填）</label>
-            <input class="auth-input" id="authInviteCode" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="留空注册普通账号" autocomplete="off" />
-          </div>
-          <div class="auth-field">
-            <label for="authPassword">密码</label>
-            <div class="auth-input-wrap">
-              <input class="auth-input" id="authPassword" type="password" placeholder="请输入密码" required />
-              <button class="pwd-toggle" type="button" data-target="authPassword" data-visible="false" aria-label="显示密码">
-                <svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
-                  <circle cx="12" cy="12" r="3"></circle>
-                </svg>
-                <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.06-5.94"></path>
-                  <path d="M9.9 4.24A10.94 10.94 0 0 1 12 4c6.5 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19"></path>
-                  <line x1="1" y1="1" x2="23" y2="23"></line>
-                </svg>
-              </button>
-            </div>
-            <div class="pwd-strength-wrap" id="pwdStrengthWrap" data-level="0">
-              <div class="pwd-strength-row">
-                <div class="pwd-strength-bars" aria-hidden="true">
-                  <span class="pwd-strength-bar"></span>
-                  <span class="pwd-strength-bar"></span>
-                  <span class="pwd-strength-bar"></span>
-                  <span class="pwd-strength-bar"></span>
-                </div>
-                <span class="pwd-strength-text" id="pwdStrengthText">待输入</span>
+            <form class="auth-form" id="authForm" novalidate>
+              <div class="auth-field">
+                <label for="authUsername">用户名</label>
+                <input class="auth-input" id="authUsername" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" enterkeyhint="next" placeholder="请输入用户名" required />
               </div>
-            </div>
+              <div class="auth-field" id="authEmailField" style="display: none;">
+                <label for="authEmail">邮箱</label>
+                <input class="auth-input" id="authEmail" type="email" placeholder="如：name@example.com" />
+              </div>
+              <div class="auth-field" id="authEmailCodeField" style="display: none;">
+                <label for="authEmailCode">邮箱验证码</label>
+                <div style="display:flex;gap:8px;">
+                  <input class="auth-input" id="authEmailCode" type="text" inputmode="numeric" maxlength="6" placeholder="输入 6 位验证码" autocomplete="one-time-code" style="flex:1;" />
+                  <button class="tactile-btn copy-btn" id="authSendRegCodeBtn" type="button" style="height:40px;padding:0 12px;font-size:12px;flex-shrink:0;">发送验证码</button>
+                </div>
+              </div>
+              <div class="auth-field" id="authInviteField" style="display: none;">
+                <label for="authInviteCode">邀请码（选填）</label>
+                <input class="auth-input" id="authInviteCode" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="留空注册普通账号" autocomplete="off" />
+              </div>
+              <div class="auth-field">
+                <label for="authPassword">密码</label>
+                <div class="auth-input-wrap">
+                  <input class="auth-input" id="authPassword" type="password" placeholder="请输入密码" required />
+                  <button class="pwd-toggle" type="button" data-target="authPassword" data-visible="false" aria-label="显示密码">
+                    <svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.06-5.94"></path>
+                      <path d="M9.9 4.24A10.94 10.94 0 0 1 12 4c6.5 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                      <line x1="1" y1="1" x2="23" y2="23"></line>
+                    </svg>
+                  </button>
+                </div>
+                <div class="pwd-strength-wrap" id="pwdStrengthWrap" data-level="0">
+                  <div class="pwd-strength-row">
+                    <div class="pwd-strength-bars" aria-hidden="true">
+                      <span class="pwd-strength-bar"></span>
+                      <span class="pwd-strength-bar"></span>
+                      <span class="pwd-strength-bar"></span>
+                      <span class="pwd-strength-bar"></span>
+                    </div>
+                    <span class="pwd-strength-text" id="pwdStrengthText">待输入</span>
+                  </div>
+                </div>
+              </div>
+              <div class="auth-field" id="authConfirmField" style="display: none;">
+                <label for="authConfirm">确认密码</label>
+                <div class="auth-input-wrap">
+                  <input class="auth-input" id="authConfirm" type="password" placeholder="请再次输入密码" />
+                  <button class="pwd-toggle" type="button" data-target="authConfirm" data-visible="false" aria-label="显示密码">
+                    <svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.06-5.94"></path>
+                      <path d="M9.9 4.24A10.94 10.94 0 0 1 12 4c6.5 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                      <line x1="1" y1="1" x2="23" y2="23"></line>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="auth-error" id="authError" role="alert"></div>
+              <div style="display:flex;justify-content:flex-end;margin-top:-4px;" id="authForgotRow">
+                <button type="button" id="authForgotBtn" style="border:0;background:none;color:var(--accent);font-size:12px;font-weight:600;cursor:pointer;padding:2px 0;">忘记密码？</button>
+              </div>
+              <button class="modal-btn modal-btn-primary auth-submit" id="authSubmitBtn" type="submit">登录</button>
+            </form>
           </div>
-          <div class="auth-field" id="authConfirmField" style="display: none;">
-            <label for="authConfirm">确认密码</label>
-            <div class="auth-input-wrap">
-              <input class="auth-input" id="authConfirm" type="password" placeholder="请再次输入密码" />
-              <button class="pwd-toggle" type="button" data-target="authConfirm" data-visible="false" aria-label="显示密码">
-                <svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
-                  <circle cx="12" cy="12" r="3"></circle>
-                </svg>
-                <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.06-5.94"></path>
-                  <path d="M9.9 4.24A10.94 10.94 0 0 1 12 4c6.5 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19"></path>
-                  <line x1="1" y1="1" x2="23" y2="23"></line>
-                </svg>
-              </button>
-            </div>
+          <div id="authForgotView" style="width: 100%; display: none; flex-direction: column; gap: 12px;">
+            <form class="auth-form" id="forgotForm" novalidate>
+              <div class="auth-field">
+                <label for="forgotEmail">注册邮箱</label>
+                <div style="display:flex;gap:8px;">
+                  <input class="auth-input" id="forgotEmail" type="email" placeholder="绑定邮箱" required style="flex:1;" />
+                  <button class="tactile-btn copy-btn" id="forgotSendBtn" type="button" style="height:40px;padding:0 12px;font-size:12px;flex-shrink:0;">发送验证码</button>
+                </div>
+              </div>
+              <div class="auth-field">
+                <label for="forgotUsername">用户名（选填）</label>
+                <input class="auth-input" id="forgotUsername" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="同邮箱多账号时填写" />
+              </div>
+              <div class="auth-field">
+                <label for="forgotCode">验证码 / 邀请码</label>
+                <input class="auth-input" id="forgotCode" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="邮箱验证码或原邀请码" autocomplete="off" required />
+              </div>
+              <div class="auth-field">
+                <label for="forgotNewPwd">新密码</label>
+                <input class="auth-input" id="forgotNewPwd" type="password" placeholder="至少 6 位" autocomplete="new-password" required />
+              </div>
+              <div class="auth-error" id="forgotStatus" role="alert"></div>
+              <div style="display:flex;gap:8px;">
+                <button class="tactile-btn" id="forgotBackBtn" type="button" style="flex:0 0 auto;padding:0 16px;">返回</button>
+                <button class="modal-btn modal-btn-primary auth-submit" id="forgotSubmitBtn" type="submit" style="flex:1;">重置密码</button>
+              </div>
+            </form>
           </div>
-          <div class="auth-error" id="authError" role="alert"></div>
-          <div style="display:flex;justify-content:flex-end;margin-top:-4px;" id="authForgotRow">
-            <button type="button" id="authForgotBtn" style="border:0;background:none;color:var(--accent);font-size:12px;font-weight:600;cursor:pointer;padding:2px 0;">忘记密码？</button>
-          </div>
-          <button class="modal-btn modal-btn-primary auth-submit" id="authSubmitBtn" type="submit">登录</button>
-        </form>
+        </div>
       </div>
-      <div id="authForgotView" style="width: 100%; display: none; flex-direction: column; gap: 12px;">
-        <form class="auth-form" id="forgotForm" novalidate>
-          <div class="auth-field">
-            <label for="forgotEmail">注册邮箱</label>
-            <div style="display:flex;gap:8px;">
-              <input class="auth-input" id="forgotEmail" type="email" placeholder="绑定邮箱" required style="flex:1;" />
-              <button class="tactile-btn copy-btn" id="forgotSendBtn" type="button" style="height:38px;padding:0 12px;font-size:12px;flex-shrink:0;">发送验证码</button>
-            </div>
-          </div>
-          <div class="auth-field">
-            <label for="forgotUsername">用户名（选填）</label>
-            <input class="auth-input" id="forgotUsername" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="同邮箱多账号时填写" />
-          </div>
-          <div class="auth-field">
-            <label for="forgotCode">验证码 / 邀请码</label>
-            <input class="auth-input" id="forgotCode" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="邮箱验证码或原邀请码" autocomplete="off" required />
-          </div>
-          <div class="auth-field">
-            <label for="forgotNewPwd">新密码</label>
-            <input class="auth-input" id="forgotNewPwd" type="password" placeholder="至少 6 位" autocomplete="new-password" required />
-          </div>
-          <div class="auth-error" id="forgotStatus" role="alert"></div>
-          <div style="display:flex;gap:8px;">
-            <button class="tactile-btn" id="forgotBackBtn" type="button" style="flex:0 0 auto;padding:0 16px;">返回</button>
-            <button class="modal-btn modal-btn-primary auth-submit" id="forgotSubmitBtn" type="submit" style="flex:1;">重置密码</button>
-          </div>
-        </form>
-      </div>
-          </div>
+    </div>
   </div>
 
   <!-- Switch Account Modal -->
@@ -4643,29 +4656,61 @@
       const timers = [];
       let closed = false;
 
-      function finishSplash() {
+      function buildWordmarkHTML(text) {
+        let idx = 0;
+        return Array.from(text).map((ch) => {
+          if (ch === " ") return '<span class="wm-space" aria-hidden="true"></span>';
+          const delay = idx * 28;
+          idx += 1;
+          return `<span class="wm-char-mask"><span class="wm-char" style="transition-delay:${delay}ms;">${ch}</span></span>`;
+        }).join("");
+      }
+
+      const mirrorHTML = `
+        <span class="corner-tag tl"><i class="corner-dot"></i>XXOXOVX // BLOG</span>
+        <span class="corner-tag tr">ISSUE 2026 · NO.01</span>
+        <span class="corner-tag bl">ZÜRICH 12-COL SYSTEM</span>
+        <span class="corner-tag br">CLICK / ESC TO SKIP</span>
+        <div class="wordmark-row" aria-hidden="true">${buildWordmarkHTML("XXOXOVX BLOG")}</div>
+        <div class="hero-badge" aria-hidden="true">X<span class="hero-badge-sup">26</span></div>
+      `;
+      splash.querySelectorAll('[data-splash-mirror="v1"]').forEach((el) => { el.innerHTML = mirrorHTML; });
+
+      function onEscSkip(e) {
+        if (e.key === "Escape") finishSplash(true);
+      }
+
+      function finishSplash(instant = false) {
         if (closed) return;
         closed = true;
         timers.forEach((t) => clearTimeout(t));
         timers.length = 0;
-        splash.classList.add("is-leaving");
+        document.removeEventListener("keydown", onEscSkip);
+        splash.setAttribute("data-phase", "tear");
+        splash.classList.add("is-done");
         if (pageShell) pageShell.classList.remove("is-expand-prep");
-        setTimeout(() => { splash.style.display = "none"; }, reduced ? 120 : 300);
+        setTimeout(() => { splash.style.display = "none"; }, reduced || instant ? 240 : 620);
       }
 
-      const items = Array.from(splash.querySelectorAll(".swiss-splash-item"));
-      const statusEl = document.getElementById("introStatusText");
-      splash.addEventListener("click", finishSplash);
+      splash.addEventListener("click", () => finishSplash(true));
+      document.addEventListener("keydown", onEscSkip);
+
       if (reduced) {
-        timers.push(setTimeout(finishSplash, 260));
+        timers.push(setTimeout(() => finishSplash(true), 180));
         return;
       }
-      timers.push(setTimeout(() => { items[1]?.classList.add("is-lit"); }, 260));
+
+      void splash.offsetWidth;
+      timers.push(setTimeout(() => splash.setAttribute("data-phase", "wordmark"), 40));
+      timers.push(setTimeout(() => splash.setAttribute("data-phase", "badge"), 960));
+      timers.push(setTimeout(() => splash.setAttribute("data-phase", "crack"), 1760));
+      timers.push(setTimeout(() => splash.setAttribute("data-phase", "tear"), 2340));
+      timers.push(setTimeout(() => { if (pageShell) pageShell.classList.remove("is-expand-prep"); }, 2580));
       timers.push(setTimeout(() => {
-        items[2]?.classList.add("is-lit");
-        if (statusEl) statusEl.textContent = "ARCHIVE READY";
-      }, 540));
-      timers.push(setTimeout(finishSplash, 880));
+        splash.classList.add("is-done");
+        document.removeEventListener("keydown", onEscSkip);
+      }, 2740));
+      timers.push(setTimeout(() => { splash.style.display = "none"; closed = true; }, 3150));
     })();
     const syncSystemTheme = () => { if (currentThemeMode === "system") applyThemeMode("system"); };
     if (systemDarkQuery.addEventListener) systemDarkQuery.addEventListener("change", syncSystemTheme);
