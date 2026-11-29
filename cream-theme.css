@@ -2274,3 +2274,459 @@ html {
     border-radius: var(--radius-panel);
   }
 }
+
+
+/* === Umbra-Blog Immersive Reader Window & Logic === */
+body.is-reader-open {
+  overflow: hidden;
+}
+
+#readerPage.reader-page {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  padding: 16px;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transform: none;
+  transition: opacity 220ms var(--ease);
+}
+#readerPage.reader-page.is-open {
+  display: flex;
+}
+#readerPage.reader-page.is-enter-prep,
+#readerPage.reader-page.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+#readerPage.reader-page.is-enter-prep .reader-window,
+#readerPage.reader-page.is-leaving .reader-window {
+  transform: translateY(10px) scale(0.985);
+}
+
+.reader-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--backdrop, rgb(8 7 6 / 0.72));
+  backdrop-filter: blur(12px) brightness(0.78) saturate(0.75);
+  -webkit-backdrop-filter: blur(12px) brightness(0.78) saturate(0.75);
+}
+
+.reader-window {
+  position: relative;
+  z-index: 1;
+  width: min(1240px, calc(100vw - 32px));
+  height: min(92dvh, 940px);
+  max-height: 92dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background-color: var(--r-bg, var(--bg-card));
+  color: var(--r-text, var(--text-primary));
+  border: 1px solid var(--r-line, var(--hairline));
+  box-shadow:
+    0 24px 80px rgb(0 0 0 / 0.42),
+    0 4px 16px rgb(0 0 0 / 0.22),
+    inset 0 1px 0 var(--glass-specular);
+  transform: translateY(0) scale(1);
+  transition: transform 240ms var(--ease), width 240ms var(--ease), height 240ms var(--ease), border-radius 240ms var(--ease);
+}
+
+#readerPage.is-expanded {
+  padding: 0;
+}
+#readerPage.is-expanded .reader-window {
+  width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+}
+#readerPage.is-expanded .reader-shell {
+  max-width: 1380px;
+}
+
+/* Top Reading Toolbar */
+.reader-tools-wrap {
+  position: relative;
+  flex: 0 0 auto;
+  z-index: 25;
+}
+.reader-tools {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 20px;
+  background: var(--r-glass, var(--glass-bg));
+  backdrop-filter: saturate(175%) blur(16px);
+  -webkit-backdrop-filter: saturate(175%) blur(16px);
+  border-bottom: 1px solid var(--r-line, var(--hairline));
+}
+.reader-tool-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.reader-tool-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--r-line, var(--hairline-strong));
+  margin: 0 2px;
+}
+.reader-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--r-muted, var(--text-secondary));
+  font-size: 12.5px;
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out), transform 140ms var(--ease-out);
+}
+.reader-tool-btn.reader-tool-icon {
+  width: 32px;
+  padding: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .reader-tool-btn:hover {
+    background: var(--r-hover, var(--bg-raised));
+    color: var(--r-text, var(--text-primary));
+  }
+}
+.reader-tool-btn:active {
+  transform: scale(0.96);
+}
+.reader-tool-btn[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+.reader-remain-badge {
+  font-size: 12px;
+  color: var(--r-muted, var(--text-muted));
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--r-aside, var(--bg-raised));
+  border: 1px solid var(--r-line, var(--hairline));
+  white-space: nowrap;
+}
+.reader-top-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  pointer-events: none;
+  overflow: hidden;
+}
+.reader-top-progress > i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 100ms linear;
+}
+
+/* Scrollable Inner Body & 236px Left Outline Layout */
+.reader-scroll-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px 32px 52px;
+}
+.reader-shell {
+  max-width: 1180px;
+  width: 100%;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+#readerPage.aside-open .reader-shell {
+  grid-template-columns: 236px minmax(0, 1fr);
+}
+#readerPage:not(.aside-open) .toc-aside {
+  display: none;
+}
+
+#readerPage .toc-aside {
+  position: sticky;
+  top: 0;
+  max-height: calc(100% - 8px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+  border-radius: var(--radius-panel);
+  background: var(--r-aside, var(--bg-raised));
+  border: 1px solid var(--r-line, var(--hairline));
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#readerPage .reader-progress-card {
+  background: var(--r-bg, var(--bg-card));
+  border: 1px solid var(--r-line, var(--hairline));
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+#readerPage .toc-link {
+  color: var(--r-muted, var(--text-secondary));
+  font-size: 12.5px;
+  line-height: 1.45;
+  padding: 7px 10px;
+  border-radius: 9px;
+}
+
+#readerPage .reader-container {
+  width: var(--reader-layout-width, 88%);
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 12px 24px 36px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+.reader-meta-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+#readerPage .reader-title {
+  color: var(--r-text, var(--text-primary));
+  margin-bottom: 16px;
+}
+#readerPage .reader-body {
+  max-width: 100%;
+  font-family: var(--reader-font-family, var(--font-sans));
+  font-size: var(--reader-font-size, 18px);
+  line-height: var(--reader-line-height, 1.95);
+  letter-spacing: var(--reader-letter-spacing, 0.3px);
+  color: var(--r-text, var(--text-primary));
+}
+#readerPage .reader-lead {
+  color: var(--r-muted, var(--text-secondary));
+  background: var(--r-aside, color-mix(in srgb, var(--bg-raised) 62%, transparent));
+}
+
+/* Umbra-Blog Reading Settings Popover */
+.umbra-reader-settings {
+  width: 316px;
+  padding: 0;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.urs-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--hairline);
+}
+.urs-head strong {
+  display: block;
+  font-size: 14px;
+  font-weight: var(--weight-strong);
+  color: var(--text-primary);
+}
+.urs-head small {
+  display: block;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.urs-ops {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.urs-reset,
+.urs-mini-btn {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--hairline);
+  background: var(--bg-raised);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+}
+.urs-mini-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+.urs-close {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--bg-raised);
+  color: var(--text-muted);
+  font-size: 12px;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+}
+.urs-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: min(68dvh, 460px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.urs-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.urs-label-row,
+.urs-inline-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.urs-inline-row {
+  flex-direction: row;
+  padding-top: 4px;
+  border-top: 1px solid var(--hairline);
+}
+.urs-label {
+  font-size: 12px;
+  font-weight: var(--weight-medium);
+  color: var(--text-secondary);
+}
+.urs-val {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.urs-step-btns {
+  display: inline-flex;
+  gap: 5px;
+}
+.urs-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 6px;
+}
+.urs-swatch {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 999px;
+  border: 1.5px solid var(--sw-b, var(--hairline-strong));
+  padding: 0;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
+}
+.urs-swatch.is-active {
+  box-shadow: 0 0 0 2px var(--bg-card), 0 0 0 4px var(--accent);
+  transform: scale(1.08);
+}
+.urs-select {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid var(--hairline);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 12.5px;
+}
+.urs-range {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* 9 Umbra-Blog Reading Paper Themes */
+#readerPage.rtheme-white  { --r-bg: #ffffff; --r-text: #22201d; --r-muted: #5c564e; --r-aside: #f6f5f2; --r-hover: #eceae5; --r-line: rgb(34 32 29 / 0.1); --r-glass: rgb(255 255 255 / 0.86); }
+#readerPage.rtheme-warm   { --r-bg: #f7f3ea; --r-text: #2b251f; --r-muted: #5d5246; --r-aside: #efe9dc; --r-hover: #e5dccb; --r-line: rgb(72 54 34 / 0.11); --r-glass: rgb(247 243 234 / 0.86); }
+#readerPage.rtheme-mist   { --r-bg: #f1f4f3; --r-text: #1f2826; --r-muted: #50605c; --r-aside: #e6ecea; --r-hover: #dbe3e0; --r-line: rgb(31 40 38 / 0.1); --r-glass: rgb(241 244 243 / 0.86); }
+#readerPage.rtheme-amber  { --r-bg: #f5ead6; --r-text: #302417; --r-muted: #66523c; --r-aside: #ecdfc5; --r-hover: #e2d1b2; --r-line: rgb(92 64 32 / 0.13); --r-glass: rgb(245 234 214 / 0.86); }
+#readerPage.rtheme-sage   { --r-bg: #edf3ed; --r-text: #1d2b20; --r-muted: #4b6150; --r-aside: #e1ebe1; --r-hover: #d5e2d5; --r-line: rgb(29 43 32 / 0.1); --r-glass: rgb(237 243 237 / 0.86); }
+#readerPage.rtheme-celadon{ --r-bg: #ecf2f6; --r-text: #1b2630; --r-muted: #4c5f70; --r-aside: #e0e9ef; --r-hover: #d3e0e8; --r-line: rgb(27 38 48 / 0.1); --r-glass: rgb(236 242 246 / 0.86); }
+#readerPage.rtheme-ash    { --r-bg: #e7e7e7; --r-text: #1f1f1f; --r-muted: #545454; --r-aside: #dcdcdc; --r-hover: #d0d0d0; --r-line: rgb(31 31 31 / 0.11); --r-glass: rgb(231 231 231 / 0.86); }
+#readerPage.rtheme-slate  { --r-bg: #333a42; --r-text: #e6ebf0; --r-muted: #a6b2be; --r-aside: #2a3037; --r-hover: #3d454f; --r-line: rgb(230 235 240 / 0.12); --r-glass: rgb(51 58 66 / 0.86); }
+#readerPage.rtheme-night  { --r-bg: #1a1816; --r-text: #eae4da; --r-muted: #a69c8e; --r-aside: #23201c; --r-hover: #2d2924; --r-line: rgb(234 224 210 / 0.1); --r-glass: rgb(26 24 22 / 0.86); }
+
+/* Responsive Mobile Standalone Fullscreen Reader */
+@media (max-width: 1024px) {
+  #readerPage.aside-open .reader-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #readerPage .toc-aside {
+    position: static;
+    max-height: none;
+  }
+  #readerPage .reader-container {
+    width: 100%;
+    padding: 8px 12px 32px;
+  }
+}
+@media (max-width: 768px) {
+  #readerPage.reader-page {
+    padding: 0;
+  }
+  .reader-window {
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: 0;
+    box-shadow: none;
+  }
+  .reader-tools {
+    padding: max(10px, env(safe-area-inset-top, 0px)) 12px 10px;
+  }
+  .reader-remain-badge,
+  #readerExpandBtn {
+    display: none;
+  }
+  .reader-scroll-body {
+    padding: 16px 16px calc(36px + env(safe-area-inset-bottom, 0px));
+  }
+  #readerPage .reader-container {
+    width: 100%;
+    padding: 4px 0 28px;
+  }
+  .umbra-reader-settings {
+    width: min(316px, calc(100vw - 24px));
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .reader-backdrop,
+  .reader-tools {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .reader-tools {
+    background: var(--r-bg, var(--bg-card-solid));
+  }
+}

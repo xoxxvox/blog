@@ -3488,133 +3488,232 @@
     </div>
 
     <!-- Reader -->
-    <main class="reader-page" id="readerPage" aria-live="polite">
-      <div class="reader-shell">
-        <article class="surface reader-container">
-          <div class="reader-top" style="flex-wrap: wrap; gap: 10px;">
-            <div class="reader-top-left tabular">
-              <button class="tactile-btn reader-back" id="backToListBtn" type="button">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
-                <span>返回首页</span>
+    <main class="reader-page aside-open" id="readerPage" aria-live="polite" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+      <div class="reader-backdrop" id="readerBackdrop" aria-hidden="true"></div>
+      <div class="reader-window" id="readerWindow">
+        <div class="reader-tools-wrap" id="readerToolsWrap">
+          <nav class="reader-tools" aria-label="文章阅读工具">
+            <div class="reader-tool-group">
+              <button class="reader-tool-btn" id="backToListBtn" type="button" title="返回首页 (Esc)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+                <span>返回</span>
               </button>
-              <span class="reader-top-sep" aria-hidden="true"></span>
-              <span class="article-tag" id="readerCat"></span>
-              <span id="readerDate" style="font-size: 12.5px; color: var(--text-muted);"></span>
-            </div>
-            <div class="reader-font-controls apple-pop-anchor">
-              <button class="tactile-btn copy-btn" id="readerAABtn" type="button" style="height: 28px; padding: 0 12px; font-size: 12px; font-weight: 600;" aria-haspopup="true" aria-expanded="false">AA</button>
-              <div class="apple-popover" id="readerAAPopover">
-                <div class="apple-pop-row">
-                  <span class="apple-pop-label">字号调节</span>
-                  <div style="display: inline-flex; gap: 6px;">
-                    <button class="tactile-btn copy-btn" id="readerFontDecBtn" type="button" style="height: 26px; padding: 0 10px; font-size: 11.5px;">A-</button>
-                    <button class="tactile-btn copy-btn" id="readerFontIncBtn" type="button" style="height: 26px; padding: 0 10px; font-size: 11.5px;">A+</button>
-                  </div>
-                </div>
-                <div class="apple-pop-row">
-                  <span class="apple-pop-label">阅读视图</span>
-                  <button class="tactile-btn copy-btn" id="readerFocusBtn" type="button" style="height: 26px; padding: 0 11px; font-size: 11.5px;">专注阅读</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <h1 class="reader-title" id="readerTitle"></h1>
-          <p class="reader-lead" id="readerLead"></p>
-          <div class="reader-body" id="readerBody"></div>
-
-          <div class="reader-actions-bar" id="readerActionsBar" aria-label="文章互动">
-            <div class="reader-actions-group">
-              <button class="tactile-btn action-pill-btn" id="likePostBtn" type="button">
-                <span class="action-icon-wrap">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-                </span>
-                <span>点赞</span>
-                <span class="action-pill-count" id="likeCountText">0</span>
+              <span class="reader-tool-sep" aria-hidden="true"></span>
+              <button class="reader-tool-btn" id="readerOutlineBtn" type="button" aria-expanded="true" aria-pressed="true" title="展开 / 收起大纲 (T)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+                <span>大纲</span>
               </button>
-              <button class="tactile-btn action-pill-btn" id="favPostBtn" type="button">
-                <span class="action-icon-wrap">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                </span>
-                <span>收藏</span>
-                <span class="action-pill-count" id="favCountText">0</span>
-              </button>
-              <button class="tactile-btn action-pill-btn" id="jumpCommentBtn" type="button">
+              <button class="reader-tool-btn" id="readerTopCommentBtn" type="button" title="跳至评论">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                 <span>评论</span>
-                <span class="action-pill-count" id="actionCommentCount">0</span>
               </button>
-              <button class="tactile-btn action-pill-btn" id="sharePostBtn" type="button">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
-                <span>转发分享</span>
-                <span class="action-pill-count" id="shareCountText">0</span>
+              <button class="reader-tool-btn reader-tool-icon" id="readerTopUpBtn" type="button" aria-label="回到文章顶部" title="回到顶部">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
               </button>
             </div>
-          </div>
 
-          <nav class="reader-pager">
-            <button class="tactile-btn pager-btn" id="prevPostBtn" type="button">
-              <span class="pager-dir">← 上一篇</span><span class="pager-title" id="prevPostTitle"></span>
-            </button>
-            <button class="tactile-btn pager-btn is-next" id="nextPostBtn" type="button">
-              <span class="pager-dir">下一篇 →</span><span class="pager-title" id="nextPostTitle"></span>
-            </button>
+            <div class="reader-tool-group">
+              <span class="reader-remain-badge tabular" id="readerRemainBadge">0%</span>
+              <button class="reader-tool-btn reader-tool-icon" id="readerExpandBtn" type="button" aria-pressed="false" aria-label="全屏阅读" title="全屏 / 还原窗口 (F)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg>
+              </button>
+              <div class="apple-pop-anchor">
+                <button class="reader-tool-btn" id="readerAABtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="readerAAPopover" title="阅读模式设置 (S / 双击 A)">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <span>设置</span>
+                </button>
+                <section class="apple-popover umbra-reader-settings" id="readerAAPopover" aria-label="阅读模式设置">
+                  <header class="urs-head">
+                    <div>
+                      <strong>阅读模式</strong>
+                      <small>排版变化实时生效</small>
+                    </div>
+                    <div class="urs-ops">
+                      <button type="button" class="urs-reset" id="readerPrefsResetBtn">恢复默认</button>
+                      <button type="button" class="urs-close" id="readerPrefsCloseBtn" aria-label="关闭设置">✕</button>
+                    </div>
+                  </header>
+                  <div class="urs-body">
+                    <div class="urs-block">
+                      <div class="urs-label-row">
+                        <span class="urs-label">纸张主题</span>
+                        <button type="button" class="urs-mini-btn" id="readerThemeInheritBtn">跟随站点</button>
+                      </div>
+                      <div class="urs-swatch-grid" id="readerThemeSwatches" role="group" aria-label="阅读主题色">
+                        <button type="button" class="urs-swatch" data-rtheme="white" style="background:#ffffff;--sw-b:#d2cec6" title="素白宣纸" aria-label="素白宣纸"></button>
+                        <button type="button" class="urs-swatch" data-rtheme="warm" style="background:#f7f3ea;--sw-b:#d4cab6" title="宣纸暖白" aria-label="宣纸暖白"></button>
+                        <button type="button" class="urs-swatch" data-rtheme="mist" style="background:#f1f4f3;--sw-b:#cbd3d0" title="晨雾微灰" aria-label="晨雾微灰"></button>
+                        <button type="button" class="urs-swatch" data-rtheme="amber" style="background:#f5ead6;--sw-b:#d5c19c" title="古卷米黄" aria-label="古卷米黄"></button>
+                        <button type="button" class="urs-swatch" data-rtheme="sage" style="background:#edf3ed;--sw-b:#c4d2c4" title="淡竹青绿" aria-label="淡竹青绿"></button>
+                        <button type="button" class="urs-swatch" data-rtheme="celadon" style="background:#ecf2f6;--sw-b:#c2ced8" title="天青浅蓝" aria-label="天青浅蓝"></button>
+                        <button type="button" class="urs-swatch" data-rtheme="ash" style="background:#e7e7e7;--sw-b:#c2c2c2" title="素纱冷灰" aria-label="素纱冷灰"></button>
+                        <button type="button" class="urs-swatch" data-rtheme="slate" style="background:#333a42;--sw-b:#4c5661" title="松烟深灰" aria-label="松烟深灰"></button>
+                        <button type="button" class="urs-swatch" data-rtheme="night" style="background:#1a1816;--sw-b:#38332d" title="深夜墨韵" aria-label="深夜墨韵"></button>
+                      </div>
+                    </div>
+                    <div class="urs-block">
+                      <span class="urs-label">正文字体</span>
+                      <select class="urs-select" id="readerFontSelect" aria-label="选择正文字体">
+                        <option value="default">默认（雅致无衬线）</option>
+                        <option value="serif">宋体 / 思源宋体</option>
+                        <option value="kaiti">楷体 / 手写韵味</option>
+                        <option value="fangsong">仿宋 / 古籍雕版</option>
+                        <option value="sans">黑体 / 现代无衬线</option>
+                        <option value="mono">等宽 / 代码笔记</option>
+                      </select>
+                    </div>
+                    <div class="urs-block">
+                      <div class="urs-label-row">
+                        <span class="urs-label">字号 <b class="tabular" id="readerFontVal">18px</b></span>
+                        <div class="urs-step-btns">
+                          <button type="button" class="urs-mini-btn" id="readerFontDecBtn">A-</button>
+                          <button type="button" class="urs-mini-btn" id="readerFontIncBtn">A+</button>
+                        </div>
+                      </div>
+                      <input type="range" class="urs-range" id="readerFontRange" min="14" max="28" step="1" value="18" aria-label="字号大小" />
+                    </div>
+                    <div class="urs-block">
+                      <div class="urs-label-row">
+                        <span class="urs-label">版面宽度</span>
+                        <b class="tabular urs-val" id="readerWidthVal">88%</b>
+                      </div>
+                      <input type="range" class="urs-range" id="readerWidthRange" min="65" max="100" step="1" value="88" aria-label="版面宽度" />
+                    </div>
+                    <div class="urs-block">
+                      <div class="urs-label-row">
+                        <span class="urs-label">行距</span>
+                        <b class="tabular urs-val" id="readerLHVal">1.95</b>
+                      </div>
+                      <input type="range" class="urs-range" id="readerLineHeightRange" min="1.4" max="2.6" step="0.05" value="1.95" aria-label="行距" />
+                    </div>
+                    <div class="urs-block">
+                      <div class="urs-label-row">
+                        <span class="urs-label">字距</span>
+                        <b class="tabular urs-val" id="readerLSVal">0.3px</b>
+                      </div>
+                      <input type="range" class="urs-range" id="readerLetterSpacingRange" min="0" max="4" step="0.1" value="0.3" aria-label="字距" />
+                    </div>
+                    <div class="urs-block urs-inline-row">
+                      <span class="urs-label">专注阅读</span>
+                      <button type="button" class="urs-mini-btn" id="readerFocusBtn">专注阅读</button>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+
+            <div class="reader-top-progress" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100">
+              <i id="readerTopProgressFill"></i>
+            </div>
           </nav>
+        </div>
 
-          <section class="reader-comments" id="readerComments" aria-label="文章评论">
-            <div class="comments-head">
-              <h2 class="comments-title">评论交流</h2>
-              <span class="comments-count tabular" id="commentsCount">0 条评论</span>
-            </div>
-            <div class="comment-guest-bar" id="commentGuestBar">
-              <span>登录后可参与文章评论与交流</span>
-              <button class="tactile-btn copy-btn" id="commentLoginBtn" type="button">登录 / 注册</button>
-            </div>
-            <form class="comment-form" id="commentForm" style="display: none;">
-              <textarea class="comment-textarea" id="commentInput" placeholder="写下你的想法..." maxlength="1000" required></textarea>
-              <div class="comment-form-actions">
-                <span class="comment-hint">支持纯文本评论，最多 1000 字</span>
-                <button class="modal-btn modal-btn-primary" style="padding: 0 18px; height: 34px;" id="commentSubmitBtn" type="submit">发表评论</button>
+        <div class="reader-scroll-body" id="readerScrollBody">
+          <div class="reader-shell">
+            <aside class="surface toc-aside" id="tocAside" aria-label="文章目录">
+              <div class="reader-progress-card">
+                <span style="color: var(--text-muted);">阅读进度</span>
+                <span class="reader-progress-pct tabular"><span id="readerProgressPct">0%</span> · <span id="readerTime"></span></span>
               </div>
-            </form>
-            <div class="comment-list" id="commentList"></div>
-          </section>
-        </article>
+              <h2 class="toc-heading">本篇大纲</h2>
+              <nav class="toc-list" id="tocList"></nav>
+              <div class="apple-pop-anchor" style="width: 100%; margin-top: auto; padding-top: 8px;">
+                <div class="apple-popover is-up" id="readerBotPopover">
+                  <div class="apple-pop-title">
+                    <span>阅读伴侣 · AI</span>
+                    <span style="font-weight:500;color:var(--text-muted)">在线</span>
+                  </div>
+                  <div class="apple-bot-actions">
+                    <button class="apple-bot-btn" type="button" data-bot-action="top">↑ 回到文章顶部</button>
+                    <button class="apple-bot-btn" type="button" data-bot-action="comments">跳至评论交流</button>
+                    <button class="apple-bot-btn" type="button" data-bot-action="share">↗ 分享本文链接</button>
+                  </div>
+                </div>
+                <button class="bot-console-status" id="readerBotStatus" type="button" style="width: 100%; justify-content: flex-start;">
+                  <svg class="mini-bot-svg" id="readerBotSvg" viewBox="0 0 28 20" fill="none" aria-hidden="true">
+                    <line x1="14" y1="1.5" x2="14" y2="4.5" stroke="var(--robot-ink)" stroke-width="1.6" stroke-linecap="round" />
+                    <circle cx="14" cy="1.5" r="1.5" fill="var(--robot-antenna)" />
+                    <rect x="4" y="4.5" width="20" height="14" rx="4.5" fill="var(--robot-body)" stroke="var(--robot-ink)" stroke-width="1.6" />
+                    <rect x="7" y="7" width="14" height="9" rx="2.5" fill="var(--robot-screen)" />
+                    <g class="mini-bot-eyes" id="readerBotEyes">
+                      <circle class="mini-bot-eye" cx="11.2" cy="11.5" r="1.4" fill="var(--robot-eye)" />
+                      <circle class="mini-bot-eye" cx="16.8" cy="11.5" r="1.4" fill="var(--robot-eye)" />
+                    </g>
+                  </svg>
+                  <span id="readerBotStatusText">阅读伴侣在线</span>
+                </button>
+              </div>
+            </aside>
 
-        <aside class="surface toc-aside" id="tocAside" aria-label="文章目录">
-          <div class="reader-progress-card">
-            <span style="color: var(--text-muted);">阅读进度</span>
-            <span class="reader-progress-pct tabular"><span id="readerProgressPct">0%</span> · <span id="readerTime"></span></span>
-          </div>
-          <h2 class="toc-heading">本篇目录</h2>
-          <nav class="toc-list" id="tocList"></nav>
-          <div class="apple-pop-anchor" style="width: 100%; margin-top: 4px;">
-            <div class="apple-popover is-up" id="readerBotPopover">
-              <div class="apple-pop-title">
-                <span>阅读伴侣 · AI</span>
-                <span style="font-weight:500;color:var(--text-muted)">在线</span>
+            <article class="surface reader-container" id="readerPaper">
+              <div class="reader-meta-bar tabular">
+                <span class="article-tag" id="readerCat"></span>
+                <span id="readerDate" style="font-size: 12.5px; color: var(--text-muted);"></span>
               </div>
-              <div class="apple-bot-actions">
-                <button class="apple-bot-btn" type="button" data-bot-action="top">↑ 回到文章顶部</button>
-                <button class="apple-bot-btn" type="button" data-bot-action="comments"> 跳至评论交流</button>
-                <button class="apple-bot-btn" type="button" data-bot-action="share">↗ 分享本文链接</button>
+
+              <h1 class="reader-title" id="readerTitle"></h1>
+              <p class="reader-lead" id="readerLead"></p>
+              <div class="reader-body" id="readerBody"></div>
+
+              <div class="reader-actions-bar" id="readerActionsBar" aria-label="文章互动">
+                <div class="reader-actions-group">
+                  <button class="tactile-btn action-pill-btn" id="likePostBtn" type="button">
+                    <span class="action-icon-wrap">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                    </span>
+                    <span>点赞</span>
+                    <span class="action-pill-count" id="likeCountText">0</span>
+                  </button>
+                  <button class="tactile-btn action-pill-btn" id="favPostBtn" type="button">
+                    <span class="action-icon-wrap">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </span>
+                    <span>收藏</span>
+                    <span class="action-pill-count" id="favCountText">0</span>
+                  </button>
+                  <button class="tactile-btn action-pill-btn" id="jumpCommentBtn" type="button">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <span>评论</span>
+                    <span class="action-pill-count" id="actionCommentCount">0</span>
+                  </button>
+                  <button class="tactile-btn action-pill-btn" id="sharePostBtn" type="button">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+                    <span>转发分享</span>
+                    <span class="action-pill-count" id="shareCountText">0</span>
+                  </button>
+                </div>
               </div>
-            </div>
-            <button class="bot-console-status" id="readerBotStatus" type="button" style="width: 100%; justify-content: flex-start;">
-              <svg class="mini-bot-svg" id="readerBotSvg" viewBox="0 0 28 20" fill="none" aria-hidden="true">
-                <line x1="14" y1="1.5" x2="14" y2="4.5" stroke="var(--robot-ink)" stroke-width="1.6" stroke-linecap="round" />
-                <circle cx="14" cy="1.5" r="1.5" fill="var(--robot-antenna)" />
-                <rect x="4" y="4.5" width="20" height="14" rx="4.5" fill="var(--robot-body)" stroke="var(--robot-ink)" stroke-width="1.6" />
-                <rect x="7" y="7" width="14" height="9" rx="2.5" fill="var(--robot-screen)" />
-                <g class="mini-bot-eyes" id="readerBotEyes">
-                  <circle class="mini-bot-eye" cx="11.2" cy="11.5" r="1.4" fill="var(--robot-eye)" />
-                  <circle class="mini-bot-eye" cx="16.8" cy="11.5" r="1.4" fill="var(--robot-eye)" />
-                </g>
-              </svg>
-              <span id="readerBotStatusText">阅读伴侣在线</span>
-            </button>
+
+              <nav class="reader-pager">
+                <button class="tactile-btn pager-btn" id="prevPostBtn" type="button">
+                  <span class="pager-dir">← 上一篇</span><span class="pager-title" id="prevPostTitle"></span>
+                </button>
+                <button class="tactile-btn pager-btn is-next" id="nextPostBtn" type="button">
+                  <span class="pager-dir">下一篇 →</span><span class="pager-title" id="nextPostTitle"></span>
+                </button>
+              </nav>
+
+              <section class="reader-comments" id="readerComments" aria-label="文章评论">
+                <div class="comments-head">
+                  <h2 class="comments-title">评论交流</h2>
+                  <span class="comments-count tabular" id="commentsCount">0 条评论</span>
+                </div>
+                <div class="comment-guest-bar" id="commentGuestBar">
+                  <span>登录后可参与文章评论与交流</span>
+                  <button class="tactile-btn copy-btn" id="commentLoginBtn" type="button">登录 / 注册</button>
+                </div>
+                <form class="comment-form" id="commentForm" style="display: none;">
+                  <textarea class="comment-textarea" id="commentInput" placeholder="写下你的想法..." maxlength="1000" required></textarea>
+                  <div class="comment-form-actions">
+                    <span class="comment-hint">支持纯文本评论，最多 1000 字</span>
+                    <button class="modal-btn modal-btn-primary" style="padding: 0 18px; height: 34px;" id="commentSubmitBtn" type="submit">发表评论</button>
+                  </div>
+                </form>
+                <div class="comment-list" id="commentList"></div>
+              </section>
+            </article>
           </div>
-        </aside>
+        </div>
       </div>
     </main>
     <main class="console-page" id="consolePage" aria-live="polite">
@@ -5052,48 +5151,38 @@ document.getElementById("readerTitle").textContent = post.title;
       state.currentPostId = id;
       if (transitionTimer) clearTimeout(transitionTimer);
       populateReader(post, idx);
+      const scrollEl = document.getElementById("readerScrollBody");
       if (wasOpen) {
-        readerView.classList.add("is-leaving");
-        transitionTimer = setTimeout(() => {
-          readerView.classList.remove("is-leaving");
-          readerView.classList.add("is-enter-prep");
-          void readerView.offsetWidth;
-          requestAnimationFrame(() => readerView.classList.remove("is-enter-prep"));
-          window.scrollTo({ top: 0, behavior: "instant" });
-          updateProgress();
-        }, 200);
+        if (scrollEl) scrollEl.scrollTo({ top: 0, behavior: "instant" });
+        updateProgress();
         return;
       }
-      listView.classList.remove("is-enter-prep");
-      listView.classList.add("is-leaving");
-      transitionTimer = setTimeout(() => {
-        listView.classList.add("is-hidden");
-        listView.classList.remove("is-leaving");
-        readerView.classList.remove("is-leaving");
-        readerView.classList.add("is-open", "is-enter-prep");
-        void readerView.offsetWidth;
-        requestAnimationFrame(() => readerView.classList.remove("is-enter-prep"));
-        window.scrollTo({ top: 0, behavior: "instant" });
+      document.body.classList.add("is-reader-open");
+      readerView.classList.remove("is-leaving");
+      readerView.classList.add("is-open", "is-enter-prep");
+      void readerView.offsetWidth;
+      requestAnimationFrame(() => {
+        readerView.classList.remove("is-enter-prep");
+        if (scrollEl) scrollEl.scrollTo({ top: 0, behavior: "instant" });
         updateProgress();
-      }, 200);
+      });
     }
 
     function closeReader() {
       if (!state.currentPostId) return;
       state.currentPostId = null;
       if (transitionTimer) clearTimeout(transitionTimer);
+      const aaPop = document.getElementById("readerAAPopover");
+      const aaBtn = document.getElementById("readerAABtn");
+      if (aaPop) aaPop.classList.remove("is-open");
+      if (aaBtn) aaBtn.setAttribute("aria-expanded", "false");
       readerView.classList.remove("is-enter-prep");
       readerView.classList.add("is-leaving");
       transitionTimer = setTimeout(() => {
         readerView.classList.remove("is-open", "is-leaving");
-        listView.classList.remove("is-hidden", "is-leaving");
-        listView.classList.add("is-enter-prep");
-        void listView.offsetWidth;
-        requestAnimationFrame(() => listView.classList.remove("is-enter-prep"));
-        window.scrollTo({ top: 0, behavior: "instant" });
+        document.body.classList.remove("is-reader-open");
         updateProgress();
-        requestAnimationFrame(() => moveCatIndicator(document.querySelector(".cat-pill.is-active")));
-      }, 200);
+      }, 190);
     }
 
     document.getElementById("backToListBtn").addEventListener("click", closeReader);
@@ -6844,43 +6933,188 @@ syncAuthUI();
       backdrops.forEach((b) => obs.observe(b, { attributes: true, attributeFilter: ["class"] }));
     })();
 
-    let readerFontSize = 14.5;
-    document.getElementById("readerFontDecBtn")?.addEventListener("click", () => {
-      readerFontSize = Math.max(13, readerFontSize - 1);
-      const rb = document.getElementById("readerBody");
-      if (rb) rb.style.fontSize = `${readerFontSize}px`;
-    });
-    document.getElementById("readerFontIncBtn")?.addEventListener("click", () => {
-      readerFontSize = Math.min(18.5, readerFontSize + 1);
-      const rb = document.getElementById("readerBody");
-      if (rb) rb.style.fontSize = `${readerFontSize}px`;
-    });
-    document.getElementById("readerFocusBtn")?.addEventListener("click", (e) => {
+    const UMBRA_PREFS_KEY = "umbra-article-reader-prefs";
+    const UMBRA_DEFAULT_PREFS = { theme: "inherit", font: "default", fontSize: 18, layoutWidth: 88, lineHeight: 1.95, letterSpacing: 0.3 };
+    const UMBRA_FONT_MAP = {
+      default: "var(--font-sans)",
+      serif: "'Songti SC', 'STSong', 'Noto Serif SC', 'SimSun', Georgia, serif",
+      kaiti: "'Kaiti SC', 'STKaiti', 'KaiTi', 'BiauKai', serif",
+      fangsong: "'FangSong', 'STFangsong', 'Noto Serif SC', serif",
+      sans: "'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif",
+      mono: "var(--font-mono)"
+    };
+    function loadUmbraPrefs() {
+      const p = { ...UMBRA_DEFAULT_PREFS };
+      try {
+        const raw = localStorage.getItem(UMBRA_PREFS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (typeof parsed.theme === "string") p.theme = parsed.theme;
+          if (typeof parsed.font === "string" && UMBRA_FONT_MAP[parsed.font]) p.font = parsed.font;
+          if (Number.isFinite(parsed.fontSize)) p.fontSize = Math.min(28, Math.max(14, Math.round(parsed.fontSize)));
+          if (Number.isFinite(parsed.layoutWidth)) p.layoutWidth = Math.min(100, Math.max(65, Math.round(parsed.layoutWidth)));
+          if (Number.isFinite(parsed.lineHeight)) p.lineHeight = Math.min(2.6, Math.max(1.4, Math.round(parsed.lineHeight * 20) / 20));
+          if (Number.isFinite(parsed.letterSpacing)) p.letterSpacing = Math.min(4, Math.max(0, Math.round(parsed.letterSpacing * 10) / 10));
+        }
+      } catch {}
+      return p;
+    }
+    let umbraPrefs = loadUmbraPrefs();
+    function applyUmbraPrefs() {
       const rp = document.getElementById("readerPage");
       if (!rp) return;
-      const focused = rp.classList.toggle("is-focus");
-      e.currentTarget.textContent = focused ? "退出专注" : "专注阅读";
+      ["white","warm","mist","amber","sage","celadon","ash","slate","night"].forEach((t) => rp.classList.remove("rtheme-" + t));
+      if (umbraPrefs.theme && umbraPrefs.theme !== "inherit") rp.classList.add("rtheme-" + umbraPrefs.theme);
+      rp.style.setProperty("--reader-font-size", umbraPrefs.fontSize + "px");
+      rp.style.setProperty("--reader-layout-width", umbraPrefs.layoutWidth + "%");
+      rp.style.setProperty("--reader-line-height", String(umbraPrefs.lineHeight));
+      rp.style.setProperty("--reader-letter-spacing", umbraPrefs.letterSpacing + "px");
+      rp.style.setProperty("--reader-font-family", UMBRA_FONT_MAP[umbraPrefs.font] || "var(--font-sans)");
+      const fVal = document.getElementById("readerFontVal"); if (fVal) fVal.textContent = umbraPrefs.fontSize + "px";
+      const fRng = document.getElementById("readerFontRange"); if (fRng) fRng.value = String(umbraPrefs.fontSize);
+      const wVal = document.getElementById("readerWidthVal"); if (wVal) wVal.textContent = umbraPrefs.layoutWidth + "%";
+      const wRng = document.getElementById("readerWidthRange"); if (wRng) wRng.value = String(umbraPrefs.layoutWidth);
+      const lhVal = document.getElementById("readerLHVal"); if (lhVal) lhVal.textContent = umbraPrefs.lineHeight.toFixed(2).replace(/0$/, "");
+      const lhRng = document.getElementById("readerLineHeightRange"); if (lhRng) lhRng.value = String(umbraPrefs.lineHeight);
+      const lsVal = document.getElementById("readerLSVal"); if (lsVal) lsVal.textContent = umbraPrefs.letterSpacing.toFixed(1) + "px";
+      const lsRng = document.getElementById("readerLetterSpacingRange"); if (lsRng) lsRng.value = String(umbraPrefs.letterSpacing);
+      const fSel = document.getElementById("readerFontSelect"); if (fSel) fSel.value = umbraPrefs.font;
+      document.querySelectorAll("#readerThemeSwatches .urs-swatch").forEach((b) => {
+        const active = b.dataset.rtheme === umbraPrefs.theme;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      const inhBtn = document.getElementById("readerThemeInheritBtn");
+      if (inhBtn) inhBtn.classList.toggle("is-active", umbraPrefs.theme === "inherit");
+      try { localStorage.setItem(UMBRA_PREFS_KEY, JSON.stringify(umbraPrefs)); } catch {}
+    }
+    applyUmbraPrefs();
+
+    document.querySelectorAll("#readerThemeSwatches .urs-swatch").forEach((btn) => {
+      btn.addEventListener("click", () => { umbraPrefs.theme = btn.dataset.rtheme || "inherit"; applyUmbraPrefs(); });
+    });
+    document.getElementById("readerThemeInheritBtn")?.addEventListener("click", () => { umbraPrefs.theme = "inherit"; applyUmbraPrefs(); });
+    document.getElementById("readerFontSelect")?.addEventListener("change", (e) => { umbraPrefs.font = e.target.value; applyUmbraPrefs(); });
+    document.getElementById("readerFontDecBtn")?.addEventListener("click", () => { umbraPrefs.fontSize = Math.max(14, umbraPrefs.fontSize - 1); applyUmbraPrefs(); });
+    document.getElementById("readerFontIncBtn")?.addEventListener("click", () => { umbraPrefs.fontSize = Math.min(28, umbraPrefs.fontSize + 1); applyUmbraPrefs(); });
+    document.getElementById("readerFontRange")?.addEventListener("input", (e) => { umbraPrefs.fontSize = Number(e.target.value); applyUmbraPrefs(); });
+    document.getElementById("readerWidthRange")?.addEventListener("input", (e) => { umbraPrefs.layoutWidth = Number(e.target.value); applyUmbraPrefs(); });
+    document.getElementById("readerLineHeightRange")?.addEventListener("input", (e) => { umbraPrefs.lineHeight = Number(e.target.value); applyUmbraPrefs(); });
+    document.getElementById("readerLetterSpacingRange")?.addEventListener("input", (e) => { umbraPrefs.letterSpacing = Number(e.target.value); applyUmbraPrefs(); });
+    document.getElementById("readerPrefsResetBtn")?.addEventListener("click", () => { umbraPrefs = { ...UMBRA_DEFAULT_PREFS }; applyUmbraPrefs(); });
+    document.getElementById("readerPrefsCloseBtn")?.addEventListener("click", () => {
+      document.getElementById("readerAAPopover")?.classList.remove("is-open");
+      document.getElementById("readerAABtn")?.setAttribute("aria-expanded", "false");
+    });
+
+    function setReaderOutlineOpen(open) {
+      const rp = document.getElementById("readerPage");
+      const btn = document.getElementById("readerOutlineBtn");
+      if (!rp) return;
+      rp.classList.toggle("aside-open", open);
+      rp.classList.toggle("is-focus", !open);
+      if (btn) { btn.setAttribute("aria-expanded", open ? "true" : "false"); btn.setAttribute("aria-pressed", open ? "true" : "false"); }
+      const fb = document.getElementById("readerFocusBtn");
+      if (fb) fb.textContent = open ? "专注阅读" : "退出专注";
+    }
+    if (window.innerWidth <= 1024) setReaderOutlineOpen(false);
+    document.getElementById("readerOutlineBtn")?.addEventListener("click", () => {
+      const rp = document.getElementById("readerPage");
+      if (rp) setReaderOutlineOpen(!rp.classList.contains("aside-open"));
+    });
+    document.getElementById("readerFocusBtn")?.addEventListener("click", () => {
+      const rp = document.getElementById("readerPage");
+      if (rp) setReaderOutlineOpen(!rp.classList.contains("aside-open"));
+    });
+    document.getElementById("readerExpandBtn")?.addEventListener("click", (e) => {
+      const rp = document.getElementById("readerPage");
+      if (!rp) return;
+      const expanded = rp.classList.toggle("is-expanded");
+      e.currentTarget.setAttribute("aria-pressed", expanded ? "true" : "false");
+    });
+    document.getElementById("readerTopCommentBtn")?.addEventListener("click", () => {
+      document.getElementById("readerComments")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    document.getElementById("readerTopUpBtn")?.addEventListener("click", () => {
+      document.getElementById("readerScrollBody")?.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    document.getElementById("readerBackdrop")?.addEventListener("click", closeReader);
+
+    let lastReaderAKeyAt = 0;
+    document.addEventListener("keydown", (e) => {
+      if (!state.currentPostId) return;
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+      if (tag === "input" || tag === "textarea" || tag === "select" || e.target?.isContentEditable) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const aaPop = document.getElementById("readerAAPopover");
+      const aaBtn = document.getElementById("readerAABtn");
+      if (e.key === "Escape") {
+        if (aaPop?.classList.contains("is-open")) {
+          aaPop.classList.remove("is-open");
+          aaBtn?.setAttribute("aria-expanded", "false");
+        } else {
+          closeReader();
+        }
+      } else if (e.key === "t" || e.key === "T") {
+        e.preventDefault();
+        const rp = document.getElementById("readerPage");
+        if (rp) setReaderOutlineOpen(!rp.classList.contains("aside-open"));
+      } else if (e.key === "f" || e.key === "F") {
+        e.preventDefault();
+        document.getElementById("readerExpandBtn")?.click();
+      } else if (e.key === "s" || e.key === "S") {
+        e.preventDefault();
+        if (aaPop && aaBtn) {
+          const open = aaPop.classList.toggle("is-open");
+          aaBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+      } else if (e.key === "a" || e.key === "A") {
+        const now = Date.now();
+        if (now - lastReaderAKeyAt < 400 && aaPop && aaBtn) {
+          e.preventDefault();
+          const open = aaPop.classList.toggle("is-open");
+          aaBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          lastReaderAKeyAt = 0;
+        } else {
+          lastReaderAKeyAt = now;
+        }
+      } else if (e.key === "[") {
+        umbraPrefs.fontSize = Math.max(14, umbraPrefs.fontSize - 1); applyUmbraPrefs();
+      } else if (e.key === "]") {
+        umbraPrefs.fontSize = Math.min(28, umbraPrefs.fontSize + 1); applyUmbraPrefs();
+      }
     });
 
     let scrollRaf = 0;
     function updateProgress() {
       scrollRaf = 0;
       const pctEl = document.getElementById("readerProgressPct");
-      if (!state.currentPostId) {
+      const remainEl = document.getElementById("readerRemainBadge");
+      const topFill = document.getElementById("readerTopProgressFill");
+      const scrollEl = document.getElementById("readerScrollBody");
+      if (!state.currentPostId || !scrollEl) {
         progressBar.style.width = "0%";
+        if (topFill) topFill.style.transform = "scaleX(0)";
         if (pctEl) pctEl.textContent = "0%";
+        if (remainEl) remainEl.textContent = "0%";
         return;
       }
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      const maxScroll = scrollEl.scrollHeight - scrollEl.clientHeight;
+      const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollEl.scrollTop / maxScroll) * 100)) : 100;
+      const rounded = Math.round(pct);
       progressBar.style.width = `${pct}%`;
-      if (pctEl) pctEl.textContent = `${Math.round(pct)}%`;
+      if (topFill) topFill.style.transform = `scaleX(${pct / 100})`;
+      if (pctEl) pctEl.textContent = `${rounded}%`;
+      const totalMin = parseInt(document.getElementById("readerTime")?.textContent || "3", 10) || 3;
+      const remainMin = Math.max(1, Math.ceil(totalMin * (1 - pct / 100)));
+      if (remainEl) remainEl.textContent = rounded >= 96 ? "已读完" : `余约 ${remainMin} 分钟 · ${rounded}%`;
+      const containerTop = scrollEl.getBoundingClientRect().top;
       const headings = document.querySelectorAll("#readerBody h2");
       let activeId = headings[0]?.id || "";
-      headings.forEach((h) => { if (h.getBoundingClientRect().top <= 120) activeId = h.id; });
+      headings.forEach((h) => { if (h.getBoundingClientRect().top - containerTop <= 100) activeId = h.id; });
       document.querySelectorAll(".toc-link").forEach((a) => a.classList.toggle("is-active", a.dataset.target === activeId));
     }
-    window.addEventListener("scroll", () => {
+    document.getElementById("readerScrollBody")?.addEventListener("scroll", () => {
       if (!scrollRaf && state.currentPostId) {
         scrollRaf = requestAnimationFrame(updateProgress);
       }
