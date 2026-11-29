@@ -3607,3 +3607,624 @@ body.is-auth-gate {
     opacity: 0;
   }
 }
+
+/* ============================================================
+   STYLE 2 — ULTRA-MINIMAL ARCHITECTURAL SWISS LAYER
+   Inspired by Fangge Architects (13 瑞士风格)
+   Strictly adheres to better-layout (logical properties, minmax(0,1fr), min-width:0)
+   ============================================================ */
+
+html {
+  scroll-padding-block-start: 84px;
+}
+
+.page-shell {
+  max-width: 1380px !important;
+  padding-inline: max(28px, env(safe-area-inset-left, 0px)) max(28px, env(safe-area-inset-right, 0px)) !important;
+}
+
+/* Architectural Top Bar */
+.top-bar.arch-top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) auto !important;
+  align-items: center;
+  gap: 24px !important;
+  min-height: 64px;
+  padding: 10px 0 !important;
+  margin-block-end: 0 !important;
+  background-color: var(--bg-page) !important;
+  border: 0 !important;
+  border-block-end: 1px solid var(--hairline) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.arch-top-bar .brand {
+  gap: 10px;
+}
+
+.arch-top-bar .brand-icon.arch-brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 0 !important;
+  border: 1px solid var(--hairline-strong);
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: var(--bg-card-solid);
+}
+
+.arch-top-bar .brand-title {
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.arch-top-bar .brand-sub {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Numbered Minimal Category Nav in Top Bar */
+.category-bar.arch-num-nav {
+  position: relative;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.4vw, 38px) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+}
+
+.category-bar.arch-num-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.arch-num-nav .cat-indicator {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  height: 2px !important;
+  border-radius: 0 !important;
+  background-color: var(--accent) !important;
+  box-shadow: none !important;
+  pointer-events: none;
+}
+
+.arch-num-nav .cat-pill {
+  display: inline-flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 4px 2px 8px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+  box-shadow: none !important;
+  white-space: nowrap;
+  text-align: start;
+  transition: color 140ms ease;
+}
+
+.arch-num-nav .cat-pill .cat-num {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.625rem;
+  line-height: 1.1;
+  color: var(--text-muted);
+}
+
+.arch-num-nav .cat-pill .cat-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.arch-num-nav .cat-pill.is-active,
+.arch-num-nav .cat-pill.is-active .cat-num,
+.arch-num-nav .cat-pill.is-active .cat-label {
+  color: var(--accent) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arch-num-nav .cat-pill:hover,
+  .arch-num-nav .cat-pill:hover .cat-num,
+  .arch-num-nav .cat-pill:hover .cat-label {
+    color: var(--accent) !important;
+  }
+}
+
+/* Top Bar Right Clock & Controls */
+.arch-top-bar .top-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.top-clock-readout {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.25;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6875rem;
+  color: var(--text-secondary);
+  padding-inline-end: 4px;
+}
+
+.top-clock-loc {
+  color: var(--text-muted);
+}
+
+.top-clock-time {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Above-the-Fold Coordinates Strip */
+.arch-meta-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  padding-block: 16px;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+.arch-meta-strip > :nth-child(2) {
+  justify-self: center;
+}
+
+.arch-meta-strip > :nth-child(3) {
+  justify-self: end;
+}
+
+.arch-kicker {
+  margin: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Monumental Architectural Poster Hero */
+.hero-card.arch-hero {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr) !important;
+  align-items: center !important;
+  gap: 32px !important;
+  min-height: min(64dvh, 520px);
+  padding: 20px 0 44px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.arch-hero-copy {
+  min-width: 0;
+}
+
+.hero-title.arch-giant-title {
+  margin: 0 !important;
+  font-size: clamp(2.5rem, 6.2vw, 4.75rem) !important;
+  font-weight: 900 !important;
+  line-height: 1.06 !important;
+  letter-spacing: -0.04em !important;
+  color: var(--text-primary) !important;
+  text-wrap: balance;
+}
+
+.hero-title.arch-giant-title::after {
+  content: "";
+  display: inline-block;
+  width: 0.34em;
+  height: 0.34em;
+  border: 0.09em solid var(--accent);
+  border-radius: 50%;
+  margin-inline-start: 0.14em;
+  vertical-align: baseline;
+}
+
+.hero-sub.arch-hero-sub {
+  margin: 22px 0 0 !important;
+  max-width: 46ch;
+  font-size: 0.9375rem !important;
+  line-height: 1.7 !important;
+  color: var(--text-secondary) !important;
+  text-wrap: pretty;
+}
+
+.constructivist-stage {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-width: 0;
+}
+
+.constructivist-svg {
+  width: min(420px, 100%);
+  height: auto;
+  display: block;
+}
+
+/* Bottom-of-Fold 4-Column Architectural Strip */
+.fold-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  padding-block: 22px;
+  border-block-start: 1px solid var(--hairline-strong);
+  border-block-end: 1px solid var(--hairline);
+}
+
+.fold-col {
+  min-width: 0;
+}
+
+.fold-k {
+  display: block;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+  margin-block-end: 6px;
+}
+
+.fold-v {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+
+.fold-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fold-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* Full-Width Architectural Main Flow */
+.main-grid.arch-main-flow {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  margin-block-start: 0 !important;
+}
+
+.arch-main-col {
+  width: 100%;
+  min-width: 0;
+}
+
+.arch-section-block {
+  padding-block: 52px !important;
+  padding-inline: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-block-end: 1px solid var(--hairline) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.arch-sec-head {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-block-end: 24px !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+.arch-sec-title {
+  margin: 0;
+  font-size: 1.375rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+/* Spotlight Band */
+.arch-spot-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.arch-nav-btn {
+  position: static !important;
+  transform: none !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 32px;
+  padding: 0 12px !important;
+  border: 1px solid var(--hairline-strong) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  opacity: 1 !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arch-nav-btn:hover {
+    background-color: var(--text-primary) !important;
+    color: var(--bg-page) !important;
+  }
+}
+
+.carousel-box.arch-spotlight {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  gap: 24px !important;
+  align-items: center !important;
+  padding: 28px !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  background-color: var(--bg-card-solid) !important;
+  border: 1px solid var(--hairline-strong) !important;
+  border-inline-start: 4px solid var(--accent) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+
+.arch-spot-body {
+  padding: 0 !important;
+  max-width: none !important;
+  min-width: 0;
+}
+
+.arch-spotlight .carousel-badge {
+  display: inline-block;
+  margin-block-end: 8px;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--accent) !important;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+}
+
+.arch-spotlight .carousel-title {
+  margin: 0 0 8px !important;
+  font-size: 1.5rem !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+}
+
+.arch-spotlight .carousel-desc {
+  margin: 0 0 12px !important;
+  max-width: 64ch;
+  color: var(--text-secondary) !important;
+}
+
+.arch-spotlight .carousel-meta {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.arch-spot-cta {
+  padding: 8px 16px;
+  border: 1px solid var(--hairline-strong);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .carousel-box.arch-spotlight:hover .arch-spot-cta {
+    background-color: var(--text-primary);
+    color: var(--bg-page);
+  }
+}
+
+/* Search Box in Archive Header */
+.search-pill.arch-search-box {
+  width: min(320px, 100%) !important;
+  border: 1px solid var(--hairline-strong) !important;
+  border-radius: 0 !important;
+  background-color: var(--bg-card-solid) !important;
+  box-shadow: none !important;
+}
+
+/* Author Dossier & Contacts Horizontal Band */
+.left-col.arch-dossier-band {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr) !important;
+  gap: 28px !important;
+  width: 100% !important;
+  padding-block: 52px;
+  border-block-end: 1px solid var(--hairline);
+}
+
+.arch-profile-card,
+.arch-contact-card {
+  padding: 28px !important;
+  background-color: var(--bg-card-solid) !important;
+  border: 1px solid var(--hairline-strong) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  min-width: 0;
+}
+
+.arch-dossier-kicker {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-block-end: 16px;
+}
+
+.arch-profile-card .profile-head {
+  flex-direction: row !important;
+  align-items: center !important;
+  text-align: start !important;
+  gap: 16px !important;
+  margin-block-end: 18px !important;
+}
+
+.arch-profile-card .profile-head-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.arch-contact-card .contact-list {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)) !important;
+  gap: 10px !important;
+}
+
+/* Minimal Colophon Footer */
+.footer-card.arch-footer {
+  margin-block-start: 0 !important;
+  padding: 36px 0 calc(44px + env(safe-area-inset-bottom, 0px)) !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Signed-in Gate Card inside Independent Login Page */
+.auth-signedin-gate {
+  padding-block: 6px;
+}
+
+.auth-gate-user-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--hairline-strong);
+  border-inline-start: 3px solid var(--accent);
+  background-color: var(--bg-page);
+}
+
+.auth-gate-user-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--hairline-strong);
+  flex-shrink: 0;
+}
+
+.auth-gate-user-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.auth-gate-user-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.auth-gate-user-role {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.auth-gate-user-note {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* Responsive Rules */
+@media (max-width: 1024px) {
+  .hero-card.arch-hero {
+    grid-template-columns: minmax(0, 1fr) !important;
+    min-height: auto;
+  }
+  .constructivist-stage {
+    justify-content: flex-start;
+  }
+  .fold-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .left-col.arch-dossier-band {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-shell {
+    padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)) !important;
+  }
+  .top-bar.arch-top-bar {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+    padding-block: 10px !important;
+  }
+  .category-bar.arch-num-nav {
+    justify-content: flex-start;
+  }
+  .arch-top-bar .top-controls {
+    justify-content: space-between;
+  }
+  .arch-meta-strip {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .arch-meta-strip > :nth-child(2),
+  .arch-meta-strip > :nth-child(3) {
+    justify-self: start;
+  }
+  .fold-strip {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .carousel-box.arch-spotlight {
+    grid-template-columns: minmax(0, 1fr) !important;
+    padding: 20px !important;
+  }
+  .arch-spot-cta {
+    justify-self: start;
+  }
+}
+

@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr" data-theme="light" data-palette="vermilion">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>01 苏黎世海报网格 — XXOXOVX · BLOG</title>
+  <style>
+    :root {
+      --font-sans: "Helvetica Neue", Helvetica, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --header-h: 60px;
+    }
+
+    html[data-theme="light"] {
+      --bg-page: #f5f4f0;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eceae4;
+      --ink: #111113;
+      --ink-2: #3d3d42;
+      --ink-3: #686870;
+      --line: rgba(17, 17, 19, 0.12);
+      --line-strong: #111113;
+      --inv-bg: #111113;
+      --inv-fg: #f5f4f0;
+      --inv-muted: #a3a3ab;
+      --inv-line: rgba(245, 244, 240, 0.16);
+      --backdrop: rgba(17, 17, 19, 0.48);
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #0d0d0f;
+      --bg-surface: #151518;
+      --bg-subtle: #1d1d21;
+      --ink: #f2f1ed;
+      --ink-2: #c2c1bc;
+      --ink-3: #8c8b87;
+      --line: rgba(242, 241, 237, 0.12);
+      --line-strong: #e4e3de;
+      --inv-bg: #f2f1ed;
+      --inv-fg: #111113;
+      --inv-muted: #54545c;
+      --inv-line: rgba(17, 17, 19, 0.16);
+      --backdrop: rgba(0, 0, 0, 0.68);
+    }
+
+    html[data-palette="vermilion"] { --accent: #c9321b; --accent-soft: rgba(201, 50, 27, 0.1); --accent-contrast: #ffffff; }
+    html[data-theme="dark"][data-palette="vermilion"] { --accent: #f05a42; --accent-soft: rgba(240, 90, 66, 0.16); --accent-contrast: #160705; }
+    html[data-palette="prussian"] { --accent: #1d4ed8; --accent-soft: rgba(29, 78, 216, 0.1); --accent-contrast: #ffffff; }
+    html[data-theme="dark"][data-palette="prussian"] { --accent: #60a5fa; --accent-soft: rgba(96, 165, 250, 0.16); --accent-contrast: #081426; }
+    html[data-palette="pine"] { --accent: #1b5e43; --accent-soft: rgba(27, 94, 67, 0.1); --accent-contrast: #ffffff; }
+    html[data-theme="dark"][data-palette="pine"] { --accent: #52b788; --accent-soft: rgba(82, 183, 136, 0.16); --accent-contrast: #071b12; }
+    html[data-palette="terracotta"] { --accent: #9a4a24; --accent-soft: rgba(154, 74, 36, 0.1); --accent-contrast: #ffffff; }
+    html[data-theme="dark"][data-palette="terracotta"] { --accent: #dc8d5c; --accent-soft: rgba(220, 141, 92, 0.16); --accent-contrast: #1e1108; }
+    html[data-palette="burgundy"] { --accent: #881d36; --accent-soft: rgba(136, 29, 54, 0.1); --accent-contrast: #ffffff; }
+    html[data-theme="dark"][data-palette="burgundy"] { --accent: #e3748d; --accent-soft: rgba(227, 116, 141, 0.16); --accent-contrast: #22080e; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      scroll-padding-block-start: calc(var(--header-h) + 20px);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      width: 100%;
+      min-height: 100dvh;
+      background-color: var(--bg-page);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.6;
+      text-align: start;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--font-mono); }
+
+    :where(button, a, input, [tabindex]):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Sticky Top Rail */
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      width: 100%;
+      background-color: var(--bg-page);
+      border-block-end: 2px solid var(--line-strong);
+      padding-block-start: env(safe-area-inset-top, 0px);
+    }
+
+    .wrap {
+      max-width: 1360px;
+      width: 100%;
+      margin-inline: auto;
+      padding-inline: max(28px, env(safe-area-inset-left, 0px)) max(28px, env(safe-area-inset-right, 0px));
+    }
+
+    .masthead-grid {
+      min-height: var(--header-h);
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      grid-column: span 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--line-strong);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .brand-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .brand-title {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-inline-start: 10px;
+      white-space: nowrap;
+    }
+
+    .search-cell {
+      grid-column: span 5;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 36px;
+      padding-inline: 12px 58px;
+      border: 1px solid var(--line);
+      background-color: var(--bg-surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.875rem;
+      transition: border-color 140ms ease;
+    }
+
+    .search-input:focus { border-color: var(--line-strong); outline: none; }
+
+    .keycap {
+      position: absolute;
+      inset-inline-end: 8px;
+      padding: 2px 6px;
+      border: 1px solid var(--line);
+      background-color: var(--bg-subtle);
+      color: var(--ink-3);
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      pointer-events: none;
+    }
+
+    .controls-cell {
+      grid-column: span 3;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      position: relative;
+    }
+
+    .sw-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding-inline: 14px;
+      border: 1px solid var(--line-strong);
+      background-color: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, transform 110ms var(--ease-out);
+    }
+
+    .sw-btn.is-solid {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .sw-btn:active { transform: scale(0.97); }
+
+    @media (hover: hover) and (pointer: fine) {
+      .sw-btn:hover { background-color: var(--ink); color: var(--bg-page); }
+      .sw-btn.is-solid:hover { background-color: var(--accent); color: var(--accent-contrast); filter: brightness(0.92); }
+    }
+
+    /* Appearance Popover */
+    .popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      inset-inline-end: 0;
+      width: 240px;
+      padding: 16px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform-origin: top right;
+      opacity: 0;
+      transform: scale(0.95) translateY(-4px);
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 160ms var(--ease-out), transform 180ms var(--ease-out), visibility 0s linear 180ms;
+      z-index: 60;
+    }
+    .popover.is-open { opacity: 1; transform: scale(1) translateY(0); pointer-events: auto; visibility: visible; transition: opacity 160ms var(--ease-out), transform 180ms var(--ease-out), visibility 0s; }
+
+    .swatch-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .swatch {
+      aspect-ratio: 1;
+      border: 1px solid var(--line-strong);
+      cursor: pointer;
+    }
+    .swatch.is-active { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+    /* Main Content Flow */
+    .page-flow {
+      padding-block: 48px calc(56px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+
+    /* 1. Monumental Poster Hero (12-col) */
+    .poster-hero {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 28px;
+      align-items: end;
+      padding-block-end: 40px;
+      border-block-end: 2px solid var(--line-strong);
+    }
+
+    .hero-main {
+      grid-column: span 8;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .kicker-sq {
+      width: 10px;
+      height: 10px;
+      background-color: var(--accent);
+      display: inline-block;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(2.25rem, 5vw, 4.25rem);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+
+    .hero-sub {
+      margin: 0;
+      max-width: 58ch;
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--ink-2);
+      text-wrap: pretty;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-block-start: 4px;
+    }
+
+    .tag-chip {
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      background-color: var(--bg-surface);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    /* Swiss Railway Clock Telemetry */
+    .hero-clock {
+      grid-column: span 4;
+      min-width: 0;
+      border-inline-start: 2px solid var(--line-strong);
+      padding-inline-start: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .clock-top {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .sbb-clock {
+      width: 88px;
+      height: 88px;
+      flex-shrink: 0;
+    }
+
+    .digital-time {
+      font-family: var(--font-mono);
+      font-size: clamp(1.5rem, 2.2vw, 2rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      display: block;
+    }
+
+    .digital-date {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--ink-3);
+      margin-block-start: 4px;
+      display: block;
+    }
+
+    .weather-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block-start: 12px;
+      border-block-start: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+    }
+
+    /* 2. Asymmetric Split: Inverted Spotlight (4 cols) + Timetable Archive (8 cols) */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 36px;
+      align-items: start;
+    }
+
+    .spotlight-col {
+      grid-column: span 4;
+      min-width: 0;
+      position: sticky;
+      top: calc(var(--header-h) + 28px);
+      background-color: var(--inv-bg);
+      color: var(--inv-fg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .spot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-block-end: 14px;
+      border-block-end: 1px solid var(--inv-line);
+    }
+
+    .spot-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .spot-nav {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .inv-btn {
+      min-width: 32px;
+      min-height: 32px;
+      padding-inline: 10px;
+      border: 1px solid var(--inv-line);
+      background: transparent;
+      color: var(--inv-fg);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .inv-btn:hover { background-color: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+    }
+
+    .spot-num {
+      font-family: var(--font-mono);
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      color: var(--accent);
+    }
+
+    .spot-title {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    .spot-desc {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      color: var(--inv-muted);
+      text-wrap: pretty;
+    }
+
+    .spot-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-block-start: 16px;
+      border-block-start: 1px solid var(--inv-line);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--inv-muted);
+    }
+
+    /* Right 8 cols: Category Bar + Timetable Archive */
+    .archive-col {
+      grid-column: span 8;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .cat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block-end: 14px;
+      border-block-end: 2px solid var(--line-strong);
+    }
+
+    .cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-tab {
+      min-height: 34px;
+      padding-inline: 14px;
+      border: 1px solid var(--line);
+      background-color: var(--bg-surface);
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .cat-tab.is-active {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg-page);
+    }
+
+    .timetable {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tt-row {
+      display: grid;
+      grid-template-columns: 52px 120px minmax(0, 1fr) auto;
+      gap: 20px;
+      align-items: baseline;
+      padding-block: 22px;
+      padding-inline: 12px;
+      border-block-end: 1px solid var(--line);
+      cursor: pointer;
+      transition: background-color 140ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .tt-row:hover { background-color: var(--bg-surface); }
+      .tt-row:hover .tt-title { color: var(--accent); }
+    }
+
+    .tt-num {
+      font-family: var(--font-mono);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .tt-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-3);
+    }
+
+    .tt-cat { color: var(--ink); font-weight: 700; }
+
+    .tt-body { min-width: 0; }
+
+    .tt-title {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+      transition: color 140ms ease;
+    }
+
+    .tt-desc {
+      margin: 0;
+      max-width: 62ch;
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      color: var(--ink-2);
+      text-wrap: pretty;
+    }
+
+    .tt-read {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-3);
+      white-space: nowrap;
+    }
+
+    .pagination {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block-start: 8px;
+    }
+
+    .page-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.875rem;
+    }
+
+    .jump-input {
+      width: 52px;
+      min-height: 36px;
+      text-align: center;
+      border: 1px solid var(--line-strong);
+      background-color: var(--bg-surface);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+    }
+
+    /* 3. Author Dossier Band (12-col) */
+    .dossier-band {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 28px;
+      padding-block: 36px;
+      border-block-start: 2px solid var(--line-strong);
+      border-block-end: 1px solid var(--line);
+      align-items: start;
+    }
+
+    .dossier-profile {
+      grid-column: span 7;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .avatar-sq {
+      width: 72px;
+      height: 72px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--bg-surface);
+      overflow: hidden;
+    }
+    .avatar-sq img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px 20px;
+      margin-block-start: 14px;
+    }
+
+    .spec-k { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-3); display: block; }
+    .spec-v { font-size: 0.9375rem; font-weight: 600; display: block; margin-block-start: 2px; }
+
+    .dossier-contacts {
+      grid-column: span 5;
+      border-inline-start: 1px solid var(--line);
+      padding-inline-start: 28px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-block-start: 14px;
+    }
+
+    .contact-tile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 40px;
+      padding-inline: 12px;
+      border: 1px solid var(--line);
+      background-color: var(--bg-surface);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 140ms ease, color 140ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .contact-tile:hover { border-color: var(--accent); color: var(--accent); }
+    }
+
+    /* Footer Colophon */
+    .colophon {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .colophon-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    .stat-cell {
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      background-color: var(--bg-surface);
+    }
+
+    .colophon-bot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-3);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background-color: var(--backdrop);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 180ms var(--ease-out), visibility 0s linear 180ms;
+    }
+    .modal-backdrop.is-open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 180ms var(--ease-out), visibility 0s; }
+    .modal-card {
+      width: min(440px, 100%);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--line-strong);
+      border-block-start: 3px solid var(--accent);
+      padding: 24px;
+      transform: scale(0.96) translateY(6px);
+      transition: transform 200ms var(--ease-out);
+    }
+    .modal-backdrop.is-open .modal-card { transform: scale(1) translateY(0); }
+
+    @media (max-width: 1040px) {
+      .hero-main, .hero-clock, .spotlight-col, .archive-col, .dossier-profile, .dossier-contacts { grid-column: span 12; }
+      .hero-clock { border-inline-start: 0; padding-inline-start: 0; border-block-start: 1px solid var(--line); padding-block-start: 20px; }
+      .spotlight-col { position: static; }
+      .dossier-contacts { border-inline-start: 0; padding-inline-start: 0; border-block-start: 1px solid var(--line); padding-block-start: 20px; }
+    }
+
+    @media (max-width: 768px) {
+      .masthead-grid { grid-template-columns: minmax(0, 1fr); padding-block: 10px; gap: 10px; }
+      .brand, .search-cell, .controls-cell { grid-column: span 1; justify-content: flex-start; }
+      .search-input, .jump-input { font-size: 1rem; }
+      .tt-row { grid-template-columns: 40px minmax(0, 1fr); gap: 8px 14px; }
+      .tt-meta { grid-column: 2; flex-direction: row; gap: 12px; }
+      .tt-body, .tt-read { grid-column: 2; }
+      .spec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .popover, .modal-card, .sw-btn { transform: none !important; transition-property: opacity, background-color, color, border-color !important; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="masthead">
+    <div class="wrap masthead-grid">
+      <a href="#top" class="brand">
+        <span class="brand-mark"><img src="../assets/site-logo.png" alt="XXOXOVX Logo" /></span>
+        <span class="brand-title">XXOXOVX · BLOG</span>
+        <span class="brand-sub">Notes &amp; Tech</span>
+      </a>
+
+      <div class="search-cell">
+        <input id="searchInput" class="search-input" type="search" placeholder="检索文章标题或简介…" aria-label="搜索文章" />
+        <span class="keycap" aria-hidden="true">Ctrl K</span>
+      </div>
+
+      <div class="controls-cell">
+        <button id="appearanceBtn" class="sw-btn" type="button" aria-expanded="false">外观</button>
+        <button id="loginBtn" class="sw-btn is-solid" type="button">登录 / 注册</button>
+        <div id="appearancePopover" class="popover" role="dialog" aria-label="外观设置">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.875rem;">
+            <span>深色模式</span>
+            <button id="darkToggle" class="sw-btn" type="button" style="min-height:30px;">切换</button>
+          </div>
+          <div>
+            <div class="mono" style="font-size:0.6875rem;color:var(--ink-3);margin-bottom:8px;">SWISS PALETTE</div>
+            <div class="swatch-row">
+              <button class="swatch is-active" type="button" data-palette="vermilion" style="background:#c9321b" aria-label="瑞士朱红"></button>
+              <button class="swatch" type="button" data-palette="prussian" style="background:#1d4ed8" aria-label="普鲁士蓝"></button>
+              <button class="swatch" type="button" data-palette="pine" style="background:#1b5e43" aria-label="松烟墨绿"></button>
+              <button class="swatch" type="button" data-palette="terracotta" style="background:#9a4a24" aria-label="焦糖赤陶"></button>
+              <button class="swatch" type="button" data-palette="burgundy" style="background:#881d36" aria-label="勃艮第红"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap page-flow">
+    <!-- 1. Poster Hero -->
+    <section class="poster-hero" aria-label="站点概览与瑞士铁路时钟">
+      <div class="hero-main">
+        <div class="hero-kicker"><span class="kicker-sq" aria-hidden="true"></span><span>TECH ARCHIVE · 2026</span></div>
+        <h1 class="hero-title">XXOXOVX 的个人技术档案</h1>
+        <p class="hero-sub">记录软路由折腾、网络自动化与云原生 Serverless 实践，在纯净通透的秩序感中保持克制而高效的数字生活。</p>
+        <div class="hero-tags">
+          <span class="tag-chip">全栈开发</span>
+          <span class="tag-chip">网络自动化</span>
+          <span class="tag-chip">极简主义</span>
+        </div>
+      </div>
+
+      <aside class="hero-clock" aria-label="实时时钟与天气">
+        <div class="clock-top">
+          <!-- Swiss Railway Style Clock -->
+          <svg class="sbb-clock" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="46" fill="var(--bg-surface)" stroke="var(--line-strong)" stroke-width="2.5" />
+            <g stroke="var(--ink)" stroke-width="2.5">
+              <line x1="50" y1="8" x2="50" y2="17" /><line x1="50" y1="83" x2="50" y2="92" />
+              <line x1="8" y1="50" x2="17" y2="50" /><line x1="83" y1="50" x2="92" y2="50" />
+            </g>
+            <line id="hourHand" x1="50" y1="56" x2="50" y2="24" stroke="var(--ink)" stroke-width="4.2" />
+            <line id="minuteHand" x1="50" y1="58" x2="50" y2="15" stroke="var(--ink)" stroke-width="2.8" />
+            <g id="secondHand">
+              <line x1="50" y1="62" x2="50" y2="20" stroke="var(--accent)" stroke-width="1.6" />
+              <circle cx="50" cy="21" r="3.6" fill="var(--accent)" />
+            </g>
+            <circle cx="50" cy="50" r="2.8" fill="var(--ink)" />
+          </svg>
+          <div>
+            <time id="digitalTime" class="digital-time tabular">--:--:--</time>
+            <span id="digitalDate" class="digital-date tabular">----年--月--日</span>
+          </div>
+        </div>
+        <div class="weather-strip tabular">
+          <span>BEIJING · 晴</span>
+          <strong>12°C</strong>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 2. Inverted Spotlight + Timetable Index -->
+    <section class="editorial-split" aria-label="精选手记与文章目录">
+      <aside class="spotlight-col" aria-label="精选手记轮播">
+        <div class="spot-head">
+          <span id="spotBadge" class="spot-label tabular">FEATURED · 01 / 02</span>
+          <div class="spot-nav">
+            <button id="spotPrev" class="inv-btn" type="button" aria-label="上一篇精选">←</button>
+            <button id="spotNext" class="inv-btn" type="button" aria-label="下一篇精选">→</button>
+          </div>
+        </div>
+        <div id="spotNum" class="spot-num tabular">01</div>
+        <h2 id="spotTitle" class="spot-title">优质极简站点与轻量工具推荐</h2>
+        <p id="spotDesc" class="spot-desc">精选兼具美学质感与高效实用性的 Web 应用程序与设计灵感库。</p>
+        <div class="spot-foot">
+          <span id="spotMeta" class="tabular">网站优选 · 2026-11-03</span>
+          <button id="spotOpen" class="inv-btn" type="button">阅读 →</button>
+        </div>
+      </aside>
+
+      <div class="archive-col">
+        <nav id="categoryBar" class="cat-bar" aria-label="文章分类">
+          <div class="cat-tabs">
+            <button class="cat-tab is-active" type="button" data-filter="all">最新动态</button>
+            <button class="cat-tab" type="button" data-filter="科学网络">科学网络</button>
+            <button class="cat-tab" type="button" data-filter="小众软件">小众软件</button>
+            <button class="cat-tab" type="button" data-filter="网站优选">网站优选</button>
+            <button class="cat-tab" type="button" data-filter="技术手记">技术手记</button>
+          </div>
+          <span id="countBadge" class="mono tabular" style="font-size:0.75rem;color:var(--ink-3);">05 ENTRIES</span>
+        </nav>
+
+        <div id="timetable" class="timetable"></div>
+
+        <div class="pagination" aria-label="分页导航">
+          <div class="page-group">
+            <button class="sw-btn" type="button" disabled>上一页</button>
+            <span class="mono tabular" style="padding-inline:8px;">1 / 1</span>
+            <button class="sw-btn" type="button" disabled>下一页</button>
+          </div>
+          <div class="page-group">
+            <span>跳转第</span>
+            <input class="jump-input tabular" type="number" min="1" value="1" aria-label="跳转页码" />
+            <span>页</span>
+            <button class="sw-btn" type="button">跳转</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Author Dossier & Contacts -->
+    <section class="dossier-band" aria-label="作者档案与联系方式">
+      <div class="dossier-profile">
+        <div class="avatar-sq"><img src="../assets/site-logo.png" alt="XXOXOVX 头像" /></div>
+        <div>
+          <div class="mono" style="font-size:0.75rem;color:var(--accent);font-weight:700;letter-spacing:0.08em;">EDITOR DOSSIER</div>
+          <h2 style="margin:4px 0 0;font-size:1.375rem;font-weight:800;letter-spacing:-0.02em;">XXOXOVX</h2>
+          <div class="spec-grid">
+            <div><span class="spec-k">姓名</span><span class="spec-v">SoxMoox</span></div>
+            <div><span class="spec-k">性别 / 年龄</span><span class="spec-v tabular">男 · 27 岁</span></div>
+            <div><span class="spec-k">技能</span><span class="spec-v">网络</span></div>
+            <div style="grid-column:span 2;"><span class="spec-k">爱好</span><span class="spec-v">摄影 / 骑行</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dossier-contacts">
+        <div class="mono" style="font-size:0.75rem;color:var(--ink-3);font-weight:700;letter-spacing:0.08em;">CONTACTS · 联系方式</div>
+        <div id="contactGrid" class="contact-grid"></div>
+      </div>
+    </section>
+
+    <!-- Footer Colophon -->
+    <footer class="colophon">
+      <div class="colophon-top">
+        <div>
+          <strong style="font-size:1rem;">XXOXOVX Blog · 数字生活档案</strong>
+          <p style="margin:4px 0 0;font-size:0.875rem;color:var(--ink-2);">专注于软路由、网络自动化、云原生 Serverless 架构与极简数字生活记录。</p>
+        </div>
+        <div class="stat-row tabular">
+          <span class="stat-cell">5 篇手记</span>
+          <span class="stat-cell">2 篇精选</span>
+          <span class="stat-cell">Serverless 运行中</span>
+        </div>
+      </div>
+      <div class="colophon-bot">
+        <span>© 2026 XXOXOVX Blog · All rights reserved</span>
+        <a href="#top" style="color:var(--ink);font-weight:700;text-decoration:none;">返回顶部 ↑</a>
+      </div>
+    </footer>
+  </main>
+
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 id="modalTitle" style="margin:0;font-size:1.125rem;">详情</h3>
+        <button id="modalClose" class="sw-btn" type="button" style="min-height:30px;padding-inline:10px;">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const POSTS = [
+      { title: "penClash 安装配置", category: "技术手记", date: "2026-11-20", readTime: "5 分钟", featured: false, excerpt: "penClash 从零安装、配置与调试完全指南，涵盖环境确认、dnsmasq-full 替换、Mihomo 内核部署与常见排错。" },
+      { title: "openwrt安装配置", category: "科学网络", date: "2026-11-20", readTime: "5 分钟", featured: false, excerpt: "OpenWrt 旁路网关基础网络配置、国内镜像软件源替换（USTC / TUNA / Aliyun）与 apk 批量安装记录。" },
+      { title: "优质极简站点与轻量工具推荐", category: "网站优选", date: "2026-11-03", readTime: "6 分钟", featured: true, excerpt: "精选兼具美学质感与高效实用性的 Web 应用程序与设计灵感库。" },
+      { title: "NanoPi R5C 旁路分流与固件编译手记", category: "技术手记", date: "2026-11-01", readTime: "10 分钟", featured: true, excerpt: "基于 Rockchip armv8 架构的固件编译、apk 软件源配置及旁路分流经验总结。" },
+      { title: "用 Serverless Worker 替代传统常驻脚本", category: "科学网络", date: "2026-10-22", readTime: "8 分钟", featured: false, excerpt: "把域名证书监测、RSS 汇总与状态巡检迁移到无服务器定时任务，零机器维护成本。" }
+    ];
+    const CONTACTS = [
+      { label: "QQ", value: "927839469" },
+      { label: "WeChat", value: "SoxMoox" },
+      { label: "Telegram", value: "@soxmoox" },
+      { label: "Twitter / X", value: "@xxoxovx_dev" },
+      { label: "Email", value: "hi@xxoxovx.dev" }
+    ];
+    const FEATURED = POSTS.filter(p => p.featured);
+    let spotIdx = 0, activeCat = "all", query = "";
+
+    function tick() {
+      const d = new Date(), pad = n => String(n).padStart(2, "0");
+      document.getElementById("digitalTime").textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+      document.getElementById("digitalDate").textContent = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+      const s = d.getSeconds(), m = d.getMinutes() + s/60, h = (d.getHours()%12) + m/60;
+      document.getElementById("secondHand").setAttribute("transform", `rotate(${s*6} 50 50)`);
+      document.getElementById("minuteHand").setAttribute("transform", `rotate(${m*6} 50 50)`);
+      document.getElementById("hourHand").setAttribute("transform", `rotate(${h*30} 50 50)`);
+    }
+    tick(); setInterval(tick, 1000);
+
+    function renderSpot() {
+      const p = FEATURED[spotIdx];
+      document.getElementById("spotBadge").textContent = `FEATURED · 0${spotIdx+1} / 0${FEATURED.length}`;
+      document.getElementById("spotNum").textContent = `0${spotIdx+1}`;
+      document.getElementById("spotTitle").textContent = p.title;
+      document.getElementById("spotDesc").textContent = p.excerpt;
+      document.getElementById("spotMeta").textContent = `${p.category} · ${p.date}`;
+    }
+    document.getElementById("spotPrev").onclick = () => { spotIdx = (spotIdx - 1 + FEATURED.length) % FEATURED.length; renderSpot(); };
+    document.getElementById("spotNext").onclick = () => { spotIdx = (spotIdx + 1) % FEATURED.length; renderSpot(); };
+    document.getElementById("spotOpen").onclick = () => openPost(FEATURED[spotIdx]);
+    renderSpot();
+
+    function renderList() {
+      const q = query.trim().toLowerCase();
+      const rows = POSTS.filter(p => (activeCat === "all" || p.category === activeCat) && (!q || p.title.toLowerCase().includes(q) || p.excerpt.toLowerCase().includes(q)));
+      document.getElementById("countBadge").textContent = `${String(rows.length).padStart(2, "0")} ENTRIES`;
+      const box = document.getElementById("timetable");
+      box.innerHTML = rows.length ? "" : `<div style="padding:40px 0;text-align:center;color:var(--ink-3);border-bottom:1px solid var(--line);">暂无匹配文章</div>`;
+      rows.forEach((p, idx) => {
+        const el = document.createElement("article");
+        el.className = "tt-row"; el.tabIndex = 0; el.setAttribute("role", "button");
+        el.innerHTML = `
+          <span class="tt-num tabular">${String(idx+1).padStart(2, "0")}</span>
+          <div class="tt-meta"><span class="tt-cat">${p.category}</span><time class="tabular">${p.date}</time></div>
+          <div class="tt-body"><h3 class="tt-title">${p.title}</h3><p class="tt-desc">${p.excerpt}</p></div>
+          <span class="tt-read tabular">${p.readTime} →</span>
+        `;
+        el.onclick = () => openPost(p);
+        el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPost(p); } };
+        box.appendChild(el);
+      });
+    }
+    document.querySelectorAll(".cat-tab").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".cat-tab").forEach(b => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        activeCat = btn.dataset.filter;
+        renderList();
+      };
+    });
+    renderList();
+
+    const cg = document.getElementById("contactGrid");
+    CONTACTS.forEach(c => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "contact-tile";
+      b.innerHTML = `<span>${c.label}</span><span style="color:var(--ink-3);">↗</span>`;
+      b.onclick = () => openModal(`${c.label} 联系方式`, `<div class="mono" style="padding:12px;background:var(--bg-subtle);margin-bottom:12px;">${c.value}</div><button class="sw-btn is-solid" style="width:100%" onclick="navigator.clipboard?.writeText('${c.value}');this.textContent='已复制 ✓'">复制账号</button>`);
+      cg.appendChild(b);
+    });
+
+    const searchInput = document.getElementById("searchInput");
+    searchInput.addEventListener("input", e => { query = e.target.value; renderList(); });
+    document.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); searchInput.focus(); }
+      else if (e.key === "Escape") { closeModal(); appPop.classList.remove("is-open"); }
+    });
+
+    const appBtn = document.getElementById("appearanceBtn");
+    const appPop = document.getElementById("appearancePopover");
+    appBtn.onclick = e => { e.stopPropagation(); const o = appPop.classList.toggle("is-open"); appBtn.setAttribute("aria-expanded", String(o)); };
+    document.addEventListener("click", e => { if (!appPop.contains(e.target) && e.target !== appBtn) appPop.classList.remove("is-open"); });
+    document.getElementById("darkToggle").onclick = () => {
+      const d = document.documentElement.getAttribute("data-theme") === "dark";
+      document.documentElement.setAttribute("data-theme", d ? "light" : "dark");
+    };
+    document.querySelectorAll(".swatch").forEach(s => s.onclick = () => {
+      document.querySelectorAll(".swatch").forEach(x => x.classList.remove("is-active"));
+      s.classList.add("is-active");
+      document.documentElement.setAttribute("data-palette", s.dataset.palette);
+    });
+
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    function openModal(t, html) { document.getElementById("modalTitle").textContent = t; document.getElementById("modalBody").innerHTML = html; modalBackdrop.classList.add("is-open"); }
+    function closeModal() { modalBackdrop.classList.remove("is-open"); }
+    function openPost(p) { openModal(p.title, `<p class="mono" style="font-size:0.75rem;color:var(--ink-3);margin:0 0 10px;">${p.category} · ${p.date} · ${p.readTime}</p><p style="margin:0;color:var(--ink-2);line-height:1.7;">${p.excerpt}</p>`); }
+    document.getElementById("modalClose").onclick = closeModal;
+    modalBackdrop.onclick = e => { if (e.target === modalBackdrop) closeModal(); };
+    document.getElementById("loginBtn").onclick = () => openModal("登录 / 注册", `<p style="margin:0;color:var(--ink-2);">预览模式：接入时将打开你现有的左右分屏登录注册弹窗。</p>`);
+  </script>
+</body>
+</html>

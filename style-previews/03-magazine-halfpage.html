@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>14 杂志风 — XXOXOVX · BLOG</title>
+  <style>
+    :root {
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    html[data-theme="light"] {
+      --paper: #f4f1ea;
+      --card: #faf8f3;
+      --sub: #eae5da;
+      --ink: #1a1816;
+      --ink-2: #4f4a44;
+      --ink-3: #837b72;
+      --rule: rgba(26, 24, 22, 0.16);
+      --rule-strong: #1a1816;
+      --accent: #d63a1f;
+      --backdrop: rgba(26, 24, 22, 0.45);
+    }
+
+    html[data-theme="dark"] {
+      --paper: #141311;
+      --card: #1c1a17;
+      --sub: #25221e;
+      --ink: #f0ebe2;
+      --ink-2: #c2bab0;
+      --ink-3: #90887e;
+      --rule: rgba(240, 235, 226, 0.16);
+      --rule-strong: #e3dcd0;
+      --accent: #eb5d42;
+      --backdrop: rgba(0, 0, 0, 0.68);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      scroll-padding-block-start: 28px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      width: 100%;
+      min-height: 100dvh;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.65;
+      text-align: start;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--font-mono); }
+
+    :where(button, a, input, [tabindex]):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .journal {
+      max-width: 1120px;
+      width: 100%;
+      margin-inline: auto;
+      padding-block: max(18px, env(safe-area-inset-top, 0px)) calc(56px + env(safe-area-inset-bottom, 0px));
+      padding-inline: max(28px, env(safe-area-inset-left, 0px)) max(28px, env(safe-area-inset-right, 0px));
+    }
+
+    /* Top Date & Utility Strip (Matches Screenshot 14 Top Bar) */
+    .top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-block-end: 12px;
+      border-block-end: 1px solid var(--rule);
+      font-size: 0.75rem;
+      color: var(--ink-3);
+    }
+
+    .top-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .text-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 2px 0;
+      text-decoration: none;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .text-btn:hover { color: var(--accent); }
+    }
+
+    /* Vol / Issue Strip */
+    .vol-strip {
+      display: flex;
+      justify-content: space-between;
+      padding-block: 14px 6px;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-3);
+    }
+
+    /* Centered Monumental Serif Masthead (Exact Match to "半页.") */
+    .masthead {
+      text-align: center;
+      padding-block: 12px 26px;
+    }
+
+    .masthead-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 7.5vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: 0.08em;
+    }
+
+    .masthead-dot {
+      color: var(--accent);
+      font-family: var(--font-serif);
+    }
+
+    .masthead-sub {
+      margin: 12px auto 0;
+      max-width: 60ch;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.9375rem;
+      color: var(--ink-2);
+    }
+
+    /* Double Rule Centered Category Nav */
+    .cat-bar {
+      border-block-start: 2px solid var(--rule-strong);
+      border-block-end: 1px solid var(--rule);
+      position: relative;
+      padding-block: 12px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: clamp(18px, 4vw, 44px);
+    }
+
+    .cat-bar::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      top: 3px;
+      border-block-start: 1px solid var(--rule);
+    }
+
+    .cat-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      font-family: var(--font-serif);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 4px;
+      white-space: nowrap;
+      transition: color 140ms ease;
+    }
+    .cat-btn.is-active { color: var(--accent); }
+    @media (hover: hover) and (pointer: fine) {
+      .cat-btn:hover { color: var(--accent); }
+    }
+
+    /* Cover Story Spread (Matches Screenshot 14 Cover Illustration + Right Copy) */
+    .cover-spread {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 24px;
+      padding-block: 36px 44px;
+      border-block-end: 1px solid var(--rule);
+      align-items: stretch;
+    }
+
+    .vertical-label {
+      writing-mode: vertical-rl;
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      letter-spacing: 0.22em;
+      color: var(--ink-3);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding-block-start: 4px;
+    }
+
+    .cover-art-frame {
+      border: 1px solid var(--rule);
+      background-color: var(--card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cover-art-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .cover-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      padding-block: 4px;
+    }
+
+    .cover-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .cover-title {
+      margin: 10px 0 14px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.625rem, 3vw, 2.375rem);
+      font-weight: 800;
+      line-height: 1.24;
+      text-wrap: balance;
+    }
+
+    .cover-excerpt {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.8;
+      color: var(--ink-2);
+      text-wrap: pretty;
+    }
+
+    .cover-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-block-start: 14px;
+      border-block-start: 1px solid var(--rule);
+      font-size: 0.75rem;
+      color: var(--ink-3);
+    }
+
+    .mag-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 32px;
+      padding-inline: 12px;
+      border: 1px solid var(--rule-strong);
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .mag-btn:hover { background-color: var(--ink); color: var(--paper); }
+    }
+
+    /* Archive Section */
+    .archive-section {
+      padding-block: 44px;
+      border-block-end: 1px solid var(--rule);
+    }
+
+    .archive-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-block-end: 24px;
+    }
+
+    .sec-heading {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.375rem;
+      font-weight: 800;
+    }
+
+    .search-box { position: relative; width: min(280px, 100%); }
+    .search-input {
+      width: 100%;
+      min-height: 36px;
+      padding-inline: 12px 54px;
+      border: 1px solid var(--rule-strong);
+      background-color: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.875rem;
+    }
+    .keycap {
+      position: absolute;
+      inset-inline-end: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--ink-3);
+      pointer-events: none;
+    }
+
+    .issue-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 40px;
+    }
+
+    .issue-item {
+      padding-block-end: 24px;
+      border-block-end: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .issue-item:hover .issue-title { color: var(--accent); }
+    }
+
+    .issue-kicker {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--ink-3);
+    }
+
+    .issue-title {
+      margin: 4px 0 6px;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.32;
+      text-wrap: balance;
+      transition: color 140ms ease;
+    }
+
+    .issue-desc {
+      margin: 0;
+      font-size: 0.875rem;
+      line-height: 1.7;
+      color: var(--ink-2);
+      text-wrap: pretty;
+    }
+
+    .pagination {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-block-start: 28px;
+    }
+    .page-group { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8125rem; }
+    .jump-input {
+      width: 48px;
+      min-height: 32px;
+      text-align: center;
+      border: 1px solid var(--rule-strong);
+      background-color: var(--card);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+    }
+
+    /* Editor Colophon Band */
+    .editor-band {
+      padding-block: 40px;
+      border-block-end: 2px solid var(--rule-strong);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .editor-id { display: flex; align-items: center; gap: 14px; }
+    .editor-avatar { width: 56px; height: 56px; border: 1px solid var(--rule-strong); overflow: hidden; flex-shrink: 0; }
+    .editor-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 18px;
+      font-size: 0.8125rem;
+      border-inline-start: 1px solid var(--rule);
+      padding-inline-start: 24px;
+    }
+    .spec-row { display: flex; justify-content: space-between; border-block-end: 1px dotted var(--rule); padding-block-end: 5px; }
+
+    .contact-col {
+      border-inline-start: 1px solid var(--rule);
+      padding-inline-start: 24px;
+    }
+
+    .journal-footer {
+      padding-block-start: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.75rem;
+      color: var(--ink-3);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background-color: var(--backdrop);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 180ms var(--ease-out), visibility 0s linear 180ms;
+    }
+    .modal-backdrop.is-open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 180ms var(--ease-out), visibility 0s; }
+    .modal-card {
+      width: min(440px, 100%);
+      background-color: var(--card);
+      border: 1px solid var(--rule-strong);
+      border-block-start: 3px solid var(--accent);
+      padding: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .cover-spread { grid-template-columns: minmax(0, 1fr); }
+      .vertical-label { writing-mode: horizontal-tb; }
+      .issue-list { grid-template-columns: minmax(0, 1fr); }
+      .editor-band { grid-template-columns: minmax(0, 1fr); }
+      .spec-grid, .contact-col { border-inline-start: 0; padding-inline-start: 0; border-block-start: 1px solid var(--rule); padding-block-start: 18px; }
+    }
+
+    @media (max-width: 768px) {
+      .search-input, .jump-input { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="journal">
+    <!-- Top Date & Utility Bar -->
+    <div class="top-meta tabular">
+      <div>
+        <span id="dateLine">2026 年 11 月 29 日 · 星期日</span>
+        <span> · 北京 晴 12°C · </span>
+        <time id="clockLine">--:--:--</time>
+      </div>
+      <div class="top-links">
+        <a href="#archive" class="text-btn">归档</a>
+        <a href="#editor" class="text-btn">关于</a>
+        <button id="darkBtn" class="text-btn" type="button">深浅模式</button>
+        <button id="loginBtn" class="text-btn" type="button" style="color:var(--accent);font-weight:700;">登录 / 注册</button>
+      </div>
+    </div>
+
+    <!-- Issue Metadata -->
+    <div class="vol-strip tabular">
+      <span>VOL. 04 — NO. 05</span>
+      <span>持续更新 · 自 2026</span>
+    </div>
+
+    <!-- Centered Monumental Serif Masthead -->
+    <header class="masthead">
+      <h1 class="masthead-title">技术档案<span class="masthead-dot">.</span></h1>
+      <p class="masthead-sub">XXOXOVX Blog — 记录软路由折腾、网络自动化与云原生 Serverless 实践，写慢下来以后看见的秩序</p>
+    </header>
+
+    <!-- Double-Rule Centered Category Nav -->
+    <nav id="catBar" class="cat-bar" aria-label="文章分类">
+      <button class="cat-btn is-active" type="button" data-filter="all">最新动态</button>
+      <button class="cat-btn" type="button" data-filter="科学网络">科学网络</button>
+      <button class="cat-btn" type="button" data-filter="小众软件">小众软件</button>
+      <button class="cat-btn" type="button" data-filter="网站优选">网站优选</button>
+      <button class="cat-btn" type="button" data-filter="技术手记">技术手记</button>
+    </nav>
+
+    <!-- Cover Story Spread (Featured Carousel) -->
+    <section class="cover-spread" aria-label="封面精选手记">
+      <div class="vertical-label" aria-hidden="true">COVER STORY · 精选手记</div>
+
+      <div class="cover-art-frame" aria-hidden="true">
+        <!-- Risograph / Woodblock Editorial Illustration (Echoing Screenshot 14) -->
+        <svg viewBox="0 0 460 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="gridPat" width="10" height="10" patternUnits="userSpaceOnUse">
+              <path d="M 10 0 L 0 0 0 10" fill="none" stroke="var(--rule)" stroke-width="0.6" />
+            </pattern>
+          </defs>
+          <rect width="460" height="320" fill="url(#gridPat)" />
+          <!-- Rising Vermilion Sun -->
+          <circle cx="316" cy="186" r="84" fill="var(--accent)" />
+          <!-- Architectural / Server Skyline Silhouette -->
+          <rect x="0" y="210" width="48" height="110" fill="var(--ink)" />
+          <rect x="44" y="162" width="46" height="158" fill="var(--ink)" />
+          <rect x="90" y="220" width="38" height="100" fill="var(--ink)" />
+          <rect x="136" y="182" width="60" height="138" fill="var(--ink)" />
+          <rect x="276" y="200" width="44" height="120" fill="var(--ink)" />
+          <rect x="330" y="232" width="54" height="88" fill="var(--ink)" />
+          <!-- Lit tiny windows -->
+          <rect x="150" y="198" width="6" height="9" fill="var(--paper)" />
+          <rect x="166" y="198" width="6" height="9" fill="var(--paper)" />
+          <rect x="296" y="218" width="7" height="10" fill="var(--paper)" />
+          <!-- Hanging Lamp Line -->
+          <line x1="150" y1="0" x2="150" y2="236" stroke="var(--ink)" stroke-width="1.2" />
+          <!-- Striped Market / Studio Awning Foreground -->
+          <rect x="78" y="256" width="144" height="64" fill="var(--card)" stroke="var(--ink)" stroke-width="1.6" />
+          <path d="M62 256 L80 222 L220 222 L238 256 Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6" />
+          <g fill="var(--accent)">
+            <polygon points="80,222 98,222 86,256 66,256" />
+            <polygon points="116,222 134,222 128,256 108,256" />
+            <polygon points="152,222 170,222 170,256 150,256" />
+            <polygon points="188,222 206,222 212,256 192,256" />
+          </g>
+          <!-- Minimalist silhouette figure -->
+          <circle cx="348" cy="264" r="10" fill="var(--ink)" />
+          <path d="M332 320 C332 288, 364 288, 364 320 Z" fill="var(--ink)" />
+        </svg>
+      </div>
+
+      <article class="cover-copy">
+        <div>
+          <div class="cover-kicker">
+            <span id="spotBadge" class="tabular">封面精选 · 1 / 2 · 网站优选</span>
+            <div style="display:inline-flex;gap:6px;">
+              <button id="spotPrev" class="mag-btn" type="button" aria-label="上一篇精选">←</button>
+              <button id="spotNext" class="mag-btn" type="button" aria-label="下一篇精选">→</button>
+            </div>
+          </div>
+          <h2 id="spotTitle" class="cover-title">优质极简站点与轻量工具推荐</h2>
+          <p id="spotDesc" class="cover-excerpt">精选兼具美学质感与高效实用性的 Web 应用程序与设计灵感库。在克制而通透的界面里，让每一个小工具都顺手好用。</p>
+        </div>
+
+        <div class="cover-foot tabular">
+          <span id="spotMeta">文 / XXOXOVX · 2026-11-03 · 阅读 6 分钟</span>
+          <button id="spotOpen" class="mag-btn" type="button">阅读封面 →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Article Archive -->
+    <section id="archive" class="archive-section" aria-label="本期目录">
+      <div class="archive-head">
+        <h2 id="archiveTitle" class="sec-heading">最新动态 · 目录（5 篇）</h2>
+        <div class="search-box">
+          <input id="searchInput" class="search-input" type="search" placeholder="检索刊内文章…" aria-label="搜索文章" />
+          <span class="keycap" aria-hidden="true">Ctrl K</span>
+        </div>
+      </div>
+
+      <div id="issueList" class="issue-list"></div>
+
+      <div class="pagination" aria-label="分页导航">
+        <div class="page-group">
+          <button class="mag-btn" type="button" disabled>上一页</button>
+          <span class="mono tabular" style="padding-inline:6px;">1 / 1</span>
+          <button class="mag-btn" type="button" disabled>下一页</button>
+        </div>
+        <div class="page-group">
+          <span>跳转第</span>
+          <input class="jump-input tabular" type="number" min="1" value="1" aria-label="跳转页码" />
+          <span>页</span>
+          <button class="mag-btn" type="button">跳转</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editor & Contacts Band -->
+    <section id="editor" class="editor-band" aria-label="编者档案与通信">
+      <div class="editor-id">
+        <div class="editor-avatar"><img src="../assets/site-logo.png" alt="XXOXOVX 头像" /></div>
+        <div>
+          <strong style="font-family:var(--font-serif);font-size:1.1875rem;">XXOXOVX</strong>
+          <div style="font-size:0.8125rem;color:var(--ink-3);margin-top:2px;">全栈开发 · 网络自动化 · 极简主义</div>
+        </div>
+      </div>
+
+      <div class="spec-grid">
+        <div class="spec-row"><span style="color:var(--ink-3);">姓名</span><strong>SoxMoox</strong></div>
+        <div class="spec-row"><span style="color:var(--ink-3);">性别</span><strong>男</strong></div>
+        <div class="spec-row"><span style="color:var(--ink-3);">年龄</span><strong class="tabular">27 岁</strong></div>
+        <div class="spec-row"><span style="color:var(--ink-3);">技能</span><strong>网络</strong></div>
+        <div class="spec-row" style="grid-column:1/-1;"><span style="color:var(--ink-3);">爱好</span><strong>摄影 / 骑行</strong></div>
+      </div>
+
+      <div class="contact-col">
+        <div style="font-family:var(--font-serif);font-weight:700;font-size:0.875rem;margin-bottom:10px;">通信方式</div>
+        <div id="contactRow" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+      </div>
+    </section>
+
+    <footer class="journal-footer tabular">
+      <span>© 2026 XXOXOVX Blog · 数字生活档案 · 5 篇手记 / 2 篇精选 / Serverless 运行中</span>
+      <a href="#top" style="color:var(--ink);font-weight:700;text-decoration:none;">返回卷首 ↑</a>
+    </footer>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 id="modalTitle" style="margin:0;font-family:var(--font-serif);font-size:1.1875rem;">详情</h3>
+        <button id="modalClose" class="mag-btn" type="button">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const POSTS = [
+      { title: "penClash 安装配置", category: "技术手记", date: "2026-11-20", readTime: "5 分钟", featured: false, excerpt: "penClash 从零安装、配置与调试完全指南，涵盖环境确认、dnsmasq-full 替换、Mihomo 内核部署与常见排错。" },
+      { title: "openwrt安装配置", category: "科学网络", date: "2026-11-20", readTime: "5 分钟", featured: false, excerpt: "OpenWrt 旁路网关基础网络配置、国内镜像软件源替换（USTC / TUNA / Aliyun）与 apk 批量安装记录。" },
+      { title: "优质极简站点与轻量工具推荐", category: "网站优选", date: "2026-11-03", readTime: "6 分钟", featured: true, excerpt: "精选兼具美学质感与高效实用性的 Web 应用程序与设计灵感库。" },
+      { title: "NanoPi R5C 旁路分流与固件编译手记", category: "技术手记", date: "2026-11-01", readTime: "10 分钟", featured: true, excerpt: "基于 Rockchip armv8 架构的固件编译、apk 软件源配置及旁路分流经验总结。" },
+      { title: "用 Serverless Worker 替代传统常驻脚本", category: "科学网络", date: "2026-10-22", readTime: "8 分钟", featured: false, excerpt: "把域名证书监测、RSS 汇总与状态巡检迁移到无服务器定时任务，零机器维护成本。" }
+    ];
+    const CONTACTS = [
+      { label: "QQ", value: "927839469" },
+      { label: "WeChat", value: "SoxMoox" },
+      { label: "Telegram", value: "@soxmoox" },
+      { label: "Twitter / X", value: "@xxoxovx_dev" },
+      { label: "Email", value: "hi@xxoxovx.dev" }
+    ];
+    const FEATURED = POSTS.filter(p => p.featured);
+    let spotIdx = 0, activeCat = "all", query = "";
+
+    function tick() {
+      const d = new Date(), pad = n => String(n).padStart(2, "0");
+      const weeks = ["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];
+      document.getElementById("dateLine").textContent = `${d.getFullYear()} 年 ${pad(d.getMonth()+1)} 月 ${pad(d.getDate())} 日 · ${weeks[d.getDay()]}`;
+      document.getElementById("clockLine").textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    }
+    tick(); setInterval(tick, 1000);
+
+    function renderSpot() {
+      const p = FEATURED[spotIdx];
+      document.getElementById("spotBadge").textContent = `封面精选 · ${spotIdx+1} / ${FEATURED.length} · ${p.category}`;
+      document.getElementById("spotTitle").textContent = p.title;
+      document.getElementById("spotDesc").textContent = p.excerpt;
+      document.getElementById("spotMeta").textContent = `文 / XXOXOVX · ${p.date} · 阅读 ${p.readTime}`;
+    }
+    document.getElementById("spotPrev").onclick = () => { spotIdx = (spotIdx - 1 + FEATURED.length) % FEATURED.length; renderSpot(); };
+    document.getElementById("spotNext").onclick = () => { spotIdx = (spotIdx + 1) % FEATURED.length; renderSpot(); };
+    document.getElementById("spotOpen").onclick = () => openPost(FEATURED[spotIdx]);
+    renderSpot();
+
+    function renderList() {
+      const q = query.trim().toLowerCase();
+      const rows = POSTS.filter(p => (activeCat === "all" || p.category === activeCat) && (!q || p.title.toLowerCase().includes(q) || p.excerpt.toLowerCase().includes(q)));
+      document.getElementById("archiveTitle").textContent = `${activeCat === "all" ? "最新动态" : activeCat} · 目录（${rows.length} 篇）`;
+      const box = document.getElementById("issueList");
+      box.innerHTML = rows.length ? "" : `<div style="grid-column:1/-1;padding:40px 0;text-align:center;color:var(--ink-3);">暂无匹配文章</div>`;
+      rows.forEach(p => {
+        const el = document.createElement("article");
+        el.className = "issue-item"; el.tabIndex = 0; el.setAttribute("role", "button");
+        el.innerHTML = `
+          <div>
+            <div class="issue-kicker"><span style="color:var(--accent);font-weight:700;">${p.category}</span><time class="tabular">${p.date}</time></div>
+            <h3 class="issue-title">${p.title}</h3>
+            <p class="issue-desc">${p.excerpt}</p>
+          </div>
+          <div style="font-size:0.75rem;color:var(--ink-3);" class="tabular">文 / XXOXOVX · 阅读 ${p.readTime} →</div>
+        `;
+        el.onclick = () => openPost(p);
+        el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPost(p); } };
+        box.appendChild(el);
+      });
+    }
+    document.querySelectorAll("#catBar .cat-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("#catBar .cat-btn").forEach(b => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        activeCat = btn.dataset.filter;
+        renderList();
+      };
+    });
+    renderList();
+
+    const cr = document.getElementById("contactRow");
+    CONTACTS.forEach(c => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "mag-btn"; b.textContent = c.label;
+      b.onclick = () => openModal(`${c.label} 通信方式`, `<div class="mono" style="padding:12px;background:var(--sub);margin-bottom:12px;">${c.value}</div><button class="mag-btn" style="width:100%;background:var(--accent);border-color:var(--accent);color:#fff;" onclick="navigator.clipboard?.writeText('${c.value}');this.textContent='已复制 ✓'">复制账号</button>`);
+      cr.appendChild(b);
+    });
+
+    const searchInput = document.getElementById("searchInput");
+    searchInput.addEventListener("input", e => { query = e.target.value; renderList(); });
+    document.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); searchInput.focus(); }
+      else if (e.key === "Escape") closeModal();
+    });
+
+    document.getElementById("darkBtn").onclick = () => {
+      const d = document.documentElement.getAttribute("data-theme") === "dark";
+      document.documentElement.setAttribute("data-theme", d ? "light" : "dark");
+    };
+
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    function openModal(t, html) { document.getElementById("modalTitle").textContent = t; document.getElementById("modalBody").innerHTML = html; modalBackdrop.classList.add("is-open"); }
+    function closeModal() { modalBackdrop.classList.remove("is-open"); }
+    function openPost(p) { openModal(p.title, `<p class="mono" style="font-size:0.75rem;color:var(--ink-3);margin:0 0 10px;">${p.category} · ${p.date} · ${p.readTime}</p><p style="margin:0;color:var(--ink-2);line-height:1.75;">${p.excerpt}</p>`); }
+    document.getElementById("modalClose").onclick = closeModal;
+    modalBackdrop.onclick = e => { if (e.target === modalBackdrop) closeModal(); };
+    document.getElementById("loginBtn").onclick = () => openModal("登录 / 注册", `<p style="margin:0;color:var(--ink-2);">预览模式：接入时将打开现有的左右分屏登录注册弹窗。</p>`);
+  </script>
+</body>
+</html>

@@ -3119,7 +3119,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="./cream-theme.css?v=swiss-grid10" />
+  <link rel="stylesheet" href="./cream-theme.css?v=swiss-arch11" />
 </head>
 <body>
   <canvas id="appleMeshCanvas" aria-hidden="true"></canvas>
@@ -3145,9 +3145,9 @@
       <span class="site-announcement-text" id="siteAnnouncementText"></span>
       <a class="site-announcement-link" id="siteAnnouncementLink" target="_blank" rel="noopener noreferrer" hidden>查看详情 ↗</a>
     </div>
-    <header class="top-bar">
+    <header class="top-bar arch-top-bar">
       <div class="brand" id="brandBtn" tabindex="0" role="button" aria-label="返回首页">
-        <div class="brand-icon">
+        <div class="brand-icon arch-brand-mark">
           <img id="brandLogoImg" src="./assets/site-logo.png" alt="XXOXOVX Logo" onerror="this.onerror=null;this.src='./assets/site-logo.png';" />
         </div>
         <div class="brand-text">
@@ -3156,17 +3156,25 @@
         </div>
       </div>
 
-      <div class="search-pill">
-        <span class="search-icon" aria-hidden="true">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
-          </svg>
-        </span>
-        <input type="search" class="search-input" id="searchInput" name="blog_search_query" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" readonly onfocus="this.removeAttribute('readonly')" placeholder="搜索文章标题或简介" aria-label="搜索文章" />
-        <span class="keycap">Ctrl K</span>
-      </div>
+      <nav class="category-bar arch-num-nav" id="categoryBar" aria-label="文章分类">
+        <div class="cat-indicator" id="catIndicator" aria-hidden="true"></div>
+        <button class="cat-pill is-active" type="button" data-filter="all"><span class="cat-num tabular">01</span><span class="cat-label">最新动态</span></button>
+        <button class="cat-pill" type="button" data-filter="科学网络"><span class="cat-num tabular">02</span><span class="cat-label">科学网络</span></button>
+        <button class="cat-pill" type="button" data-filter="小众软件"><span class="cat-num tabular">03</span><span class="cat-label">小众软件</span></button>
+        <button class="cat-pill" type="button" data-filter="网站优选"><span class="cat-num tabular">04</span><span class="cat-label">网站优选</span></button>
+        <button class="cat-pill" type="button" data-filter="技术手记"><span class="cat-num tabular">05</span><span class="cat-label">技术手记</span></button>
+      </nav>
 
       <div class="top-controls">
+        <div class="top-clock-readout tabular" aria-label="实时时钟与天气">
+          <span class="top-clock-loc">北京 / 晴 12°C</span>
+          <span class="top-clock-time" id="digitalTime">--:--:--</span>
+          <svg class="analog-clock-sr" viewBox="0 0 80 80" aria-hidden="true" hidden>
+            <line id="hourHand" x1="40" y1="40" x2="40" y2="22" />
+            <line id="minuteHand" x1="40" y1="40" x2="40" y2="16" />
+            <line id="secondHand" x1="40" y1="44" x2="40" y2="14" />
+          </svg>
+        </div>
         <div class="appearance-wrap" id="appearanceWrap">
           <button class="tactile-btn theme-btn" id="appearanceBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="外观设置" title="外观设置">
             <svg class="icon-morph" id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -3284,111 +3292,99 @@
       </div>
     </header>
 
-    <div class="home-page" id="homePage">
-      <section class="surface hero-card" aria-label="站点概览">
-        <div>
-          <div class="hero-kicker">
-            <span class="kicker-dot" aria-hidden="true"></span>
-            <span id="heroKickerText">Tech Archive · 2026</span>
-          </div>
-          <h1 class="hero-title" id="heroTitleEl">xxoxovx 的个人技术档案</h1>
-          <p class="hero-sub" id="heroSubEl">记录软路由折腾、网络自动化与云原生 Serverless 实践，在纯净通透的秩序感中保持克制而高效的数字生活。</p>
+    <div class="home-page arch-home-page" id="homePage">
+      <!-- Above-the-Fold Coordinates Strip -->
+      <div class="arch-meta-strip tabular">
+        <span>软路由 · 网络自动化 · SERVERLESS</span>
+        <span class="hero-kicker arch-kicker">
+          <span class="kicker-dot" aria-hidden="true"></span>
+          <span id="heroKickerText">Tech Archive · 2026</span>
+        </span>
+        <span class="clock-date tabular" id="digitalDate">----年--月--日</span>
+      </div>
+
+      <!-- Monumental Architectural Swiss Hero -->
+      <section class="hero-card arch-hero" aria-label="站点概览">
+        <div class="arch-hero-copy">
+          <h1 class="hero-title arch-giant-title" id="heroTitleEl">XXOXOVX 的个人技术档案</h1>
+          <p class="hero-sub arch-hero-sub" id="heroSubEl">记录软路由折腾、网络自动化与云原生 Serverless 实践，在纯净通透的秩序感中保持克制而高效的数字生活。</p>
         </div>
 
-        <div class="clock-widget" aria-label="实时时钟与天气">
-          <svg class="analog-clock" viewBox="0 0 80 80" aria-hidden="true">
-            <circle cx="40" cy="40" r="36" fill="var(--bg-card-solid)" stroke="var(--hairline-strong)" stroke-width="1.5" />
-            <line x1="40" y1="8" x2="40" y2="12" stroke="var(--text-muted)" stroke-width="1.5" />
-            <line x1="40" y1="68" x2="40" y2="72" stroke="var(--text-muted)" stroke-width="1.5" />
-            <line x1="8" y1="40" x2="12" y2="40" stroke="var(--text-muted)" stroke-width="1.5" />
-            <line x1="68" y1="40" x2="72" y2="40" stroke="var(--text-muted)" stroke-width="1.5" />
-            <line id="hourHand" x1="40" y1="40" x2="40" y2="22" stroke="var(--text-primary)" stroke-width="2.2" stroke-linecap="round" />
-            <line id="minuteHand" x1="40" y1="40" x2="40" y2="16" stroke="var(--text-secondary)" stroke-width="1.6" stroke-linecap="round" />
-            <line id="secondHand" x1="40" y1="44" x2="40" y2="14" stroke="var(--accent)" stroke-width="1" stroke-linecap="round" />
-            <circle cx="40" cy="40" r="2.5" fill="var(--accent)" />
+        <div class="constructivist-stage" aria-hidden="true">
+          <svg class="constructivist-svg" viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g stroke="var(--hairline)" stroke-width="1">
+              <line x1="20" y1="60" x2="400" y2="60" />
+              <line x1="20" y1="170" x2="400" y2="170" />
+              <line x1="20" y1="280" x2="400" y2="280" />
+              <line x1="120" y1="10" x2="120" y2="330" />
+              <line x1="240" y1="10" x2="240" y2="330" />
+              <line x1="360" y1="10" x2="360" y2="330" />
+            </g>
+            <circle cx="290" cy="126" r="102" fill="var(--accent)" />
+            <rect x="120" y="170" width="144" height="148" fill="var(--text-primary)" />
+            <line x1="120" y1="170" x2="400" y2="170" stroke="var(--text-primary)" stroke-width="1.6" />
+            <rect x="264" y="244" width="74" height="74" fill="var(--bg-page)" stroke="var(--text-primary)" stroke-width="1.4" />
+            <text x="266" y="236" fill="var(--text-primary)" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600">±0.000</text>
+            <text x="128" y="308" fill="var(--bg-page)" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">A—A</text>
           </svg>
-          <div class="digital-block">
-            <span class="clock-label">Local time · 24h</span>
-            <span class="clock-time tabular" id="digitalTime">--:--:--</span>
-            <span class="clock-date tabular" id="digitalDate">----年--月--日</span>
-          </div>
-          <div class="weather-block">
-            <span class="weather-city">北京 · 晴</span>
-            <span class="weather-temp tabular">12°C</span>
-          </div>
         </div>
       </section>
 
-      <div class="main-grid">
-        <aside class="left-col">
-          <section class="surface profile-card" aria-label="个人简介">
-            <div class="profile-head">
-              <div class="avatar-ring">
-                <img id="profileAvatarImg" src="./assets/site-logo.png" alt="XXOXOVX 头像" onerror="this.onerror=null;this.src='./assets/site-logo.png';" />
+      <!-- Bottom-of-Fold 4-Column Architectural Strip -->
+      <section class="fold-strip" aria-label="核心信息速览">
+        <div class="fold-col">
+          <span class="fold-k">01 / 关于</span>
+          <p class="fold-v">XXOXOVX（SoxMoox），全栈开发与网络自动化实践者，记录克制高效的数字生活。<a href="#authorSection" class="fold-link"> 档案 →</a></p>
+        </div>
+        <div class="fold-col">
+          <span class="fold-k">02 / 精选</span>
+          <p class="fold-v">收录精选深度技术手记、固件编译与极简工具推荐。<a href="#carouselBox" class="fold-link"> 查看 →</a></p>
+        </div>
+        <div class="fold-col">
+          <span class="fold-k">03 / 归档</span>
+          <p class="fold-v">按科学网络、小众软件、网站优选与技术手记分类检索全部文章。<a href="#publicPostsPanel" class="fold-link"> 检索 →</a></p>
+        </div>
+        <div class="fold-col">
+          <span class="fold-k">04 / 联系</span>
+          <p class="fold-v">开放 QQ / WeChat / Telegram / X / Email 交流，Serverless 持续运行。<a href="#contactSection" class="fold-link"> 联系 →</a></p>
+        </div>
+      </section>
+
+      <div class="main-grid arch-main-flow">
+        <main class="right-col arch-main-col" id="mainContent" tabindex="-1">
+          <!-- Featured Spotlight Band -->
+          <section class="arch-section-block" aria-label="精选手记">
+            <div class="arch-sec-head">
+              <h2 class="arch-sec-title">精选手记 · SPOTLIGHT</h2>
+              <div class="arch-spot-actions">
+                <button class="tactile-btn carousel-nav carousel-prev arch-nav-btn" id="carouselPrev" type="button" aria-label="上一篇精选">← 上一篇</button>
+                <button class="tactile-btn carousel-nav carousel-next arch-nav-btn" id="carouselNext" type="button" aria-label="下一篇精选">下一篇 →</button>
               </div>
-              <div class="profile-name" id="profileNameEl">XXOXOVX</div>
-              <div class="profile-tags" id="profileTagsEl" hidden></div>
-            </div>
-            <figure class="profile-photo-frame" id="profilePhotoFrame">
-              <img id="profilePhotoImg" alt="个人照片" loading="lazy" />
-              <figcaption id="profilePhotoCaption"></figcaption>
-            </figure>
-            <div class="info-list" id="profileInfoList">
-              <div class="info-row"><span class="info-key">姓名</span><span class="info-val" id="infoNameVal">SoxMoox</span></div>
-              <div class="info-row"><span class="info-key">性别</span><span class="info-val" id="infoGenderVal">男</span></div>
-              <div class="info-row"><span class="info-key">年龄</span><span class="info-val tabular" id="infoAgeVal">27 岁</span></div>
-            </div>
-          </section>
-
-          <section class="surface contact-card" aria-label="联系方式">
-            <div class="card-heading">联系方式</div>
-            <div class="contact-list" id="contactListEl"></div>
-          </section>
-        </aside>
-
-        <main class="right-col" id="mainContent" tabindex="-1">
-          <nav class="surface category-bar" id="categoryBar" aria-label="文章分类">
-            <div class="cat-indicator" id="catIndicator" aria-hidden="true"></div>
-            <button class="cat-pill is-active" type="button" data-filter="all">最新动态</button>
-            <button class="cat-pill" type="button" data-filter="科学网络">科学网络</button>
-            <button class="cat-pill" type="button" data-filter="小众软件">小众软件</button>
-            <button class="cat-pill" type="button" data-filter="网站优选">网站优选</button>
-            <button class="cat-pill" type="button" data-filter="技术手记">技术手记</button>
-
-          </nav>
-
-          <section class="surface content-panel" id="publicPostsPanel">
-            <div class="panel-header">
-              <h2 class="panel-title" style="margin:0;"><span id="panelTitleText">最新动态 · 最新发布</span></h2>
             </div>
 
-            <div class="carousel-box" id="carouselBox" tabindex="0" role="button">
-              <button class="tactile-btn carousel-nav carousel-prev" id="carouselPrev" type="button" aria-label="上一篇精选">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(-1 0)" d="m15 18-6-6 6-6"></path></svg>
-              </button>
-              <button class="tactile-btn carousel-nav carousel-next" id="carouselNext" type="button" aria-label="下一篇精选">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(1 0)" d="m9 18 6-6-6-6"></path></svg>
-              </button>
-
-              <div class="carousel-content">
+            <div class="carousel-box arch-spotlight" id="carouselBox" tabindex="0" role="button">
+              <div class="carousel-content arch-spot-body">
                 <span class="carousel-badge tabular" id="carouselBadge">精选手记 · 1 / 2</span>
                 <h2 class="carousel-title" id="carouselTitle">优质极简站点与轻量工具推荐</h2>
                 <p class="carousel-desc" id="carouselDesc">精选兼具美学质感与高效实用性的 Web 应用程序与设计灵感库。</p>
                 <span class="carousel-meta tabular" id="carouselDate">2026-11-03</span>
               </div>
+              <div class="arch-spot-cta" aria-hidden="true">阅读全文 →</div>
+            </div>
+          </section>
 
-              <div class="carousel-visual" aria-hidden="true">
-                <svg viewBox="0 0 260 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <line x1="16" y1="40" x2="244" y2="40" stroke="currentColor" stroke-opacity="0.08" stroke-width="1" />
-                  <line x1="16" y1="80" x2="244" y2="80" stroke="currentColor" stroke-opacity="0.08" stroke-width="1" />
-                  <line x1="16" y1="120" x2="244" y2="120" stroke="currentColor" stroke-opacity="0.08" stroke-width="1" />
-                  <rect x="36" y="34" width="128" height="92" rx="6" fill="var(--bg-page)" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.2" />
-                  <rect x="52" y="52" width="60" height="6" rx="2" fill="currentColor" fill-opacity="0.65" />
-                  <rect x="52" y="66" width="94" height="4" rx="2" fill="currentColor" fill-opacity="0.2" />
-                  <rect x="52" y="76" width="80" height="4" rx="2" fill="currentColor" fill-opacity="0.2" />
-                  <rect x="150" y="80" width="54" height="54" rx="8" fill="var(--accent)" />
-                  <circle cx="177" cy="107" r="10" stroke="var(--accent-contrast)" stroke-width="1.5" />
-                </svg>
+          <!-- Public Posts Timetable Archive -->
+          <section class="surface content-panel arch-section-block" id="publicPostsPanel">
+            <div class="panel-header arch-sec-head">
+              <h2 class="panel-title arch-sec-title" style="margin:0;"><span id="panelTitleText">最新动态 · 最新发布</span></h2>
+              <div class="search-pill arch-search-box">
+                <span class="search-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+                  </svg>
+                </span>
+                <input type="search" class="search-input" id="searchInput" name="blog_search_query" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" readonly onfocus="this.removeAttribute('readonly')" placeholder="搜索文章标题或简介" aria-label="搜索文章" />
+                <span class="keycap">Ctrl K</span>
               </div>
             </div>
 
@@ -3407,11 +3403,41 @@
               </div>
             </div>
           </section>
-
         </main>
+
+        <!-- Author Dossier & Contacts Architectural Band -->
+        <aside class="left-col arch-dossier-band" id="authorSection" aria-label="个人档案与联系方式">
+          <section class="surface profile-card arch-profile-card" aria-label="个人简介">
+            <div class="arch-dossier-kicker">DOSSIER · 个人档案</div>
+            <div class="profile-head">
+              <div class="avatar-ring">
+                <img id="profileAvatarImg" src="./assets/site-logo.png" alt="XXOXOVX 头像" onerror="this.onerror=null;this.src='./assets/site-logo.png';" />
+              </div>
+              <div class="profile-head-meta">
+                <div class="profile-name" id="profileNameEl">XXOXOVX</div>
+                <div class="profile-tags" id="profileTagsEl" hidden></div>
+              </div>
+            </div>
+            <figure class="profile-photo-frame" id="profilePhotoFrame">
+              <img id="profilePhotoImg" alt="个人照片" loading="lazy" />
+              <figcaption id="profilePhotoCaption"></figcaption>
+            </figure>
+            <div class="info-list" id="profileInfoList">
+              <div class="info-row"><span class="info-key">姓名</span><span class="info-val" id="infoNameVal">SoxMoox</span></div>
+              <div class="info-row"><span class="info-key">性别</span><span class="info-val" id="infoGenderVal">男</span></div>
+              <div class="info-row"><span class="info-key">年龄</span><span class="info-val tabular" id="infoAgeVal">27 岁</span></div>
+            </div>
+          </section>
+
+          <section class="surface contact-card arch-contact-card" id="contactSection" aria-label="联系方式">
+            <div class="arch-dossier-kicker">CONTACTS · 联系方式</div>
+            <div class="card-heading">保持联系</div>
+            <div class="contact-list" id="contactListEl"></div>
+          </section>
+        </aside>
       </div>
 
-      <footer class="surface footer-card">
+      <footer class="surface footer-card arch-footer">
         <div class="footer-top">
           <div>
             <div class="brand-title" id="footerTitleEl" style="margin-bottom: 4px;">XXOXOVX Blog · 数字生活档案</div>
@@ -4014,6 +4040,18 @@
                 <span>登录后解锁完整技术手记、评论互动与个人资料同步</span>
               </div>
             </div>
+          </div>
+          <div id="authSignedInGateView" class="auth-signedin-gate" style="width: 100%; display: none; flex-direction: column; gap: 16px;">
+            <div class="auth-gate-user-card">
+              <img class="auth-gate-user-avatar" id="authGateAvatar" alt="当前登录用户头像" />
+              <div class="auth-gate-user-meta">
+                <div class="auth-gate-user-name" id="authGateName">-</div>
+                <div class="auth-gate-user-role" id="authGateRole">已登录会话</div>
+              </div>
+            </div>
+            <p class="auth-gate-user-note">当前浏览器已保持登录状态，点击下方按钮进入博客主页，或切换其他账号登录。</p>
+            <button class="modal-btn modal-btn-primary auth-submit" id="authGateContinueBtn" type="button">进入博客主页 →</button>
+            <button class="tactile-btn auth-guest-btn" id="authGateSwitchBtn" type="button">使用其他账号登录</button>
           </div>
           <div id="authForgotView" style="width: 100%; display: none; flex-direction: column; gap: 12px;">
             <form class="auth-form" id="forgotForm" novalidate>
@@ -4714,31 +4752,20 @@
     applyPalette(localStorage.getItem("xxoxovx-palette") || "vermilion");
 
     let splashRevealed = false;
+    let gateForceLoginForm = false;
     function revealPostSplashView() {
       splashRevealed = true;
+      gateForceLoginForm = false;
       const pageShell = document.getElementById("top");
-      const isLoggedIn = typeof currentUser !== "undefined" && Boolean(currentUser);
-      let isGuestPassed = false;
-      try { isGuestPassed = sessionStorage.getItem("xxoxovx_guest_gate_passed") === "1"; } catch {}
-      if (isLoggedIn || isGuestPassed) {
-        document.body.classList.remove("is-auth-gate");
+      document.body.classList.add("is-auth-gate");
+      if (pageShell) pageShell.classList.add("is-expand-prep");
+      if (typeof enterAuthGatePage === "function") {
+        enterAuthGatePage();
+      } else {
         const backdrop = document.getElementById("authModalBackdrop");
         if (backdrop) {
-          backdrop.classList.remove("is-gate-page", "is-open");
-          backdrop.setAttribute("aria-hidden", "true");
-        }
-        if (pageShell) pageShell.classList.remove("is-expand-prep");
-      } else {
-        document.body.classList.add("is-auth-gate");
-        if (pageShell) pageShell.classList.add("is-expand-prep");
-        if (typeof enterAuthGatePage === "function") {
-          enterAuthGatePage();
-        } else {
-          const backdrop = document.getElementById("authModalBackdrop");
-          if (backdrop) {
-            backdrop.classList.add("is-gate-page", "is-open");
-            backdrop.setAttribute("aria-hidden", "false");
-          }
+          backdrop.classList.add("is-gate-page", "is-open");
+          backdrop.setAttribute("aria-hidden", "false");
         }
       }
     }
@@ -5541,6 +5568,12 @@ document.getElementById("readerTitle").textContent = post.title;
         state.carouselIndex = 0;
         renderCarousel();
         renderArticles();
+        if (typeof closeReader === "function" && document.getElementById("readerPage")?.classList.contains("is-open")) closeReader();
+        if (typeof closeConsolePage === "function" && document.getElementById("consolePage")?.classList.contains("is-open")) closeConsolePage();
+        const postsPanel = document.getElementById("publicPostsPanel");
+        if (postsPanel && postsPanel.getBoundingClientRect().top > window.innerHeight * 0.65) {
+          postsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       });
     });
     requestAnimationFrame(() => moveCatIndicator(document.querySelector(".cat-pill.is-active")));
@@ -5807,15 +5840,30 @@ authTriggerText.textContent = "登录 / 注册";
       if (avatarButton) avatarButton.disabled = !currentUser || !hasLevelPermission("profile_edit");
       syncTopAuthBar();
       const authModalCard = document.getElementById("authModalCard");
+      const authSignedInGateView = document.getElementById("authSignedInGateView");
+      const isGateOpen = Boolean(authModalBackdrop?.classList.contains("is-gate-page"));
       if (currentUser) {
         const isAdmin = currentUser.role === "admin" || currentUser.role === "superadmin";
         const displayNick = currentUser.profile?.profileName || (isAdmin && currentProfile?.profileName) || currentUser.username || "User";
         const rawAvatarSrc = currentUser.profile?.avatar || currentProfile?.avatar || document.getElementById("profileAvatarImg")?.src || "";
         const avatarSrc = sanitizeAvatarUrl(rawAvatarSrc, displayNick, isAdmin);
-        authGuestView.style.display = "none";
+        const showGateSignedIn = isGateOpen && !gateForceLoginForm;
+        if (authSignedInGateView) {
+          authSignedInGateView.style.display = showGateSignedIn ? "flex" : "none";
+          const gateAvatar = document.getElementById("authGateAvatar");
+          if (gateAvatar) gateAvatar.src = avatarSrc;
+          const gateName = document.getElementById("authGateName");
+          if (gateName) gateName.textContent = displayNick;
+          const gateRole = document.getElementById("authGateRole");
+          if (gateRole) gateRole.textContent = `${accountLevelName(currentUser.role)} · 已登录会话`;
+        }
+        authGuestView.style.display = showGateSignedIn ? "none" : "flex";
         authUserView.style.display = "flex";
-        setRobotVisibility(false);
-        authModalCard?.classList.add("is-admin-account");
+        setRobotVisibility(!showGateSignedIn);
+        authModalCard?.classList.toggle("is-admin-account", !isGateOpen);
+        if (isGateOpen) {
+          authModalTitle.textContent = showGateSignedIn ? "欢迎回来" : (authMode === "login" ? "账号登录" : "新用户注册");
+        }
         const saveProfBtn = document.getElementById("savePersonalProfileBtn");
         if (saveProfBtn) saveProfBtn.textContent = "保存更改";
         const cardAvatar = document.getElementById("accountCardAvatar");
@@ -5832,6 +5880,7 @@ authTriggerText.textContent = "登录 / 注册";
         const syncModeEl = document.getElementById("authSyncMode");
         if (syncModeEl) syncModeEl.textContent = isLocalPreview ? "本地预览模式" : (isAdmin ? "D1 + GitHub 同步" : "Cloudflare D1");
       } else {
+        if (authSignedInGateView) authSignedInGateView.style.display = "none";
         authGuestView.style.display = "flex";
         authUserView.style.display = "none";
         setRobotVisibility(true);
@@ -5849,7 +5898,6 @@ async function fetchCurrentUser() {
           if (saved) {
             currentUser = JSON.parse(saved);
             syncAuthUI();
-            if (splashRevealed && currentUser) unlockAuthGateToHome();
             return;
           }
         } catch {}
@@ -5860,7 +5908,6 @@ async function fetchCurrentUser() {
         const data = await res.json();
         currentUser = data.user || null;
         syncAuthUI();
-        if (splashRevealed && currentUser) unlockAuthGateToHome();
       } catch {}
     }
 
@@ -6147,13 +6194,14 @@ async function fetchCurrentUser() {
       authError.textContent = "";
       clearAllAuthFieldErrors();
       updatePasswordStrengthUI();
-      syncAuthUI();
       authModalBackdrop.classList.add("is-gate-page", "is-open");
       authModalBackdrop.setAttribute("aria-hidden", "false");
+      syncAuthUI();
       focusAuthEntry();
     }
 
     function unlockAuthGateToHome() {
+      gateForceLoginForm = false;
       const pageShell = document.getElementById("top");
       document.body.classList.remove("is-auth-gate");
       authModalBackdrop.classList.remove("is-gate-page", "is-open");
@@ -6162,12 +6210,21 @@ async function fetchCurrentUser() {
         pageShell.inert = false;
         pageShell.classList.remove("is-expand-prep");
       }
+      requestAnimationFrame(() => moveCatIndicator(document.querySelector(".cat-pill.is-active")));
       document.getElementById("mainContent")?.focus?.();
     }
     document.getElementById("authGuestBrowseBtn")?.addEventListener("click", () => {
       try { sessionStorage.setItem("xxoxovx_guest_gate_passed", "1"); } catch {}
       unlockAuthGateToHome();
       showToast("已以游客身份进入主页（登录后可评论与互动）");
+    });
+    document.getElementById("authGateContinueBtn")?.addEventListener("click", () => {
+      unlockAuthGateToHome();
+    });
+    document.getElementById("authGateSwitchBtn")?.addEventListener("click", () => {
+      gateForceLoginForm = true;
+      syncAuthUI();
+      focusAuthEntry();
     });
 
     function openAuthModal(initialTab = "account") {
@@ -6191,7 +6248,7 @@ async function fetchCurrentUser() {
     }
 
     function closeAuthModal(force = false) {
-      if (!force && !currentUser && authModalBackdrop.classList.contains("is-gate-page")) return;
+      if (!force && authModalBackdrop.classList.contains("is-gate-page")) return;
       authModalBackdrop.classList.remove("is-open", "is-gate-page");
       authModalBackdrop.setAttribute("aria-hidden", "true");
       const pageShell = document.getElementById("top");

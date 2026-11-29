@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>XXOXOVX Blog · 手绘风 / 瑞士风 / 杂志风 对比预览</title>
+  <style>
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body {
+      margin: 0;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background-color: #111114;
+      color: #f4f4f2;
+      font-family: var(--font-sans);
+      overflow: hidden;
+    }
+    .bar {
+      flex: 0 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 18px;
+      background-color: #18181c;
+      border-block-end: 1px solid #2c2c34;
+    }
+    .title {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .group {
+      display: inline-flex;
+      gap: 4px;
+      padding: 3px;
+      border: 1px solid #2c2c34;
+      background-color: #0e0e11;
+      border-radius: 6px;
+    }
+    .tab {
+      min-height: 30px;
+      padding-inline: 12px;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      color: #a1a1aa;
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    .tab.is-active { background-color: #d63a1f; color: #ffffff; }
+    .right { display: inline-flex; align-items: center; gap: 8px; }
+    .open-btn {
+      min-height: 30px;
+      padding-inline: 12px;
+      border-radius: 4px;
+      border: 1px solid #3f3f46;
+      color: #f4f4f2;
+      text-decoration: none;
+      font-size: 0.8125rem;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+    .stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      justify-content: center;
+      background-color: #0a0a0c;
+      overflow: auto;
+    }
+    .stage.is-framed { padding: 18px; }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background-color: #fbf9f3;
+      transition: width 220ms var(--ease-out);
+    }
+    .stage.is-framed iframe { border: 1px solid #3f3f46; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <span class="title">STYLE PREVIEWS · XXOXOVX BLOG</span>
+    <div class="group" role="tablist" aria-label="切换风格">
+      <button class="tab is-active" type="button" role="tab" aria-selected="true" data-src="./01-handdrawn-sketch.html">01 手绘风</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-src="./02-swiss-architect.html">02 瑞士风格</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-src="./03-magazine-halfpage.html">03 杂志风</button>
+    </div>
+    <div class="right">
+      <div class="group" aria-label="切换视口宽度">
+        <button class="tab is-active" type="button" data-width="100%">桌面</button>
+        <button class="tab" type="button" data-width="768px">平板</button>
+        <button class="tab" type="button" data-width="390px">手机</button>
+      </div>
+      <a id="standalone" class="open-btn" href="./01-handdrawn-sketch.html" target="_blank" rel="noopener">新窗口打开 ↗</a>
+    </div>
+  </header>
+  <main id="stage" class="stage">
+    <iframe id="frame" src="./01-handdrawn-sketch.html" title="风格主页预览"></iframe>
+  </main>
+  <script>
+    const frame = document.getElementById("frame");
+    const stage = document.getElementById("stage");
+    const standalone = document.getElementById("standalone");
+    document.querySelectorAll("[data-src]").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("[data-src]").forEach(b => { b.classList.remove("is-active"); b.setAttribute("aria-selected", "false"); });
+        btn.classList.add("is-active"); btn.setAttribute("aria-selected", "true");
+        frame.src = btn.dataset.src; standalone.href = btn.dataset.src;
+      };
+    });
+    document.querySelectorAll("[data-width]").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("[data-width]").forEach(b => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        frame.style.width = btn.dataset.width;
+        stage.classList.toggle("is-framed", btn.dataset.width !== "100%");
+      };
+    });
+  </script>
+</body>
+</html>

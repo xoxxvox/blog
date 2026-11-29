@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr" data-theme="light" data-palette="vermilion">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>03 博朗精密手册 — XXOXOVX · BLOG</title>
+  <style>
+    :root {
+      --font-sans: "Helvetica Neue", Helvetica, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --header-h: 58px;
+    }
+
+    html[data-theme="light"] {
+      --bg-outer: #ecebe6;
+      --bg-cell: #f9f8f5;
+      --bg-cell-alt: #f2f1ec;
+      --ink: #121214;
+      --ink-2: #424248;
+      --ink-3: #6e6e77;
+      --grid-line: #c9c7c0;
+      --line-strong: #121214;
+      --backdrop: rgba(18, 18, 20, 0.48);
+    }
+
+    html[data-theme="dark"] {
+      --bg-outer: #09090b;
+      --bg-cell: #131316;
+      --bg-cell-alt: #19191d;
+      --ink: #f2f2ef;
+      --ink-2: #c0c0c6;
+      --ink-3: #8c8c96;
+      --grid-line: #2a2a31;
+      --line-strong: #e4e4e7;
+      --backdrop: rgba(0, 0, 0, 0.68);
+    }
+
+    html[data-palette="vermilion"] { --accent: #c9321b; --accent-soft: rgba(201, 50, 27, 0.1); --accent-contrast: #ffffff; }
+    html[data-theme="dark"][data-palette="vermilion"] { --accent: #f05a42; --accent-soft: rgba(240, 90, 66, 0.16); --accent-contrast: #160705; }
+    html[data-palette="prussian"] { --accent: #1d4ed8; --accent-soft: rgba(29, 78, 216, 0.1); --accent-contrast: #ffffff; }
+    html[data-theme="dark"][data-palette="prussian"] { --accent: #60a5fa; --accent-soft: rgba(96, 165, 250, 0.16); --accent-contrast: #081426; }
+    html[data-palette="pine"] { --accent: #1b5e43; --accent-soft: rgba(27, 94, 67, 0.1); --accent-contrast: #ffffff; }
+    html[data-theme="dark"][data-palette="pine"] { --accent: #52b788; --accent-soft: rgba(82, 183, 136, 0.16); --accent-contrast: #071b12; }
+    html[data-palette="terracotta"] { --accent: #9a4a24; --accent-soft: rgba(154, 74, 36, 0.1); --accent-contrast: #ffffff; }
+    html[data-theme="dark"][data-palette="terracotta"] { --accent: #dc8d5c; --accent-soft: rgba(220, 141, 92, 0.16); --accent-contrast: #1e1108; }
+    html[data-palette="burgundy"] { --accent: #881d36; --accent-soft: rgba(136, 29, 54, 0.1); --accent-contrast: #ffffff; }
+    html[data-theme="dark"][data-palette="burgundy"] { --accent: #e3748d; --accent-soft: rgba(227, 116, 141, 0.16); --accent-contrast: #22080e; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      scroll-padding-block-start: calc(var(--header-h) + 20px);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      width: 100%;
+      min-height: 100dvh;
+      background-color: var(--bg-outer);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.6;
+      text-align: start;
+      padding-block: max(20px, env(safe-area-inset-top, 0px)) calc(32px + env(safe-area-inset-bottom, 0px));
+      padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px));
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--font-mono); }
+
+    :where(button, a, input, [tabindex]):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Braun / Swiss Blueprint Frame (Collapsed 1px Hairline Matrix) */
+    .blueprint {
+      max-width: 1340px;
+      width: 100%;
+      margin-inline: auto;
+      border: 1px solid var(--line-strong);
+      background-color: var(--grid-line);
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1px;
+    }
+
+    .cell {
+      background-color: var(--bg-cell);
+      padding: 28px;
+      min-width: 0;
+    }
+
+    .cell-alt {
+      background-color: var(--bg-cell-alt);
+    }
+
+    .cell-coord {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-block-end: 18px;
+    }
+
+    .coord-tag {
+      color: var(--accent);
+    }
+
+    /* Row 0: Sticky Top Bar inside Blueprint */
+    .bp-header {
+      grid-column: span 12;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 12px 24px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 380px) auto;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-block-end: 1px solid var(--line-strong);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-logo { width: 28px; height: 28px; border: 1px solid var(--line-strong); overflow: hidden; flex-shrink: 0; }
+    .brand-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand-name { font-size: 0.9375rem; font-weight: 800; letter-spacing: 0.04em; white-space: nowrap; }
+
+    .search-box { position: relative; width: 100%; }
+    .search-input {
+      width: 100%;
+      min-height: 36px;
+      padding-inline: 12px 58px;
+      border: 1px solid var(--grid-line);
+      background-color: var(--bg-cell-alt);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.875rem;
+    }
+    .search-input:focus { border-color: var(--line-strong); background-color: var(--bg-cell); outline: none; }
+    .keycap {
+      position: absolute;
+      inset-inline-end: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 1px 6px;
+      border: 1px solid var(--grid-line);
+      background-color: var(--bg-cell);
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--ink-3);
+      pointer-events: none;
+    }
+
+    .header-ops {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .ram-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 34px;
+      padding-inline: 12px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--bg-cell);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 130ms ease, color 130ms ease, transform 110ms var(--ease-out);
+    }
+    .ram-btn.is-primary { background-color: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+    .ram-btn:active { transform: scale(0.97); }
+    @media (hover: hover) and (pointer: fine) {
+      .ram-btn:hover { background-color: var(--ink); color: var(--bg-cell); }
+      .ram-btn.is-primary:hover { background-color: var(--accent); color: var(--accent-contrast); filter: brightness(0.92); }
+    }
+
+    /* Popover */
+    .popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      inset-inline-end: 0;
+      width: 236px;
+      padding: 14px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--bg-cell);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transform-origin: top right;
+      opacity: 0;
+      transform: scale(0.95) translateY(-4px);
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 160ms var(--ease-out), transform 180ms var(--ease-out), visibility 0s linear 180ms;
+      z-index: 60;
+    }
+    .popover.is-open { opacity: 1; transform: scale(1) translateY(0); pointer-events: auto; visibility: visible; transition: opacity 160ms var(--ease-out), transform 180ms var(--ease-out), visibility 0s; }
+    .swatch-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+    .swatch { aspect-ratio: 1; border: 1px solid var(--line-strong); cursor: pointer; }
+    .swatch.is-active { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+    /* Row 1: 01 Overview (7 cols) + 02 Telemetry (5 cols) */
+    .cell-overview {
+      grid-column: span 7;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 36px 32px;
+    }
+
+    .hero-title {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 3.8vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+
+    .hero-sub {
+      margin: 0;
+      max-width: 56ch;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--ink-2);
+      text-wrap: pretty;
+    }
+
+    .overview-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-block-start: 18px;
+      border-block-start: 1px solid var(--grid-line);
+    }
+
+    .tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      padding: 3px 8px;
+      border: 1px solid var(--grid-line);
+      background-color: var(--bg-cell-alt);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .cell-telemetry {
+      grid-column: span 5;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 36px 32px;
+    }
+
+    .clock-panel {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .digital-time {
+      font-family: var(--font-mono);
+      font-size: clamp(1.75rem, 2.6vw, 2.375rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      display: block;
+    }
+
+    .digital-date {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--ink-3);
+      margin-block-start: 6px;
+      display: block;
+    }
+
+    .telemetry-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background-color: var(--grid-line);
+      border: 1px solid var(--grid-line);
+    }
+
+    .metric-box {
+      background-color: var(--bg-cell);
+      padding: 12px;
+    }
+    .metric-val { font-family: var(--font-mono); font-size: 1.125rem; font-weight: 700; display: block; }
+    .metric-lbl { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--ink-3); display: block; margin-top: 2px; }
+
+    /* Row 2: 03 Spotlight (8 cols) + 04 Author Dossier (4 cols) */
+    .cell-spotlight {
+      grid-column: span 8;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .spot-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    .spot-title {
+      margin: 0 0 10px;
+      font-size: clamp(1.375rem, 2.1vw, 1.75rem);
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    .spot-desc {
+      margin: 0 0 16px;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--ink-2);
+      text-wrap: pretty;
+    }
+
+    .spot-progress {
+      height: 3px;
+      background-color: var(--grid-line);
+      width: 100%;
+      overflow: hidden;
+    }
+    .spot-progress-fill {
+      height: 100%;
+      background-color: var(--accent);
+      transform-origin: start;
+      transition: transform 220ms var(--ease-out);
+    }
+
+    .cell-dossier {
+      grid-column: span 4;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .dossier-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .avatar-box { width: 48px; height: 48px; border: 1px solid var(--line-strong); overflow: hidden; flex-shrink: 0; }
+    .avatar-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .spec-rows {
+      display: flex;
+      flex-direction: column;
+      border-block-start: 1px solid var(--grid-line);
+    }
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-block: 7px;
+      border-block-end: 1px solid var(--grid-line);
+      font-size: 0.8125rem;
+    }
+    .spec-k { font-family: var(--font-mono); color: var(--ink-3); }
+    .spec-v { font-weight: 600; }
+
+    .contact-keys {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .key-btn {
+      min-height: 36px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--bg-cell);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 130ms ease, color 130ms ease, border-color 130ms ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .key-btn:hover { background-color: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+    }
+
+    /* Row 3: 05 Archive Matrix (12 cols) */
+    .cell-archive {
+      grid-column: span 12;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .archive-bar {
+      padding: 18px 28px;
+      border-block-end: 1px solid var(--grid-line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .cat-strip { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cat-pill {
+      min-height: 32px;
+      padding-inline: 12px;
+      border: 1px solid var(--grid-line);
+      background-color: var(--bg-cell-alt);
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cat-pill.is-active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .matrix-wrap {
+      container-type: inline-size;
+      width: 100%;
+    }
+
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background-color: var(--grid-line);
+    }
+
+    @container (max-width: 920px) {
+      .matrix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @container (max-width: 600px) {
+      .matrix-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .m-card {
+      background-color: var(--bg-cell);
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      cursor: pointer;
+      transition: background-color 140ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .m-card:hover { background-color: var(--bg-cell-alt); }
+      .m-card:hover .m-title { color: var(--accent); }
+    }
+
+    .m-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-3);
+    }
+
+    .m-title {
+      margin: 10px 0 8px;
+      font-size: 1.1875rem;
+      font-weight: 700;
+      line-height: 1.3;
+      text-wrap: balance;
+      transition: color 130ms ease;
+    }
+
+    .m-desc {
+      margin: 0;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--ink-2);
+      text-wrap: pretty;
+    }
+
+    .m-foot {
+      display: flex;
+      justify-content: space-between;
+      padding-block-start: 12px;
+      border-block-start: 1px solid var(--grid-line);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-3);
+    }
+
+    .archive-pager {
+      padding: 16px 28px;
+      border-block-start: 1px solid var(--grid-line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .page-group { display: inline-flex; align-items: center; gap: 8px; font-size: 0.875rem; }
+    .jump-input {
+      width: 50px;
+      min-height: 34px;
+      text-align: center;
+      border: 1px solid var(--line-strong);
+      background-color: var(--bg-cell);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+    }
+
+    /* Row 4: Blueprint Footer */
+    .cell-footer {
+      grid-column: span 12;
+      padding: 22px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.8125rem;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #16a34a;
+      margin-inline-end: 6px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background-color: var(--backdrop);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 180ms var(--ease-out), visibility 0s linear 180ms;
+    }
+    .modal-backdrop.is-open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 180ms var(--ease-out), visibility 0s; }
+    .modal-card {
+      width: min(440px, 100%);
+      background-color: var(--bg-cell);
+      border: 1px solid var(--line-strong);
+      border-block-start: 3px solid var(--accent);
+      padding: 24px;
+      transform: scale(0.96) translateY(6px);
+      transition: transform 200ms var(--ease-out);
+    }
+    .modal-backdrop.is-open .modal-card { transform: scale(1) translateY(0); }
+
+    @media (max-width: 1024px) {
+      .cell-overview, .cell-telemetry, .cell-spotlight, .cell-dossier { grid-column: span 12; }
+    }
+
+    @media (max-width: 768px) {
+      body { padding-inline: 10px; }
+      .bp-header { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px 16px; }
+      .search-input, .jump-input { font-size: 1rem; }
+      .spot-split { grid-template-columns: minmax(0, 1fr); }
+      .cell, .cell-overview, .cell-telemetry { padding: 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .popover, .modal-card, .ram-btn, .spot-progress-fill { transform: none !important; transition-property: opacity, background-color, color, border-color !important; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="blueprint">
+    <!-- Top Header Strip -->
+    <header class="cell bp-header">
+      <a href="#top" class="brand">
+        <span class="brand-logo"><img src="../assets/site-logo.png" alt="XXOXOVX Logo" /></span>
+        <span class="brand-name">XXOXOVX · BLOG</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" class="search-input" type="search" placeholder="检索文章标题或简介…" aria-label="搜索文章" />
+        <span class="keycap" aria-hidden="true">Ctrl K</span>
+      </div>
+      <div class="header-ops">
+        <button id="appearanceBtn" class="ram-btn" type="button" aria-expanded="false">外观</button>
+        <button id="loginBtn" class="ram-btn is-primary" type="button">登录 / 注册</button>
+        <div id="appearancePopover" class="popover" role="dialog" aria-label="外观设置">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.875rem;">
+            <span>深色模式</span>
+            <button id="darkToggle" class="ram-btn" type="button" style="min-height:28px;">切换</button>
+          </div>
+          <div class="swatch-row">
+            <button class="swatch is-active" type="button" data-palette="vermilion" style="background:#c9321b" aria-label="瑞士朱红"></button>
+            <button class="swatch" type="button" data-palette="prussian" style="background:#1d4ed8" aria-label="普鲁士蓝"></button>
+            <button class="swatch" type="button" data-palette="pine" style="background:#1b5e43" aria-label="松烟墨绿"></button>
+            <button class="swatch" type="button" data-palette="terracotta" style="background:#9a4a24" aria-label="焦糖赤陶"></button>
+            <button class="swatch" type="button" data-palette="burgundy" style="background:#881d36" aria-label="勃艮第红"></button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 01 Overview -->
+    <section class="cell cell-overview" aria-label="站点概览">
+      <div>
+        <div class="cell-coord"><span class="coord-tag">01 / OVERVIEW</span><span>TECH ARCHIVE · 2026</span></div>
+        <h1 class="hero-title">XXOXOVX 的个人技术档案</h1>
+        <p class="hero-sub">记录软路由折腾、网络自动化与云原生 Serverless 实践，在纯净通透的秩序感中保持克制而高效的数字生活。</p>
+      </div>
+      <div class="overview-foot">
+        <div class="tag-list">
+          <span class="tag">全栈开发</span>
+          <span class="tag">网络自动化</span>
+          <span class="tag">极简主义</span>
+        </div>
+        <a href="#archive" class="ram-btn is-primary" style="text-decoration:none;">进入手记索引 ↓</a>
+      </div>
+    </section>
+
+    <!-- 02 Telemetry -->
+    <aside class="cell cell-alt cell-telemetry" aria-label="实时时钟与天气">
+      <div class="cell-coord"><span class="coord-tag">02 / TELEMETRY</span><span>UTC+8 · 24H</span></div>
+      <div class="clock-panel">
+        <svg width="78" height="78" viewBox="0 0 100 100" aria-hidden="true" style="flex-shrink:0;">
+          <circle cx="50" cy="50" r="46" fill="var(--bg-cell)" stroke="var(--line-strong)" stroke-width="2" />
+          <g stroke="var(--ink)" stroke-width="2">
+            <line x1="50" y1="8" x2="50" y2="16" /><line x1="50" y1="84" x2="50" y2="92" />
+            <line x1="8" y1="50" x2="16" y2="50" /><line x1="84" y1="50" x2="92" y2="50" />
+          </g>
+          <line id="hourHand" x1="50" y1="54" x2="50" y2="24" stroke="var(--ink)" stroke-width="4" />
+          <line id="minuteHand" x1="50" y1="56" x2="50" y2="16" stroke="var(--ink)" stroke-width="2.5" />
+          <line id="secondHand" x1="50" y1="60" x2="50" y2="16" stroke="var(--accent)" stroke-width="1.6" />
+          <circle cx="50" cy="50" r="3" fill="var(--accent)" />
+        </svg>
+        <div>
+          <time id="digitalTime" class="digital-time tabular">--:--:--</time>
+          <span id="digitalDate" class="digital-date tabular">----年--月--日</span>
+        </div>
+      </div>
+      <div class="telemetry-metrics tabular">
+        <div class="metric-box"><span class="metric-val">12°C</span><span class="metric-lbl">北京 · 晴</span></div>
+        <div class="metric-box"><span class="metric-val">05</span><span class="metric-lbl">篇手记</span></div>
+        <div class="metric-box"><span class="metric-val">02</span><span class="metric-lbl">篇精选</span></div>
+      </div>
+    </aside>
+
+    <!-- 03 Spotlight -->
+    <section class="cell cell-spotlight" aria-label="精选手记">
+      <div class="cell-coord" style="margin-bottom:0;">
+        <span id="spotBadge" class="coord-tag tabular">03 / SPOTLIGHT · 01 / 02</span>
+        <div style="display:inline-flex;gap:6px;">
+          <button id="spotPrev" class="ram-btn" type="button" style="min-height:28px;padding-inline:10px;" aria-label="上一篇精选">←</button>
+          <button id="spotNext" class="ram-btn" type="button" style="min-height:28px;padding-inline:10px;" aria-label="下一篇精选">→</button>
+        </div>
+      </div>
+      <div class="spot-split">
+        <div>
+          <h2 id="spotTitle" class="spot-title">优质极简站点与轻量工具推荐</h2>
+          <p id="spotDesc" class="spot-desc">精选兼具美学质感与高效实用性的 Web 应用程序与设计灵感库。</p>
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+            <button id="spotOpen" class="ram-btn" type="button">阅读精选 →</button>
+            <span id="spotMeta" class="mono tabular" style="font-size:0.75rem;color:var(--ink-3);">网站优选 · 2026-11-03 · 6 分钟</span>
+          </div>
+        </div>
+        <div style="border:1px solid var(--grid-line);background:var(--bg-cell-alt);padding:14px;" aria-hidden="true">
+          <svg viewBox="0 0 200 120" fill="none" style="width:100%;height:auto;display:block;">
+            <line x1="0" y1="40" x2="200" y2="40" stroke="var(--grid-line)" stroke-width="1" />
+            <line x1="0" y1="80" x2="200" y2="80" stroke="var(--grid-line)" stroke-width="1" />
+            <rect x="20" y="20" width="100" height="72" fill="var(--bg-cell)" stroke="var(--line-strong)" stroke-width="1.2" />
+            <rect x="34" y="36" width="52" height="5" fill="var(--ink)" />
+            <rect x="34" y="50" width="72" height="3" fill="var(--ink-3)" fill-opacity="0.4" />
+            <rect x="132" y="48" width="48" height="48" fill="var(--accent)" />
+            <circle cx="156" cy="72" r="10" stroke="var(--accent-contrast)" stroke-width="1.8" />
+          </svg>
+        </div>
+      </div>
+      <div class="spot-progress" aria-hidden="true"><div id="spotProgressFill" class="spot-progress-fill" style="transform:scaleX(0.5);"></div></div>
+    </section>
+
+    <!-- 04 Author & Contacts -->
+    <aside class="cell cell-alt cell-dossier" aria-label="个人简介与联系方式">
+      <div class="cell-coord" style="margin-bottom:0;"><span class="coord-tag">04 / DOSSIER</span><span>SPEC SHEET</span></div>
+      <div class="dossier-head">
+        <div class="avatar-box"><img src="../assets/site-logo.png" alt="XXOXOVX 头像" /></div>
+        <div>
+          <strong style="font-size:1.0625rem;display:block;">XXOXOVX</strong>
+          <span class="mono" style="font-size:0.75rem;color:var(--ink-3);">Notes &amp; Tech</span>
+        </div>
+      </div>
+      <div class="spec-rows">
+        <div class="spec-row"><span class="spec-k">姓名</span><span class="spec-v">SoxMoox</span></div>
+        <div class="spec-row"><span class="spec-k">性别 / 年龄</span><span class="spec-v tabular">男 · 27 岁</span></div>
+        <div class="spec-row"><span class="spec-k">爱好</span><span class="spec-v">摄影 / 骑行</span></div>
+        <div class="spec-row"><span class="spec-k">技能</span><span class="spec-v">网络</span></div>
+      </div>
+      <div id="contactKeys" class="contact-keys" aria-label="联系方式"></div>
+    </aside>
+
+    <!-- 05 Archive Matrix -->
+    <main id="archive" class="cell cell-archive" aria-label="文章归档矩阵">
+      <div class="archive-bar">
+        <div class="mono" style="font-size:0.75rem;font-weight:700;letter-spacing:0.08em;">
+          <span style="color:var(--accent);">05 / ARCHIVE</span> · <span id="archiveCount" class="tabular">05 篇手记</span>
+        </div>
+        <nav id="catStrip" class="cat-strip" aria-label="文章分类">
+          <button class="cat-pill is-active" type="button" data-filter="all">最新动态</button>
+          <button class="cat-pill" type="button" data-filter="科学网络">科学网络</button>
+          <button class="cat-pill" type="button" data-filter="小众软件">小众软件</button>
+          <button class="cat-pill" type="button" data-filter="网站优选">网站优选</button>
+          <button class="cat-pill" type="button" data-filter="技术手记">技术手记</button>
+        </nav>
+      </div>
+
+      <div class="matrix-wrap">
+        <div id="matrixGrid" class="matrix-grid"></div>
+      </div>
+
+      <div class="archive-pager" aria-label="分页导航">
+        <div class="page-group">
+          <button class="ram-btn" type="button" disabled>上一页</button>
+          <span class="mono tabular" style="padding-inline:8px;">1 / 1</span>
+          <button class="ram-btn" type="button" disabled>下一页</button>
+        </div>
+        <div class="page-group">
+          <span>跳转第</span>
+          <input class="jump-input tabular" type="number" min="1" value="1" aria-label="跳转页码" />
+          <span>页</span>
+          <button class="ram-btn" type="button">跳转</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer Colophon -->
+    <footer class="cell cell-alt cell-footer">
+      <div>
+        <strong>XXOXOVX Blog · 数字生活档案</strong>
+        <span style="color:var(--ink-3);margin-inline-start:12px;">专注于软路由、网络自动化、云原生 Serverless 架构与极简数字生活记录。</span>
+      </div>
+      <div class="mono tabular" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:0.75rem;color:var(--ink-2);">
+        <span><span class="status-dot" aria-hidden="true"></span>Serverless 运行中</span>
+        <span>© 2026 XXOXOVX Blog</span>
+        <a href="#top" style="color:var(--ink);font-weight:700;text-decoration:none;">返回顶部 ↑</a>
+      </div>
+    </footer>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 id="modalTitle" style="margin:0;font-size:1.125rem;">详情</h3>
+        <button id="modalClose" class="ram-btn" type="button" style="min-height:28px;padding-inline:10px;">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const POSTS = [
+      { title: "penClash 安装配置", category: "技术手记", date: "2026-11-20", readTime: "5 分钟", featured: false, excerpt: "penClash 从零安装、配置与调试完全指南，涵盖环境确认、dnsmasq-full 替换、Mihomo 内核部署与常见排错。" },
+      { title: "openwrt安装配置", category: "科学网络", date: "2026-11-20", readTime: "5 分钟", featured: false, excerpt: "OpenWrt 旁路网关基础网络配置、国内镜像软件源替换（USTC / TUNA / Aliyun）与 apk 批量安装记录。" },
+      { title: "优质极简站点与轻量工具推荐", category: "网站优选", date: "2026-11-03", readTime: "6 分钟", featured: true, excerpt: "精选兼具美学质感与高效实用性的 Web 应用程序与设计灵感库。" },
+      { title: "NanoPi R5C 旁路分流与固件编译手记", category: "技术手记", date: "2026-11-01", readTime: "10 分钟", featured: true, excerpt: "基于 Rockchip armv8 架构的固件编译、apk 软件源配置及旁路分流经验总结。" },
+      { title: "用 Serverless Worker 替代传统常驻脚本", category: "科学网络", date: "2026-10-22", readTime: "8 分钟", featured: false, excerpt: "把域名证书监测、RSS 汇总与状态巡检迁移到无服务器定时任务，零机器维护成本。" }
+    ];
+    const CONTACTS = [
+      { label: "QQ", short: "QQ", value: "927839469" },
+      { label: "WeChat", short: "WX", value: "SoxMoox" },
+      { label: "Telegram", short: "TG", value: "@soxmoox" },
+      { label: "Twitter / X", short: "X", value: "@xxoxovx_dev" },
+      { label: "Email", short: "MAIL", value: "hi@xxoxovx.dev" }
+    ];
+    const FEATURED = POSTS.filter(p => p.featured);
+    let spotIdx = 0, activeCat = "all", query = "";
+
+    function tick() {
+      const d = new Date(), pad = n => String(n).padStart(2, "0");
+      document.getElementById("digitalTime").textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+      document.getElementById("digitalDate").textContent = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+      const s = d.getSeconds(), m = d.getMinutes() + s/60, h = (d.getHours()%12) + m/60;
+      document.getElementById("secondHand").setAttribute("transform", `rotate(${s*6} 50 50)`);
+      document.getElementById("minuteHand").setAttribute("transform", `rotate(${m*6} 50 50)`);
+      document.getElementById("hourHand").setAttribute("transform", `rotate(${h*30} 50 50)`);
+    }
+    tick(); setInterval(tick, 1000);
+
+    function renderSpot() {
+      const p = FEATURED[spotIdx];
+      document.getElementById("spotBadge").textContent = `03 / SPOTLIGHT · 0${spotIdx+1} / 0${FEATURED.length}`;
+      document.getElementById("spotTitle").textContent = p.title;
+      document.getElementById("spotDesc").textContent = p.excerpt;
+      document.getElementById("spotMeta").textContent = `${p.category} · ${p.date} · ${p.readTime}`;
+      document.getElementById("spotProgressFill").style.transform = `scaleX(${(spotIdx + 1) / FEATURED.length})`;
+    }
+    document.getElementById("spotPrev").onclick = () => { spotIdx = (spotIdx - 1 + FEATURED.length) % FEATURED.length; renderSpot(); };
+    document.getElementById("spotNext").onclick = () => { spotIdx = (spotIdx + 1) % FEATURED.length; renderSpot(); };
+    document.getElementById("spotOpen").onclick = () => openPost(FEATURED[spotIdx]);
+    renderSpot();
+
+    function renderMatrix() {
+      const q = query.trim().toLowerCase();
+      const list = POSTS.filter(p => (activeCat === "all" || p.category === activeCat) && (!q || p.title.toLowerCase().includes(q) || p.excerpt.toLowerCase().includes(q)));
+      document.getElementById("archiveCount").textContent = `${String(list.length).padStart(2, "0")} 篇手记`;
+      const grid = document.getElementById("matrixGrid");
+      grid.innerHTML = list.length ? "" : `<div style="grid-column:1/-1;background:var(--bg-cell);padding:48px;text-align:center;color:var(--ink-3);">暂无匹配文章</div>`;
+      list.forEach((p, idx) => {
+        const el = document.createElement("article");
+        el.className = "m-card"; el.tabIndex = 0; el.setAttribute("role", "button");
+        el.innerHTML = `
+          <div>
+            <div class="m-head"><span style="color:var(--accent);font-weight:700;">${p.category}</span><span class="tabular">NO. ${String(idx+1).padStart(2, "0")}</span></div>
+            <h3 class="m-title">${p.title}</h3>
+            <p class="m-desc">${p.excerpt}</p>
+          </div>
+          <div class="m-foot tabular"><span>${p.date}</span><span>${p.readTime} →</span></div>
+        `;
+        el.onclick = () => openPost(p);
+        el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPost(p); } };
+        grid.appendChild(el);
+      });
+    }
+    document.querySelectorAll(".cat-pill").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".cat-pill").forEach(b => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        activeCat = btn.dataset.filter;
+        renderMatrix();
+      };
+    });
+    renderMatrix();
+
+    const ck = document.getElementById("contactKeys");
+    CONTACTS.forEach(c => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "key-btn"; b.title = `${c.label}: ${c.value}`; b.textContent = c.short;
+      b.onclick = () => openModal(`${c.label} 联系方式`, `<div class="mono" style="padding:12px;background:var(--bg-cell-alt);margin-bottom:12px;">${c.value}</div><button class="ram-btn is-primary" style="width:100%" onclick="navigator.clipboard?.writeText('${c.value}');this.textContent='已复制 ✓'">复制账号</button>`);
+      ck.appendChild(b);
+    });
+
+    const searchInput = document.getElementById("searchInput");
+    searchInput.addEventListener("input", e => { query = e.target.value; renderMatrix(); });
+    document.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); searchInput.focus(); }
+      else if (e.key === "Escape") { closeModal(); appPop.classList.remove("is-open"); }
+    });
+
+    const appBtn = document.getElementById("appearanceBtn");
+    const appPop = document.getElementById("appearancePopover");
+    appBtn.onclick = e => { e.stopPropagation(); const o = appPop.classList.toggle("is-open"); appBtn.setAttribute("aria-expanded", String(o)); };
+    document.addEventListener("click", e => { if (!appPop.contains(e.target) && e.target !== appBtn) appPop.classList.remove("is-open"); });
+    document.getElementById("darkToggle").onclick = () => {
+      const d = document.documentElement.getAttribute("data-theme") === "dark";
+      document.documentElement.setAttribute("data-theme", d ? "light" : "dark");
+    };
+    document.querySelectorAll(".swatch").forEach(s => s.onclick = () => {
+      document.querySelectorAll(".swatch").forEach(x => x.classList.remove("is-active"));
+      s.classList.add("is-active");
+      document.documentElement.setAttribute("data-palette", s.dataset.palette);
+    });
+
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    function openModal(t, html) { document.getElementById("modalTitle").textContent = t; document.getElementById("modalBody").innerHTML = html; modalBackdrop.classList.add("is-open"); }
+    function closeModal() { modalBackdrop.classList.remove("is-open"); }
+    function openPost(p) { openModal(p.title, `<p class="mono" style="font-size:0.75rem;color:var(--ink-3);margin:0 0 10px;">${p.category} · ${p.date} · ${p.readTime}</p><p style="margin:0;color:var(--ink-2);line-height:1.7;">${p.excerpt}</p>`); }
+    document.getElementById("modalClose").onclick = closeModal;
+    modalBackdrop.onclick = e => { if (e.target === modalBackdrop) closeModal(); };
+    document.getElementById("loginBtn").onclick = () => openModal("登录 / 注册", `<p style="margin:0;color:var(--ink-2);">预览模式：接入时将打开你现有的左右分屏登录注册弹窗。</p>`);
+  </script>
+</body>
+</html>
