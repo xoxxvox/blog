@@ -86,7 +86,7 @@
   "sitePalette": "vermilion",
   "defaultTheme": "system",
   "splashEnabled": true,
-  "authGateEnabled": true,
+  "authGateEnabled": false,
   "heroEnabled": true,
   "heroScene": "alpine",
   "heroImage": "",

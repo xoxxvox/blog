@@ -3119,7 +3119,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="./cream-theme.css?v=swiss-basel9" />
+  <link rel="stylesheet" href="./cream-theme.css?v=swiss-basel10" />
 </head>
 <body>
   <canvas id="appleMeshCanvas" aria-hidden="true"></canvas>
@@ -3209,20 +3209,6 @@
                 <div class="account-pop-name-row">
                   <span class="account-pop-name" id="accountPopName">-</span>
                   <span class="account-pop-badge" id="accountPopBadge">登录用户</span>
-                </div>
-                <div class="account-bot-pill" id="accountBotPill" title="控制台在线护航">
-                  <svg class="mini-bot-svg" style="width:18px;height:14px;" viewBox="0 0 28 20" fill="none" aria-hidden="true">
-                    <line x1="14" y1="1.5" x2="14" y2="4.5" stroke="var(--robot-ink)" stroke-width="1.6" stroke-linecap="round" />
-                    <circle cx="14" cy="1.5" r="1.5" fill="var(--robot-antenna)" />
-                    <rect x="4" y="4.5" width="20" height="14" rx="4.5" fill="var(--robot-body)" stroke="var(--robot-ink)" stroke-width="1.6" />
-                    <rect x="7" y="7" width="14" height="9" rx="2.5" fill="var(--robot-screen)" />
-                    <g class="mini-bot-eyes">
-                      <circle class="mini-bot-eye" cx="11.2" cy="11.5" r="1.4" fill="var(--robot-eye)" />
-                      <circle class="mini-bot-eye" cx="16.8" cy="11.5" r="1.4" fill="var(--robot-eye)" />
-                    </g>
-                  </svg>
-                  <span class="account-bot-text" id="accountBotText">控制台在线护航</span>
-                  <span class="account-bot-tag">BOT·01</span>
                 </div>
               </div>
             </div>
@@ -3694,32 +3680,6 @@
               </div>
               <h2 class="toc-heading">本篇大纲</h2>
               <nav class="toc-list" id="tocList"></nav>
-              <div class="apple-pop-anchor" style="width: 100%; margin-top: auto; padding-top: 8px;">
-                <div class="apple-popover is-up" id="readerBotPopover">
-                  <div class="apple-pop-title">
-                    <span>阅读伴侣 · AI</span>
-                    <span style="font-weight:500;color:var(--text-muted)">在线</span>
-                  </div>
-                  <div class="apple-bot-actions">
-                    <button class="apple-bot-btn" type="button" data-bot-action="top">↑ 回到文章顶部</button>
-                    <button class="apple-bot-btn" type="button" data-bot-action="comments">跳至评论交流</button>
-                    <button class="apple-bot-btn" type="button" data-bot-action="share">↗ 分享本文链接</button>
-                  </div>
-                </div>
-                <button class="bot-console-status" id="readerBotStatus" type="button" style="width: 100%; justify-content: flex-start;">
-                  <svg class="mini-bot-svg" id="readerBotSvg" viewBox="0 0 28 20" fill="none" aria-hidden="true">
-                    <line x1="14" y1="1.5" x2="14" y2="4.5" stroke="var(--robot-ink)" stroke-width="1.6" stroke-linecap="round" />
-                    <circle cx="14" cy="1.5" r="1.5" fill="var(--robot-antenna)" />
-                    <rect x="4" y="4.5" width="20" height="14" rx="4.5" fill="var(--robot-body)" stroke="var(--robot-ink)" stroke-width="1.6" />
-                    <rect x="7" y="7" width="14" height="9" rx="2.5" fill="var(--robot-screen)" />
-                    <g class="mini-bot-eyes" id="readerBotEyes">
-                      <circle class="mini-bot-eye" cx="11.2" cy="11.5" r="1.4" fill="var(--robot-eye)" />
-                      <circle class="mini-bot-eye" cx="16.8" cy="11.5" r="1.4" fill="var(--robot-eye)" />
-                    </g>
-                  </svg>
-                  <span id="readerBotStatusText">阅读伴侣在线</span>
-                </button>
-              </div>
             </aside>
 
             <article class="surface reader-container" id="readerPaper">
@@ -3782,6 +3742,10 @@
             </article>
           </div>
         </div>
+        <button class="reader-float-top" id="readerFloatTopBtn" type="button" aria-label="回到文章顶部" title="回到顶部">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/><path d="M6 6h12"/></svg>
+          <span>置顶</span>
+        </button>
       </div>
     </main>
     <main class="console-page" id="consolePage" aria-live="polite">
@@ -3901,18 +3865,7 @@
                   <div class="setting-row"><label class="setting-row-label" for="profInfoEmail">联系邮箱</label><div class="setting-row-control"><input class="auth-input" id="profInfoEmail" type="email" placeholder="选填" /></div></div>
                 </div>
 
-                <div class="settings-footer-bar has-bot-status">
-                  <div class="bot-console-status">
-                    <svg class="mini-bot-svg" viewBox="0 0 28 20" fill="none" aria-hidden="true">
-                      <line x1="14" y1="1.5" x2="14" y2="4.5" stroke="var(--robot-ink)" stroke-width="1.6" stroke-linecap="round" />
-                      <circle cx="14" cy="1.5" r="1.5" fill="var(--accent)" />
-                      <rect x="4" y="4.5" width="20" height="14" rx="4.5" fill="var(--robot-body)" stroke="var(--robot-ink)" stroke-width="1.6" />
-                      <rect x="7" y="7" width="14" height="9" rx="2.5" fill="var(--robot-screen)" />
-                      <circle class="mini-bot-eye" cx="11.2" cy="11.5" r="1.4" fill="var(--robot-eye)" />
-                      <circle class="mini-bot-eye" cx="16.8" cy="11.5" r="1.4" fill="var(--robot-eye)" />
-                    </svg>
-                    <span>个人资料控制台</span>
-                  </div>
+                <div class="settings-footer-bar">
                   <div class="settings-footer-actions">
                     <button class="modal-btn modal-btn-primary" id="savePersonalProfileBtn" type="submit" style="height: 38px;">保存更改</button>
                   </div>
@@ -3949,32 +3902,7 @@
 
   <!-- Auth Modal -->
   <div class="contact-modal-backdrop" id="authModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" aria-hidden="true">
-    <div class="contact-modal is-robot-card auth-split-modal" id="authModalCard" tabindex="-1">
-      <div class="robot-buddy" id="robotBuddy" aria-hidden="true">
-        <div class="robot-bubble" id="robotBubbleText">哔哔，是谁在那里？</div>
-        <svg class="robot-head-svg" viewBox="0 0 108 68" fill="none">
-          <line x1="54" y1="6" x2="54" y2="16" stroke="var(--robot-ink)" stroke-width="3" stroke-linecap="round" />
-          <circle cx="54" cy="5" r="4.5" fill="var(--accent)" stroke="var(--robot-ink)" stroke-width="2.5" />
-          <rect x="7" y="29" width="9" height="22" rx="4.5" fill="var(--robot-accent)" stroke="var(--robot-ink)" stroke-width="2.5" />
-          <rect x="92" y="29" width="9" height="22" rx="4.5" fill="var(--robot-accent)" stroke="var(--robot-ink)" stroke-width="2.5" />
-          <rect x="16" y="16" width="76" height="52" rx="14" fill="var(--robot-body)" stroke="var(--robot-ink)" stroke-width="3" />
-          <rect x="26" y="25" width="56" height="33" rx="8" fill="var(--robot-screen)" stroke="var(--robot-ink)" stroke-width="2" />
-          <path d="M30 29 H40" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-linecap="round" />
-          <g class="robot-eyes-track" id="authRobotEyesTrack">
-            <circle class="robot-eye" cx="43" cy="39" r="5" fill="var(--robot-eye)" />
-            <circle class="robot-eye" cx="65" cy="39" r="5" fill="var(--robot-eye)" />
-          </g>
-          <circle cx="54" cy="49" r="2.2" fill="var(--robot-eye)" />
-        </svg>
-      </div>
-      <div class="robot-paws" id="robotPaws" aria-hidden="true">
-        <div class="robot-paw"><span></span><span></span><span></span></div>
-        <div class="robot-paw"><span></span><span></span><span></span></div>
-      </div>
-      <div class="robot-feet" id="robotFeet" aria-hidden="true">
-        <div class="robot-foot"></div>
-        <div class="robot-foot"></div>
-      </div>
+    <div class="contact-modal auth-split-modal" id="authModalCard" tabindex="-1">
       <!-- 方案 1 · 左右分屏：左侧内容，右侧登录注册框 -->
       <div class="auth-split-shell">
         <aside class="auth-split-showcase" aria-label="博客刊物导览">
@@ -4182,32 +4110,7 @@
 
   <!-- Switch Account Modal -->
   <div class="contact-modal-backdrop" id="switchAccountModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="switchModalTitle" aria-hidden="true">
-    <div class="contact-modal is-robot-card" id="switchModalCard">
-      <div class="robot-buddy" aria-hidden="true">
-        <div class="robot-bubble">要切换到哪个账号？</div>
-        <svg class="robot-head-svg" viewBox="0 0 108 68" fill="none">
-          <line x1="54" y1="6" x2="54" y2="16" stroke="var(--robot-ink)" stroke-width="3" stroke-linecap="round" />
-          <circle cx="54" cy="5" r="4.5" fill="var(--accent)" stroke="var(--robot-ink)" stroke-width="2.5" />
-          <rect x="7" y="29" width="9" height="22" rx="4.5" fill="var(--robot-accent)" stroke="var(--robot-ink)" stroke-width="2.5" />
-          <rect x="92" y="29" width="9" height="22" rx="4.5" fill="var(--robot-accent)" stroke="var(--robot-ink)" stroke-width="2.5" />
-          <rect x="16" y="16" width="76" height="52" rx="14" fill="var(--robot-body)" stroke="var(--robot-ink)" stroke-width="3" />
-          <rect x="26" y="25" width="56" height="33" rx="8" fill="var(--robot-screen)" stroke="var(--robot-ink)" stroke-width="2" />
-          <path d="M30 29 H40" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-linecap="round" />
-          <g class="robot-eyes-track">
-            <circle class="robot-eye" cx="43" cy="39" r="5" fill="var(--robot-eye)" />
-            <circle class="robot-eye" cx="65" cy="39" r="5" fill="var(--robot-eye)" />
-          </g>
-          <circle cx="54" cy="49" r="2.2" fill="var(--robot-eye)" />
-        </svg>
-      </div>
-      <div class="robot-paws" aria-hidden="true">
-        <div class="robot-paw"><span></span><span></span><span></span></div>
-        <div class="robot-paw"><span></span><span></span><span></span></div>
-      </div>
-      <div class="robot-feet" aria-hidden="true">
-        <div class="robot-foot"></div>
-        <div class="robot-foot"></div>
-      </div>
+    <div class="contact-modal" id="switchModalCard">
       <div class="modal-head">
         <h3 class="modal-title" id="switchModalTitle">切换账号</h3>
         <button class="tactile-btn modal-close" id="switchModalClose" type="button" aria-label="关闭弹窗"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
@@ -4252,25 +4155,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite">
-    <svg class="toast-bot-head" viewBox="0 0 108 68" fill="none" aria-hidden="true">
-      <line x1="54" y1="6" x2="54" y2="16" stroke="var(--robot-ink)" stroke-width="3.2" stroke-linecap="round"/>
-      <circle cx="54" cy="5" r="4.5" fill="var(--accent)" stroke="var(--robot-ink)" stroke-width="2.5"/>
-      <rect x="7" y="29" width="9" height="22" rx="4.5" fill="var(--robot-accent)" stroke="var(--robot-ink)" stroke-width="2.5"/>
-      <rect x="92" y="29" width="9" height="22" rx="4.5" fill="var(--robot-accent)" stroke="var(--robot-ink)" stroke-width="2.5"/>
-      <rect x="16" y="16" width="76" height="52" rx="14" fill="var(--robot-body)" stroke="var(--robot-ink)" stroke-width="3.2"/>
-      <rect x="26" y="25" width="56" height="33" rx="8" fill="var(--robot-screen)" stroke="var(--robot-ink)" stroke-width="2"/>
-      <circle class="toast-bot-eye" cx="43" cy="39" r="5" fill="var(--robot-eye)"/>
-      <circle class="toast-bot-eye" cx="65" cy="39" r="5" fill="var(--robot-eye)"/>
-      <circle class="toast-bot-eye" cx="54" cy="49" r="2.2" fill="var(--robot-eye)"/>
-    </svg>
-    <div class="toast-bot-paws" aria-hidden="true">
-      <div class="toast-bot-paw is-left"><span></span><span></span><span></span></div>
-      <div class="toast-bot-paw is-right"><span></span><span></span><span></span></div>
-    </div>
-    <div class="toast-bot-feet" aria-hidden="true">
-      <div class="toast-bot-foot"></div>
-      <div class="toast-bot-foot"></div>
-    </div>
     <span class="toast-badge" id="toastBadge" aria-hidden="true"></span>
     <span class="toast-msg" id="toastMsg"></span>
   </div>
@@ -4846,9 +4730,9 @@
     function revealPostSplashView() {
       splashRevealed = true;
       gateForceLoginForm = false;
-      let authGateOff = false;
-      try { authGateOff = localStorage.getItem("xxoxovx-auth-gate-enabled") === "0"; } catch {}
-      if (authGateOff) {
+      let authGateOn = false;
+      try { authGateOn = localStorage.getItem("xxoxovx-auth-gate-enabled") === "1"; } catch {}
+      if (!authGateOn) {
         if (typeof unlockAuthGateToHome === "function") {
           unlockAuthGateToHome();
         } else {
@@ -5962,7 +5846,7 @@ authTriggerText.textContent = "登录 / 注册";
       if (buddy) buddy.style.display = display;
       if (paws) paws.style.display = display;
       if (feet) feet.style.display = display;
-      document.getElementById("authModalCard")?.classList.toggle("is-robot-card", show);
+      // Robot card styling removed
     }
 
     function setRobotState(mood = "", text = "哔哔，是谁在那里？") {
@@ -7598,9 +7482,11 @@ async function fetchCurrentUser() {
     document.getElementById("readerTopCommentBtn")?.addEventListener("click", () => {
       document.getElementById("readerComments")?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
-    document.getElementById("readerTopUpBtn")?.addEventListener("click", () => {
+    const scrollReaderToTop = () => {
       document.getElementById("readerScrollBody")?.scrollTo({ top: 0, behavior: "smooth" });
-    });
+    };
+    document.getElementById("readerTopUpBtn")?.addEventListener("click", scrollReaderToTop);
+    document.getElementById("readerFloatTopBtn")?.addEventListener("click", scrollReaderToTop);
     document.getElementById("readerBackdrop")?.addEventListener("click", closeReader);
 
     let lastReaderAKeyAt = 0;
@@ -7671,6 +7557,7 @@ async function fetchCurrentUser() {
       const totalMin = parseInt(document.getElementById("readerTime")?.textContent || "3", 10) || 3;
       const remainMin = Math.max(1, Math.ceil(totalMin * (1 - pct / 100)));
       if (remainEl) remainEl.textContent = rounded >= 96 ? "已读完" : `余约 ${remainMin} 分钟 · ${rounded}%`;
+      document.getElementById("readerFloatTopBtn")?.classList.toggle("is-visible", scrollEl.scrollTop > 180);
       const containerTop = scrollEl.getBoundingClientRect().top;
       const headings = document.querySelectorAll("#readerBody h2");
       let activeId = headings[0]?.id || "";
