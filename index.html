@@ -3119,7 +3119,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="./cream-theme.css?v=swiss-basel2" />
+  <link rel="stylesheet" href="./cream-theme.css?v=swiss-basel3" />
 </head>
 <body>
   <canvas id="appleMeshCanvas" aria-hidden="true"></canvas>
@@ -3392,14 +3392,16 @@
               <div class="profile-tags" id="profileTagsEl" hidden></div>
             </div>
           </div>
-          <figure class="profile-photo-frame" id="profilePhotoFrame" hidden>
-            <img id="profilePhotoImg" alt="个人照片" loading="lazy" />
-            <figcaption id="profilePhotoCaption"></figcaption>
-          </figure>
-          <div class="info-list bs-info-list" id="profileInfoList">
-            <div class="info-row"><span class="info-key">姓名</span><span class="info-val" id="infoNameVal">SoxMoox</span></div>
-            <div class="info-row"><span class="info-key">性别</span><span class="info-val" id="infoGenderVal">男</span></div>
-            <div class="info-row"><span class="info-key">年龄</span><span class="info-val tabular" id="infoAgeVal">27 岁</span></div>
+          <div class="bs-author-body">
+            <figure class="profile-photo-frame" id="profilePhotoFrame" hidden>
+              <img id="profilePhotoImg" alt="个人照片" loading="lazy" decoding="async" />
+              <figcaption id="profilePhotoCaption"></figcaption>
+            </figure>
+            <div class="info-list bs-info-list" id="profileInfoList">
+              <div class="info-row"><span class="info-key">姓名</span><span class="info-val" id="infoNameVal">SoxMoox</span></div>
+              <div class="info-row"><span class="info-key">性别</span><span class="info-val" id="infoGenderVal">男</span></div>
+              <div class="info-row"><span class="info-key">年龄</span><span class="info-val tabular" id="infoAgeVal">27 岁</span></div>
+            </div>
           </div>
         </section>
 
@@ -5122,10 +5124,11 @@
         return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>';
       };
       const needsLogin = scope === "public" && !loggedIn;
-      listEl.innerHTML = `<div class="contact-icon-grid">${items
+      listEl.innerHTML = `<div class="bs-contact-list">${items
         .map((c) => {
           const tip = `${c.label || "联系方式"} · ${needsLogin ? "登录后查看" : "点击查看"}`;
-          return `<button class="tactile-btn contact-icon-btn contact-view-btn" type="button"
+          const displayVal = needsLogin ? "登录后查看" : (c.value || "点击查看");
+          return `<button class="bs-contact-row contact-view-btn" type="button"
             aria-label="${escapeHtml(tip)}"
             title="${escapeHtml(tip)}"
             data-scope="${scope}"
@@ -5134,7 +5137,7 @@
             data-label="${escapeHtml(c.fieldLabel || '账号')}"
             data-value="${escapeHtml(needsLogin ? '' : (c.value || ''))}"
             data-url="${escapeHtml(needsLogin ? '' : (c.url || ''))}"
-            data-qr="${escapeHtml(needsLogin ? '' : (c.qr || ''))}">${contactIcon(c.label)}</button>`;
+            data-qr="${escapeHtml(needsLogin ? '' : (c.qr || ''))}"><span class="bs-contact-name">${contactIcon(c.label)}<span>${escapeHtml(c.label || "联系")}</span></span><span class="bs-contact-val tabular"><span>${escapeHtml(displayVal)}</span><span class="bs-contact-arrow" aria-hidden="true">↗</span></span></button>`;
         })
         .join("")}</div>`;
     }

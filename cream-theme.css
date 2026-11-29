@@ -4191,7 +4191,7 @@ html[data-theme="dark"][data-palette="purple"] { --bs-inv-accent: #881d36; }
   padding-block-start: 40px;
   margin-block-start: 16px;
   border-block-start: 2px solid var(--line-strong);
-  align-items: start;
+  align-items: stretch;
 }
 
 .bs-col-kicker {
@@ -4220,20 +4220,28 @@ html[data-theme="dark"][data-palette="purple"] { --bs-inv-accent: #881d36; }
   display: flex;
   flex-direction: column;
   align-items: stretch !important;
-  gap: 14px !important;
+  justify-content: flex-start !important;
+  gap: 16px !important;
 }
 
 .bs-col-author .profile-head {
   flex-direction: row !important;
   align-items: center !important;
   justify-content: flex-start !important;
-  gap: 14px !important;
+  gap: 12px !important;
+}
+
+.bs-col-author .avatar-ring {
+  width: 44px;
+  height: 44px;
+  border-radius: 0 !important;
+  border: 1px solid var(--line-strong);
 }
 
 .bs-author-meta {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
   min-width: 0;
 }
 
@@ -4241,8 +4249,56 @@ html[data-theme="dark"][data-palette="purple"] { --bs-inv-accent: #881d36; }
   justify-content: flex-start !important;
 }
 
+/* Compact Swiss Editorial Bio Body: 128px portrait beside info table (no giant vertical void) */
+.bs-author-body {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  width: 100%;
+}
+
+.bs-author-body:has(> #profilePhotoFrame[hidden]),
+.bs-author-body:has(> #profilePhotoFrame.is-empty) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.bs-col-author .profile-photo-frame {
+  width: 128px !important;
+  margin: 0 !important;
+  padding: 4px !important;
+  border-radius: 0 !important;
+  border: 1px solid var(--hairline-strong) !important;
+  background-color: var(--bg-card) !important;
+  box-shadow: none !important;
+}
+
+.bs-col-author .profile-photo-frame img {
+  width: 100% !important;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 0 !important;
+  display: block;
+}
+
+.bs-col-author .profile-photo-frame figcaption {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+  padding: 6px 2px 2px;
+  text-align: left;
+}
+
 .bs-info-list {
   border-block-start: 1px solid var(--hairline);
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.bs-col-author .info-row {
+  min-height: 36px;
+  padding: 7px 0;
+  font-size: 0.8125rem;
 }
 
 .bs-col-contacts {
@@ -4251,7 +4307,96 @@ html[data-theme="dark"][data-palette="purple"] { --bs-inv-accent: #881d36; }
   padding-inline-start: 28px !important;
   display: flex;
   flex-direction: column;
+  justify-content: flex-start !important;
   gap: 12px !important;
+}
+
+.bs-col-contacts .card-heading {
+  display: none;
+}
+
+.bs-contact-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-block-start: 1px solid var(--hairline);
+}
+
+.bs-contact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 0;
+  border: 0;
+  border-block-end: 1px solid var(--hairline);
+  border-radius: 0 !important;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: color 140ms var(--ease-out), transform 110ms var(--ease-out);
+}
+
+.bs-contact-row:active {
+  transform: scale(0.985);
+}
+
+.bs-contact-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: color 140ms var(--ease-out);
+}
+
+.bs-contact-name svg {
+  width: 15px;
+  height: 15px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: color 140ms var(--ease-out);
+}
+
+.bs-contact-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 140ms var(--ease-out);
+}
+
+.bs-contact-arrow {
+  display: inline-block;
+  flex-shrink: 0;
+  transition: transform 150ms var(--ease-out), color 140ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bs-contact-row:hover .bs-contact-name,
+  .bs-contact-row:hover .bs-contact-name svg,
+  .bs-contact-row:hover .bs-contact-val,
+  .bs-contact-row:hover .bs-contact-arrow {
+    color: var(--accent);
+  }
+  .bs-contact-row:hover .bs-contact-arrow {
+    transform: translate3d(2px, -1px, 0);
+  }
 }
 
 .bs-col-meta {
@@ -4266,6 +4411,14 @@ html[data-theme="dark"][data-palette="purple"] { --bs-inv-accent: #881d36; }
 
 .bs-col-meta .footer-stats {
   flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bs-col-meta .stat-pill {
+  border-radius: 0 !important;
+  border: 1px solid var(--hairline-strong);
+  background-color: var(--bg-card);
+  font-size: 0.6875rem;
 }
 
 .bs-col-meta .footer-bottom {
@@ -4328,6 +4481,59 @@ html[data-theme="dark"][data-palette="purple"] { --bs-inv-accent: #881d36; }
   color: var(--text-secondary);
 }
 
+/* ============================================================
+   ALL-SKILLS CRAFT PASS (emil-design-eng + animate +
+   animation-performance + review-animations + mobile-native)
+   ============================================================ */
+
+/* 1. Kill high-frequency home shell waterfall keyframes (instant broadsheet paint) */
+.bs-masthead,
+.bs-hero-band,
+.bs-col-author,
+.bs-cat-strip,
+.bs-col-contacts,
+.bs-archive-section,
+.bs-col-meta {
+  animation: none !important;
+}
+
+/* 2. GPU-only trigger-anchored popovers (asymmetric enter 180ms / exit 130ms, no blur repaint) */
+.appearance-popover,
+.account-popover {
+  border-radius: 0 !important;
+  transform-origin: top right;
+  filter: none !important;
+  transform: translate3d(0, -4px, 0) scale(0.96);
+  transition: opacity 130ms var(--ease-out), transform 130ms var(--ease-out), visibility 0s linear 130ms;
+}
+
+.appearance-popover.is-open,
+.account-popover.is-open {
+  filter: none !important;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out), visibility 0s linear 0s;
+}
+
+/* 3. Strict hover gating for touch devices + crisp tactile press */
+@media (hover: none), (pointer: coarse) {
+  .brand:hover,
+  .back-top:hover,
+  .bs-masthead .tactile-btn:hover,
+  .bs-timetable .article-card.swiss-index-row:hover {
+    opacity: 1;
+    transform: none !important;
+  }
+}
+
+.bs-masthead .tactile-btn,
+.bs-cat-strip .cat-pill,
+.bs-inv-btn,
+.bs-spotlight,
+.bs-contact-row {
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+}
+
 /* Responsive Rules */
 @media (max-width: 1024px) {
   .hero-card.bs-hero-band > .bs-hero-left,
@@ -4343,6 +4549,12 @@ html[data-theme="dark"][data-palette="purple"] { --bs-inv-accent: #881d36; }
     padding-inline-start: 0 !important;
     border-block-start: 1px solid var(--hairline) !important;
     padding-block-start: 24px !important;
+  }
+  .bs-col-author .profile-photo-frame {
+    display: block;
+  }
+  .bs-col-author .profile-photo-frame[hidden] {
+    display: none;
   }
   .bs-tt-head {
     display: none;
@@ -4387,6 +4599,43 @@ html[data-theme="dark"][data-palette="purple"] { --bs-inv-accent: #881d36; }
   }
   .search-pill.bs-search-box {
     width: 100% !important;
+  }
+  .bs-author-body {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .bs-col-author .profile-photo-frame {
+    width: 104px !important;
+  }
+}
+
+@media (pointer: coarse) {
+  .bs-search-box .search-input {
+    font-size: 16px !important;
+  }
+  .bs-contact-row,
+  .bs-cat-strip .cat-pill,
+  .bs-masthead .tactile-btn,
+  .bs-inv-btn.carousel-nav {
+    min-height: 44px !important;
+  }
+  .bs-inv-btn.carousel-nav {
+    min-width: 44px !important;
+    width: 44px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .appearance-popover,
+  .account-popover,
+  .bs-contact-row,
+  .bs-contact-arrow,
+  .bs-inv-btn.carousel-nav,
+  .bs-cat-strip .cat-pill,
+  .bs-masthead .tactile-btn {
+    transform: none !important;
+    transition-property: opacity, color, background-color, border-color !important;
+    transition-duration: 140ms !important;
   }
 }
 
