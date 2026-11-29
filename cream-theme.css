@@ -3462,7 +3462,31 @@ body.is-auth-gate {
   color: var(--panel-inv-muted);
 }
 
-/* === 右侧表单区底部说明 === */
+/* === 右侧表单区游客入口与底部说明 === */
+.auth-guest-btn {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 2px;
+  background-color: var(--bg-page);
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 130ms var(--ease-out), border-color 150ms var(--ease-out), background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+.auth-guest-btn:active {
+  transform: scale(0.985);
+}
+.auth-guest-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .auth-form-footnote {
   margin-top: 6px;
   padding-top: 14px;
@@ -3488,14 +3512,17 @@ body.is-auth-gate {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .auth-gate-theme-btn:hover {
+  .auth-gate-theme-btn:hover,
+  .auth-guest-btn:hover {
     border-color: var(--accent);
     background-color: var(--bg-raised);
+    color: var(--text-primary);
   }
 }
 
 @media (pointer: coarse) {
-  .auth-gate-theme-btn {
+  .auth-gate-theme-btn,
+  .auth-guest-btn {
     min-height: 44px;
   }
 }

@@ -3119,7 +3119,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="./cream-theme.css?v=swiss-grid9" />
+  <link rel="stylesheet" href="./cream-theme.css?v=swiss-grid10" />
 </head>
 <body>
   <canvas id="appleMeshCanvas" aria-hidden="true"></canvas>
@@ -4002,6 +4002,7 @@
                 <button type="button" id="authForgotBtn" class="auth-forgot-btn">忘记密码？</button>
               </div>
               <button class="modal-btn modal-btn-primary auth-submit" id="authSubmitBtn" type="submit">登录</button>
+              <button class="tactile-btn auth-guest-btn" id="authGuestBrowseBtn" type="button">以游客身份登录浏览</button>
             </form>
             <div class="auth-form-footnote" aria-label="账号说明">
               <div class="auth-footnote-item">
@@ -4717,7 +4718,9 @@
       splashRevealed = true;
       const pageShell = document.getElementById("top");
       const isLoggedIn = typeof currentUser !== "undefined" && Boolean(currentUser);
-      if (isLoggedIn) {
+      let isGuestPassed = false;
+      try { isGuestPassed = sessionStorage.getItem("xxoxovx_guest_gate_passed") === "1"; } catch {}
+      if (isLoggedIn || isGuestPassed) {
         document.body.classList.remove("is-auth-gate");
         const backdrop = document.getElementById("authModalBackdrop");
         if (backdrop) {
@@ -6161,6 +6164,11 @@ async function fetchCurrentUser() {
       }
       document.getElementById("mainContent")?.focus?.();
     }
+    document.getElementById("authGuestBrowseBtn")?.addEventListener("click", () => {
+      try { sessionStorage.setItem("xxoxovx_guest_gate_passed", "1"); } catch {}
+      unlockAuthGateToHome();
+      showToast("已以游客身份进入主页（登录后可评论与互动）");
+    });
 
     function openAuthModal(initialTab = "account") {
       setAppearanceOpen(false);
@@ -6512,7 +6520,10 @@ async function fetchCurrentUser() {
 
     async function performLogout({ reopenLogin = false } = {}) {
       setAccountMenuOpen(false);
-      try { sessionStorage.removeItem(LOCAL_ADMIN_KEY); } catch {}
+      try {
+        sessionStorage.removeItem(LOCAL_ADMIN_KEY);
+        sessionStorage.removeItem("xxoxovx_guest_gate_passed");
+      } catch {}
       try { await fetch("/api/auth", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "logout" }) }); } catch {}
       currentUser = null;
       syncTopAuthBar();
