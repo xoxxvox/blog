@@ -3119,7 +3119,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="./cream-theme.css?v=swiss-grid7" />
+  <link rel="stylesheet" href="./cream-theme.css?v=swiss-grid8" />
 </head>
 <body>
   <canvas id="appleMeshCanvas" aria-hidden="true"></canvas>
@@ -3815,7 +3815,7 @@
 
   <!-- Auth Modal -->
   <div class="contact-modal-backdrop" id="authModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" aria-hidden="true">
-    <div class="contact-modal is-robot-card auth-split-modal" id="authModalCard">
+    <div class="contact-modal is-robot-card auth-split-modal" id="authModalCard" tabindex="-1">
       <div class="robot-buddy" id="robotBuddy" aria-hidden="true">
         <div class="robot-bubble" id="robotBubbleText">哔哔，是谁在那里？</div>
         <svg class="robot-head-svg" viewBox="0 0 108 68" fill="none">
@@ -3845,8 +3845,8 @@
       <div class="auth-split-shell">
         <aside class="auth-split-showcase" aria-label="博客刊物导览">
           <div class="auth-split-top tabular">
-            <span class="auth-split-brand"><i aria-hidden="true"></i><span id="authSplitBrandTitle">XXOXOVX // BLOG</span></span>
-            <span>NO. 01 / 2026</span>
+            <span class="auth-split-brand" translate="no"><i aria-hidden="true"></i><span id="authSplitBrandTitle">XXOXOVX // BLOG</span></span>
+            <span translate="no">NO. 01 / 2026</span>
           </div>
           <figure class="auth-split-figure" aria-hidden="true">
             <svg viewBox="0 0 560 300" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -3871,11 +3871,11 @@
             </svg>
           </figure>
           <div class="auth-split-copy">
-            <p class="auth-split-kicker tabular">EDITORIAL ARCHIVE</p>
-            <h4 class="auth-split-headline">XXOXOVX<span class="auth-split-dot">.</span></h4>
+            <p class="auth-split-kicker tabular" translate="no">EDITORIAL ARCHIVE</p>
+            <h4 class="auth-split-headline" translate="no">XXOXOVX<span class="auth-split-dot">.</span></h4>
             <p class="auth-split-desc">记录软路由折腾、网络自动化与云原生 Serverless 实践。登录后可参与评论交流并同步个人资料。</p>
           </div>
-          <div class="auth-split-foot tabular">
+          <div class="auth-split-foot tabular" translate="no">
             <span class="auth-split-pill">X26 // AUTH</span>
             <span>CLOUDFLARE D1</span>
           </div>
@@ -3887,35 +3887,35 @@
             <button class="tactile-btn modal-close" id="authModalClose" type="button" aria-label="关闭弹窗"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
           </div>
           <div id="authGuestView" style="width: 100%; display: flex; flex-direction: column; gap: 14px;">
-            <div class="auth-tabs" role="tablist">
-              <button class="auth-tab is-active" id="tabLogin" type="button">登录</button>
-              <button class="auth-tab" id="tabRegister" type="button">注册</button>
+            <div class="auth-tabs" role="tablist" aria-label="登录与注册切换">
+              <button class="auth-tab is-active" id="tabLogin" type="button" role="tab" aria-selected="true" tabindex="0">登录</button>
+              <button class="auth-tab" id="tabRegister" type="button" role="tab" aria-selected="false" tabindex="-1">注册</button>
             </div>
             <form class="auth-form" id="authForm" novalidate>
               <div class="auth-field">
                 <label for="authUsername">用户名</label>
-                <input class="auth-input" id="authUsername" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" enterkeyhint="next" placeholder="请输入用户名" required />
+                <input class="auth-input" id="authUsername" name="username" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" enterkeyhint="next" placeholder="请输入用户名…" required />
               </div>
               <div class="auth-field" id="authEmailField" style="display: none;">
                 <label for="authEmail">邮箱</label>
-                <input class="auth-input" id="authEmail" type="email" placeholder="如：name@example.com" />
+                <input class="auth-input" id="authEmail" name="email" type="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="email" placeholder="如：name@example.com…" />
               </div>
               <div class="auth-field" id="authEmailCodeField" style="display: none;">
                 <label for="authEmailCode">邮箱验证码</label>
                 <div style="display:flex;gap:8px;">
-                  <input class="auth-input" id="authEmailCode" type="text" inputmode="numeric" maxlength="6" placeholder="输入 6 位验证码" autocomplete="one-time-code" style="flex:1;" />
-                  <button class="tactile-btn copy-btn" id="authSendRegCodeBtn" type="button" style="height:40px;padding:0 12px;font-size:12px;flex-shrink:0;">发送验证码</button>
+                  <input class="auth-input" id="authEmailCode" name="emailCode" type="text" inputmode="numeric" maxlength="6" spellcheck="false" placeholder="输入 6 位验证码…" autocomplete="one-time-code" style="flex:1;min-width:0;" />
+                  <button class="tactile-btn copy-btn" id="authSendRegCodeBtn" type="button" style="min-height:40px;padding:0 12px;font-size:12px;flex-shrink:0;">发送验证码</button>
                 </div>
               </div>
               <div class="auth-field" id="authInviteField" style="display: none;">
                 <label for="authInviteCode">邀请码（选填）</label>
-                <input class="auth-input" id="authInviteCode" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="留空注册普通账号" autocomplete="off" />
+                <input class="auth-input" id="authInviteCode" name="inviteCode" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="留空注册普通账号…" autocomplete="off" />
               </div>
               <div class="auth-field">
                 <label for="authPassword">密码</label>
                 <div class="auth-input-wrap">
-                  <input class="auth-input" id="authPassword" type="password" placeholder="请输入密码" required />
-                  <button class="pwd-toggle" type="button" data-target="authPassword" data-visible="false" aria-label="显示密码">
+                  <input class="auth-input" id="authPassword" name="password" type="password" autocomplete="current-password" placeholder="请输入密码…" required />
+                  <button class="pwd-toggle" type="button" data-target="authPassword" data-visible="false" aria-pressed="false" aria-label="显示密码">
                     <svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
                       <circle cx="12" cy="12" r="3"></circle>
@@ -3942,8 +3942,8 @@
               <div class="auth-field" id="authConfirmField" style="display: none;">
                 <label for="authConfirm">确认密码</label>
                 <div class="auth-input-wrap">
-                  <input class="auth-input" id="authConfirm" type="password" placeholder="请再次输入密码" />
-                  <button class="pwd-toggle" type="button" data-target="authConfirm" data-visible="false" aria-label="显示密码">
+                  <input class="auth-input" id="authConfirm" name="confirmPassword" type="password" autocomplete="new-password" placeholder="请再次输入密码…" />
+                  <button class="pwd-toggle" type="button" data-target="authConfirm" data-visible="false" aria-pressed="false" aria-label="显示密码">
                     <svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
                       <circle cx="12" cy="12" r="3"></circle>
@@ -3957,8 +3957,8 @@
                 </div>
               </div>
               <div class="auth-error" id="authError" role="alert"></div>
-              <div style="display:flex;justify-content:flex-end;margin-top:-4px;" id="authForgotRow">
-                <button type="button" id="authForgotBtn" style="border:0;background:none;color:var(--accent);font-size:12px;font-weight:600;cursor:pointer;padding:2px 0;">忘记密码？</button>
+              <div class="auth-forgot-row" id="authForgotRow">
+                <button type="button" id="authForgotBtn" class="auth-forgot-btn">忘记密码？</button>
               </div>
               <button class="modal-btn modal-btn-primary auth-submit" id="authSubmitBtn" type="submit">登录</button>
             </form>
@@ -3968,21 +3968,21 @@
               <div class="auth-field">
                 <label for="forgotEmail">注册邮箱</label>
                 <div style="display:flex;gap:8px;">
-                  <input class="auth-input" id="forgotEmail" type="email" placeholder="绑定邮箱" required style="flex:1;" />
-                  <button class="tactile-btn copy-btn" id="forgotSendBtn" type="button" style="height:40px;padding:0 12px;font-size:12px;flex-shrink:0;">发送验证码</button>
+                  <input class="auth-input" id="forgotEmail" name="forgotEmail" type="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="email" placeholder="绑定邮箱…" required style="flex:1;min-width:0;" />
+                  <button class="tactile-btn copy-btn" id="forgotSendBtn" type="button" style="min-height:40px;padding:0 12px;font-size:12px;flex-shrink:0;">发送验证码</button>
                 </div>
               </div>
               <div class="auth-field">
                 <label for="forgotUsername">用户名（选填）</label>
-                <input class="auth-input" id="forgotUsername" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="同邮箱多账号时填写" />
+                <input class="auth-input" id="forgotUsername" name="forgotUsername" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" placeholder="同邮箱多账号时填写…" />
               </div>
               <div class="auth-field">
                 <label for="forgotCode">验证码 / 邀请码</label>
-                <input class="auth-input" id="forgotCode" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="邮箱验证码或原邀请码" autocomplete="off" required />
+                <input class="auth-input" id="forgotCode" name="forgotCode" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="邮箱验证码或原邀请码…" autocomplete="one-time-code" required />
               </div>
               <div class="auth-field">
                 <label for="forgotNewPwd">新密码</label>
-                <input class="auth-input" id="forgotNewPwd" type="password" placeholder="至少 6 位" autocomplete="new-password" required />
+                <input class="auth-input" id="forgotNewPwd" name="forgotNewPwd" type="password" placeholder="至少 6 位…" autocomplete="new-password" required />
               </div>
               <div class="auth-error" id="forgotStatus" role="alert"></div>
               <div style="display:flex;gap:8px;">
@@ -4716,19 +4716,79 @@
         if (e.key === "Escape") finishSplash(true);
       }
 
+      const topHalf = splash.querySelector(".t1-half-top");
+      const botHalf = splash.querySelector(".t1-half-bot");
+      const seamLines = splash.querySelectorAll(".t1-seam-line");
+      let dragStartY = 0, dragLastY = 0, dragLastTime = 0, dragVel = 0, isDragging = false, movedEnough = false;
+
+      function clearDragStyles() {
+        splash.classList.remove("is-dragging", "is-snapping");
+        if (topHalf) topHalf.style.transform = "";
+        if (botHalf) botHalf.style.transform = "";
+        seamLines.forEach((l) => { l.style.transform = ""; l.style.opacity = ""; });
+      }
+
       function finishSplash(instant = false) {
         if (closed) return;
         closed = true;
         timers.forEach((t) => clearTimeout(t));
         timers.length = 0;
         document.removeEventListener("keydown", onEscSkip);
+        clearDragStyles();
         splash.setAttribute("data-phase", "tear");
         splash.classList.add("is-done");
         revealPostSplashView();
-        setTimeout(() => { splash.style.display = "none"; }, reduced || instant ? 240 : 620);
+        setTimeout(() => { splash.style.display = "none"; }, reduced || instant ? 240 : 560);
       }
 
-      splash.addEventListener("click", () => finishSplash(true));
+      // 1:1 垂直拖拽撕裂手势（松手按距离或速度无缝撕开，否则弹性回弹）
+      splash.addEventListener("pointerdown", (e) => {
+        if (closed || reduced) return;
+        isDragging = true;
+        movedEnough = false;
+        dragStartY = dragLastY = e.clientY;
+        dragLastTime = performance.now();
+        dragVel = 0;
+        try { splash.setPointerCapture(e.pointerId); } catch {}
+      });
+      splash.addEventListener("pointermove", (e) => {
+        if (!isDragging || closed) return;
+        const now = performance.now();
+        const dt = Math.max(1, now - dragLastTime);
+        const dy = Math.abs(e.clientY - dragStartY);
+        dragVel = Math.abs(e.clientY - dragLastY) / dt;
+        dragLastY = e.clientY;
+        dragLastTime = now;
+        if (dy > 6) {
+          movedEnough = true;
+          splash.classList.add("is-dragging");
+          splash.classList.remove("is-snapping");
+          const spread = Math.min(window.innerHeight * 0.45, dy * 0.65);
+          if (topHalf) topHalf.style.transform = `translate3d(0, ${-spread.toFixed(1)}px, 0)`;
+          if (botHalf) botHalf.style.transform = `translate3d(0, ${spread.toFixed(1)}px, 0)`;
+          const ratio = Math.min(1, spread / 56);
+          seamLines.forEach((l) => { l.style.transform = `scaleX(${ratio.toFixed(2)})`; l.style.opacity = ratio.toFixed(2); });
+        }
+      });
+      function endSplashDrag(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        try { splash.releasePointerCapture(e.pointerId); } catch {}
+        const dy = Math.abs((e?.clientY ?? dragLastY) - dragStartY);
+        if (!movedEnough || dy * 0.65 >= 56 || dragVel >= 0.45) {
+          finishSplash(!movedEnough);
+        } else {
+          splash.classList.remove("is-dragging");
+          splash.classList.add("is-snapping");
+          if (topHalf) topHalf.style.transform = "";
+          if (botHalf) botHalf.style.transform = "";
+          seamLines.forEach((l) => { l.style.transform = ""; l.style.opacity = ""; });
+          setTimeout(() => splash.classList.remove("is-snapping"), 250);
+        }
+      }
+      splash.addEventListener("pointerup", endSplashDrag);
+      splash.addEventListener("pointercancel", endSplashDrag);
+      if (reduced) splash.addEventListener("click", () => finishSplash(true));
       document.addEventListener("keydown", onEscSkip);
 
       if (reduced) {
@@ -5842,6 +5902,7 @@ async function fetchCurrentUser() {
         const nextShow = input.type === "password";
         input.type = nextShow ? "text" : "password";
         btn.dataset.visible = nextShow ? "true" : "false";
+        btn.setAttribute("aria-pressed", nextShow ? "true" : "false");
         btn.setAttribute("aria-label", nextShow ? "隐藏密码" : "显示密码");
         setRobotState(nextShow ? "is-scanning" : "is-hiding", nextShow ? "嘀！已开启密码明文显示。" : "密码保护中，我先把眼睛闭上~");
       });
@@ -5919,28 +5980,69 @@ async function fetchCurrentUser() {
       }
     });
 
+    let lastAuthTriggerEl = null;
+    function getAuthFocusables() {
+      return Array.from(authModalBackdrop.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+        .filter((el) => el.offsetParent !== null && getComputedStyle(el).visibility !== "hidden");
+    }
+    function onAuthTrapKeydown(e) {
+      if (!authModalBackdrop.classList.contains("is-open") || e.key !== "Tab") return;
+      const items = getAuthFocusables();
+      if (!items.length) return;
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+    document.addEventListener("keydown", onAuthTrapKeydown);
+    [tabLogin, tabRegister].forEach((tab) => {
+      tab?.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+          e.preventDefault();
+          const nextMode = tab === tabLogin ? "register" : "login";
+          switchAuthMode(nextMode);
+          (nextMode === "register" ? tabRegister : tabLogin).focus();
+        }
+      });
+    });
+
     function switchAuthMode(mode) {
       authMode = mode;
       const isReg = mode === "register";
       tabLogin.classList.toggle("is-active", !isReg);
       tabRegister.classList.toggle("is-active", isReg);
+      tabLogin.setAttribute("aria-selected", String(!isReg));
+      tabRegister.setAttribute("aria-selected", String(isReg));
+      tabLogin.setAttribute("tabindex", isReg ? "-1" : "0");
+      tabRegister.setAttribute("tabindex", isReg ? "0" : "-1");
       authEmailField.style.display = isReg ? "flex" : "none";
       if (authEmailCodeField) authEmailCodeField.style.display = isReg ? "flex" : "none";
       authInviteField.style.display = isReg ? "flex" : "none";
       authConfirmField.style.display = isReg ? "flex" : "none";
-      authPassword.placeholder = isReg ? "至少 8 位，含大写字母、数字及特殊符号" : "请输入密码";
+      authPassword.setAttribute("autocomplete", isReg ? "new-password" : "current-password");
+      authPassword.placeholder = isReg ? "至少 8 位，含大写字母、数字及特殊符号…" : "请输入密码…";
       authSubmitBtn.textContent = isReg ? "注册" : "登录";
       authModalTitle.textContent = isReg ? "新用户注册" : "账号登录";
-authError.textContent = "";
+      authError.textContent = "";
       clearAllAuthFieldErrors();
       updatePasswordStrengthUI();
       setRobotState("", isReg ? "欢迎新朋友！请填写注册信息并验证邮箱。" : "哔哔，是谁在那里？");
     }
 
+    function focusAuthEntry() {
+      const isFinePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      requestAnimationFrame(() => {
+        if (isFinePointer && authUsername && authUsername.offsetParent !== null) authUsername.focus();
+        else document.getElementById("authModalCard")?.focus?.();
+      });
+    }
+
     function enterAuthGatePage() {
       const pageShell = document.getElementById("top");
       document.body.classList.add("is-auth-gate");
-      if (pageShell) pageShell.classList.add("is-expand-prep");
+      if (pageShell) {
+        pageShell.classList.add("is-expand-prep");
+        pageShell.inert = true;
+      }
       setAppearanceOpen(false);
       setAccountMenuOpen(false);
       authError.textContent = "";
@@ -5949,6 +6051,7 @@ authError.textContent = "";
       syncAuthUI();
       authModalBackdrop.classList.add("is-gate-page", "is-open");
       authModalBackdrop.setAttribute("aria-hidden", "false");
+      focusAuthEntry();
     }
 
     function unlockAuthGateToHome() {
@@ -5956,7 +6059,11 @@ authError.textContent = "";
       document.body.classList.remove("is-auth-gate");
       authModalBackdrop.classList.remove("is-gate-page", "is-open");
       authModalBackdrop.setAttribute("aria-hidden", "true");
-      if (pageShell) pageShell.classList.remove("is-expand-prep");
+      if (pageShell) {
+        pageShell.inert = false;
+        pageShell.classList.remove("is-expand-prep");
+      }
+      document.getElementById("mainContent")?.focus?.();
     }
 
     function openAuthModal(initialTab = "account") {
@@ -5966,6 +6073,9 @@ authError.textContent = "";
         openConsolePage(initialTab);
         return;
       }
+      lastAuthTriggerEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      const pageShell = document.getElementById("top");
+      if (pageShell) pageShell.inert = true;
       authError.textContent = "";
       clearAllAuthFieldErrors();
       updatePasswordStrengthUI();
@@ -5973,12 +6083,17 @@ authError.textContent = "";
       syncAuthUI();
       authModalBackdrop.classList.add("is-open");
       authModalBackdrop.setAttribute("aria-hidden", "false");
+      focusAuthEntry();
     }
 
     function closeAuthModal(force = false) {
       if (!force && !currentUser && authModalBackdrop.classList.contains("is-gate-page")) return;
       authModalBackdrop.classList.remove("is-open", "is-gate-page");
       authModalBackdrop.setAttribute("aria-hidden", "true");
+      const pageShell = document.getElementById("top");
+      if (pageShell) pageShell.inert = false;
+      lastAuthTriggerEl?.focus?.();
+      lastAuthTriggerEl = null;
     }
 
     authTriggerBtn.addEventListener("click", (e) => {
