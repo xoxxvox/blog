@@ -3119,7 +3119,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="./cream-theme.css?v=swiss-basel6" />
+  <link rel="stylesheet" href="./cream-theme.css?v=swiss-basel7" />
 </head>
 <body>
   <canvas id="appleMeshCanvas" aria-hidden="true"></canvas>
@@ -3278,56 +3278,133 @@
       <!-- 3/4-Screen (75svh) Multi-Plane GPU Parallax Hero -->
       <section class="bs-parallax-hero" id="bsParallaxHero" aria-label="站点视差头图">
         <div class="bs-hero-stage" aria-hidden="true">
-          <div class="bs-hero-layer" data-parallax-speed="0.10">
-            <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-              <defs>
-                <linearGradient id="bsSkyAlpine" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#141a22"/>
-                  <stop offset="48%" stop-color="#222d39"/>
-                  <stop offset="100%" stop-color="#364452"/>
-                </linearGradient>
-                <radialGradient id="bsSunAlpine" cx="76%" cy="28%" r="36%">
-                  <stop offset="0%" stop-color="#f2dfd0" stop-opacity="0.72"/>
-                  <stop offset="45%" stop-color="#d7b398" stop-opacity="0.22"/>
-                  <stop offset="100%" stop-color="#d7b398" stop-opacity="0"/>
-                </radialGradient>
-              </defs>
-              <rect width="1600" height="900" fill="url(#bsSkyAlpine)"/>
-              <rect width="1600" height="900" fill="url(#bsSunAlpine)"/>
-              <circle cx="1216" cy="248" r="38" fill="#f7e9dc" fill-opacity="0.88"/>
-            </svg>
+          <div class="bs-hero-scene" data-hero-scene="alpine">
+            <div class="bs-hero-layer" data-parallax-speed="0.10">
+              <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="bsSkyAlpine" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#141a22"/>
+                    <stop offset="48%" stop-color="#222d39"/>
+                    <stop offset="100%" stop-color="#364452"/>
+                  </linearGradient>
+                  <radialGradient id="bsSunAlpine" cx="76%" cy="28%" r="36%">
+                    <stop offset="0%" stop-color="#f2dfd0" stop-opacity="0.72"/>
+                    <stop offset="45%" stop-color="#d7b398" stop-opacity="0.22"/>
+                    <stop offset="100%" stop-color="#d7b398" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <rect width="1600" height="900" fill="url(#bsSkyAlpine)"/>
+                <rect width="1600" height="900" fill="url(#bsSunAlpine)"/>
+                <circle cx="1216" cy="248" r="38" fill="#f7e9dc" fill-opacity="0.88"/>
+              </svg>
+            </div>
+            <div class="bs-hero-layer" data-parallax-speed="0.24">
+              <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+                <path d="M0 540 L210 430 L390 485 L620 355 L860 460 L1080 320 L1320 420 L1600 340 L1600 900 L0 900 Z" fill="#1c2530"/>
+                <path d="M0 615 C240 540, 440 605, 720 515 C980 430, 1240 535, 1600 455 L1600 900 L0 900 Z" fill="#161e27" fill-opacity="0.88"/>
+              </svg>
+            </div>
+            <div class="bs-hero-layer" data-parallax-speed="0.38">
+              <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+                <path d="M0 680 C280 610, 560 700, 880 620 C1150 555, 1380 640, 1600 580 L1600 900 L0 900 Z" fill="#0d1116"/>
+                <line x1="80" y1="740" x2="1520" y2="740" stroke="#f8f7f3" stroke-opacity="0.12" stroke-width="1"/>
+              </svg>
+            </div>
           </div>
-          <div class="bs-hero-layer" data-parallax-speed="0.24">
-            <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-              <path d="M0 540 L210 430 L390 485 L620 355 L860 460 L1080 320 L1320 420 L1600 340 L1600 900 L0 900 Z" fill="#1c2530"/>
-              <path d="M0 615 C240 540, 440 605, 720 515 C980 430, 1240 535, 1600 455 L1600 900 L0 900 Z" fill="#161e27" fill-opacity="0.88"/>
-            </svg>
+          <div class="bs-hero-scene" data-hero-scene="basel" hidden>
+            <div class="bs-hero-layer" data-parallax-speed="0.10">
+              <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="bsSkyBasel" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#151619"/>
+                    <stop offset="55%" stop-color="#1e2126"/>
+                    <stop offset="100%" stop-color="#272b32"/>
+                  </linearGradient>
+                </defs>
+                <rect width="1600" height="900" fill="url(#bsSkyBasel)"/>
+                <circle cx="1240" cy="260" r="210" fill="#d9381e" fill-opacity="0.14"/>
+                <circle cx="1240" cy="260" r="118" fill="none" stroke="#f8f7f3" stroke-opacity="0.12" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <div class="bs-hero-layer" data-parallax-speed="0.24">
+              <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+                <g stroke="#f8f7f3" stroke-opacity="0.08" stroke-width="1">
+                  <line x1="240" y1="0" x2="240" y2="900"/>
+                  <line x1="560" y1="0" x2="560" y2="900"/>
+                  <line x1="880" y1="0" x2="880" y2="900"/>
+                  <line x1="1200" y1="0" x2="1200" y2="900"/>
+                  <line x1="0" y1="280" x2="1600" y2="280"/>
+                  <line x1="0" y1="540" x2="1600" y2="540"/>
+                </g>
+                <rect x="880" y="280" width="320" height="260" fill="#f8f7f3" fill-opacity="0.035"/>
+                <rect x="240" y="420" width="320" height="480" fill="#101216" fill-opacity="0.65"/>
+              </svg>
+            </div>
+            <div class="bs-hero-layer" data-parallax-speed="0.38">
+              <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+                <rect x="0" y="650" width="1600" height="250" fill="#0d0f13" fill-opacity="0.88"/>
+                <line x1="80" y1="650" x2="1520" y2="650" stroke="#d9381e" stroke-opacity="0.42" stroke-width="2"/>
+              </svg>
+            </div>
           </div>
-          <div class="bs-hero-layer" data-parallax-speed="0.38">
-            <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-              <path d="M0 680 C280 610, 560 700, 880 620 C1150 555, 1380 640, 1600 580 L1600 900 L0 900 Z" fill="#0d1116"/>
-              <line x1="80" y1="740" x2="1520" y2="740" stroke="#f8f7f3" stroke-opacity="0.12" stroke-width="1"/>
-            </svg>
+          <div class="bs-hero-scene" data-hero-scene="topology" hidden>
+            <div class="bs-hero-layer" data-parallax-speed="0.10">
+              <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="bsSkyTopo" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0c1218"/>
+                    <stop offset="60%" stop-color="#111c26"/>
+                    <stop offset="100%" stop-color="#152532"/>
+                  </linearGradient>
+                </defs>
+                <rect width="1600" height="900" fill="url(#bsSkyTopo)"/>
+                <circle cx="1160" cy="300" r="240" fill="#38bdf8" fill-opacity="0.08"/>
+              </svg>
+            </div>
+            <div class="bs-hero-layer" data-parallax-speed="0.24">
+              <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+                <g fill="none" stroke="#7dd3fc" stroke-opacity="0.18" stroke-width="1.2">
+                  <path d="M-40 420 Q 320 300 680 410 T 1640 360"/>
+                  <path d="M-40 500 Q 380 390 760 490 T 1640 450"/>
+                  <path d="M-40 580 Q 420 490 840 570 T 1640 530"/>
+                </g>
+                <g fill="#bae6fd" fill-opacity="0.45">
+                  <circle cx="380" cy="368" r="4"/>
+                  <circle cx="680" cy="410" r="5"/>
+                  <circle cx="1120" cy="392" r="4.5"/>
+                  <circle cx="1360" cy="468" r="4"/>
+                </g>
+              </svg>
+            </div>
+            <div class="bs-hero-layer" data-parallax-speed="0.38">
+              <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+                <path d="M0 700 L420 620 L920 660 L1320 590 L1600 630 L1600 900 L0 900 Z" fill="#0a1016" fill-opacity="0.92"/>
+                <line x1="80" y1="730" x2="1520" y2="730" stroke="#7dd3fc" stroke-opacity="0.16" stroke-width="1"/>
+              </svg>
+            </div>
           </div>
+          <img id="bsHeroCustomPhoto" class="bs-hero-photo-layer" alt="站点头图背景" hidden />
         </div>
         <div class="bs-hero-scrim" aria-hidden="true"></div>
         <div class="bs-hero-grid-overlay" aria-hidden="true"></div>
 
         <div class="bs-parallax-fg" id="bsParallaxFg">
           <div class="bs-coord-bar bs-parallax-meta tabular">
-            <span>BASEL EDITION · NO. 02 / 2026</span>
+            <span id="bsCoordLeft">BASEL EDITION · NO. 02 / 2026</span>
             <span class="bs-coord-clock">
-              <span>BEIJING ·</span>
+              <span id="bsCoordCity">BEIJING</span>
+              <span aria-hidden="true">·</span>
               <span class="clock-date" id="digitalDate">----年--月--日</span>
               <span class="bs-coord-time" id="digitalTime">--:--:--</span>
-              <span>· 晴 12°C</span>
+              <span aria-hidden="true">·</span>
+              <span id="bsCoordWeather">晴 12°C</span>
               <svg class="analog-clock-sr" viewBox="0 0 80 80" aria-hidden="true" hidden>
                 <line id="hourHand" x1="40" y1="40" x2="40" y2="22" />
                 <line id="minuteHand" x1="40" y1="40" x2="40" y2="16" />
                 <line id="secondHand" x1="40" y1="44" x2="40" y2="14" />
               </svg>
             </span>
-            <span>SERVERLESS · CLOUDFLARE D1</span>
+            <span id="bsCoordRight">SERVERLESS · CLOUDFLARE D1</span>
           </div>
 
           <div class="bs-parallax-bottom">
@@ -3342,7 +3419,7 @@
             <div class="bs-parallax-aside">
               <div class="bs-parallax-hud tabular" aria-hidden="true">
                 <span>PARALLAX</span>
-                <b>0.32×</b>
+                <b id="bsParallaxDepthHud">0.32×</b>
                 <span>·</span>
                 <b id="bsParallaxProgress">00%</b>
               </div>
@@ -3357,7 +3434,7 @@
         <div class="bs-hero-left">
           <div>
             <div class="bs-col-kicker" style="margin-bottom: 10px;">OVERVIEW · 档案索引</div>
-            <p class="bs-summary-lead">专注软路由、网络自动化与云原生 Serverless 实践，按瑞士时刻表索引归档每一篇技术手记。</p>
+            <p class="bs-summary-lead" id="bsSummaryLeadEl">专注软路由、网络自动化与云原生 Serverless 实践，按瑞士时刻表索引归档每一篇技术手记。</p>
           </div>
           <div class="bs-hero-metrics tabular">
             <div><span class="bs-metric-val" id="bsMetricPosts">05</span><span class="bs-metric-lbl">Published Notes</span></div>
@@ -4788,6 +4865,18 @@
     function revealPostSplashView() {
       splashRevealed = true;
       gateForceLoginForm = false;
+      let authGateOff = false;
+      try { authGateOff = localStorage.getItem("xxoxovx-auth-gate-enabled") === "0"; } catch {}
+      if (authGateOff) {
+        if (typeof unlockAuthGateToHome === "function") {
+          unlockAuthGateToHome();
+        } else {
+          const pageShell = document.getElementById("top");
+          document.body.classList.remove("is-auth-gate");
+          if (pageShell) { pageShell.inert = false; pageShell.classList.remove("is-expand-prep"); }
+        }
+        return;
+      }
       const pageShell = document.getElementById("top");
       document.body.classList.add("is-auth-gate");
       if (pageShell) pageShell.classList.add("is-expand-prep");
@@ -4804,7 +4893,13 @@
 
     (function initIntroSplash() {
       const splash = document.getElementById("introSplash");
-      if (!splash) {
+      let splashOff = false;
+      try { splashOff = localStorage.getItem("xxoxovx-splash-enabled") === "0"; } catch {}
+      if (!splash || splashOff) {
+        if (splash) {
+          splash.classList.add("is-done");
+          splash.style.display = "none";
+        }
         revealPostSplashView();
         return;
       }
@@ -4941,12 +5036,14 @@
     });
     if (darkModeSwitch) {
       darkModeSwitch.addEventListener("click", () => {
+        localStorage.setItem("xxoxovx-theme-manual", "1");
         const currentEffective = resolveTheme(currentThemeMode);
         toggleThemeWithCircle(currentEffective === "dark" ? "light" : "dark", darkModeSwitch);
       });
     }
     if (followSystemBtn) {
       followSystemBtn.addEventListener("click", () => {
+        localStorage.setItem("xxoxovx-theme-manual", "1");
         toggleThemeWithCircle("system", followSystemBtn);
       });
     }
@@ -5070,6 +5167,24 @@
           applyPalette(remotePal);
         }
       }
+      if (profile.defaultTheme && VALID_MODES.has(profile.defaultTheme)) {
+        const lastThemeSeen = localStorage.getItem("xxoxovx-site-theme-seen");
+        const manualTheme = localStorage.getItem("xxoxovx-theme-manual") === "1";
+        if (profile.defaultTheme !== lastThemeSeen || !manualTheme) {
+          localStorage.setItem("xxoxovx-site-theme-seen", profile.defaultTheme);
+          if (profile.defaultTheme !== lastThemeSeen) localStorage.removeItem("xxoxovx-theme-manual");
+          applyThemeMode(profile.defaultTheme);
+        }
+      }
+      if (profile.splashEnabled !== undefined) {
+        try { localStorage.setItem("xxoxovx-splash-enabled", profile.splashEnabled === false ? "0" : "1"); } catch {}
+      }
+      if (profile.authGateEnabled !== undefined) {
+        try { localStorage.setItem("xxoxovx-auth-gate-enabled", profile.authGateEnabled === false ? "0" : "1"); } catch {}
+        if (profile.authGateEnabled === false && document.body.classList.contains("is-auth-gate") && typeof unlockAuthGateToHome === "function") {
+          unlockAuthGateToHome();
+        }
+      }
       if (isSiteDefault || !siteProfile) siteProfile = JSON.parse(JSON.stringify(profile));
       currentProfile = profile;
       if (isSiteDefault && typeof isLocalPreview !== "undefined" && isLocalPreview) {
@@ -5092,6 +5207,47 @@
       document.getElementById("heroKickerText").textContent = profile.heroKicker || "";
       document.getElementById("heroTitleEl").textContent = profile.heroTitle || "";
       document.getElementById("heroSubEl").textContent = profile.heroSub || "";
+
+      // 75svh 视差头图与顶部坐标栏完整控制
+      const heroEl = document.getElementById("bsParallaxHero");
+      if (heroEl) {
+        heroEl.hidden = profile.heroEnabled === false;
+        const rawScene = String(profile.heroScene || "alpine");
+        const customUrl = safeImgUrl(profile.heroImage || "");
+        const useCustom = rawScene === "custom" && Boolean(customUrl);
+        const activeScene = /^(alpine|basel|topology)$/.test(rawScene) ? rawScene : "alpine";
+        heroEl.classList.toggle("has-custom-photo", useCustom);
+        heroEl.querySelectorAll(".bs-hero-scene").forEach((node) => {
+          node.hidden = useCustom || node.dataset.heroScene !== activeScene;
+        });
+        const photoEl = document.getElementById("bsHeroCustomPhoto");
+        if (photoEl) {
+          if (useCustom) {
+            photoEl.src = customUrl;
+            photoEl.hidden = false;
+          } else {
+            photoEl.hidden = true;
+            photoEl.removeAttribute("src");
+          }
+        }
+        const parallaxOn = profile.heroParallaxEnabled !== false;
+        const strengthNum = Number(profile.heroParallaxStrength);
+        const strength = Number.isFinite(strengthNum) && strengthNum > 0 ? strengthNum : 1.0;
+        window.__bsParallaxConfig = { enabled: parallaxOn, strength };
+        const hudDepth = document.getElementById("bsParallaxDepthHud");
+        if (hudDepth) hudDepth.textContent = parallaxOn ? `${(0.32 * strength).toFixed(2)}×` : "STATIC";
+        if (typeof window.__bsSyncParallax === "function") window.__bsSyncParallax();
+      }
+      const coordLeftEl = document.getElementById("bsCoordLeft");
+      const coordRightEl = document.getElementById("bsCoordRight");
+      const coordCityEl = document.getElementById("bsCoordCity");
+      const coordWeatherEl = document.getElementById("bsCoordWeather");
+      const summaryLeadEl = document.getElementById("bsSummaryLeadEl");
+      if (coordLeftEl && profile.coordLeft !== undefined) coordLeftEl.textContent = profile.coordLeft || "BASEL EDITION · NO. 02 / 2026";
+      if (coordRightEl && profile.coordRight !== undefined) coordRightEl.textContent = profile.coordRight || "SERVERLESS · CLOUDFLARE D1";
+      if (coordCityEl && profile.coordCity !== undefined) coordCityEl.textContent = profile.coordCity || "BEIJING";
+      if (coordWeatherEl && profile.coordWeather !== undefined) coordWeatherEl.textContent = profile.coordWeather || "晴 12°C";
+      if (summaryLeadEl && profile.summaryLead !== undefined) summaryLeadEl.textContent = profile.summaryLead || "专注软路由、网络自动化与云原生 Serverless 实践，按瑞士时刻表索引归档每一篇技术手记。";
       const ftTitle = document.getElementById("footerTitleEl");
       const ftDesc = document.getElementById("footerDescEl");
       const ftBadge = document.getElementById("footerBadgeEl");
@@ -7731,14 +7887,18 @@ async function fetchCurrentUser() {
         const masthead = document.getElementById("siteMasthead");
         const homePage = document.getElementById("homePage");
         const hudProgress = document.getElementById("bsParallaxProgress");
+        const customPhoto = document.getElementById("bsHeroCustomPhoto");
         if (!hero || !fg) return;
-        const layers = Array.from(hero.querySelectorAll("[data-parallax-speed]"));
         const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
         let rafPending = false;
 
         function update() {
           rafPending = false;
           const homeVisible = homePage && !homePage.classList.contains("is-hidden");
+          if (hero.hidden) {
+            if (masthead) masthead.classList.remove("is-over-hero");
+            return;
+          }
           const y = window.scrollY || window.pageYOffset || 0;
           const h = hero.offsetHeight || 600;
           if (masthead) {
@@ -7747,13 +7907,27 @@ async function fetchCurrentUser() {
           if (!homeVisible) return;
           const progress = Math.max(0, Math.min(1, y / h));
           if (hudProgress) hudProgress.textContent = `${String(Math.round(progress * 100)).padStart(2, "0")}%`;
-          if ((reduced && reduced.matches) || y > h + 40) return;
-
+          const cfg = window.__bsParallaxConfig || { enabled: true, strength: 1.0 };
+          const layers = hero.querySelectorAll(".bs-hero-scene:not([hidden]) [data-parallax-speed]");
+          if (!cfg.enabled || (reduced && reduced.matches)) {
+            for (let i = 0; i < layers.length; i++) layers[i].style.transform = "translate3d(0, 0, 0)";
+            if (customPhoto && !customPhoto.hidden) customPhoto.style.transform = "translate3d(0, 0, 0) scale(1.02)";
+            fg.style.transform = "translate3d(0, 0, 0)";
+            fg.style.opacity = "1";
+            return;
+          }
+          if (y > h + 40) return;
+          const mult = Number.isFinite(cfg.strength) ? cfg.strength : 1.0;
           for (let i = 0; i < layers.length; i++) {
-            const speed = parseFloat(layers[i].dataset.parallaxSpeed || "0.2");
+            const speed = parseFloat(layers[i].dataset.parallaxSpeed || "0.2") * mult;
             layers[i].style.transform = `translate3d(0, ${(y * speed).toFixed(2)}px, 0)`;
           }
-          fg.style.transform = `translate3d(0, ${(-y * 0.14).toFixed(2)}px, 0)`;
+          if (customPhoto && !customPhoto.hidden) {
+            const shift = (y * 0.24 * mult).toFixed(2);
+            const scale = (1.06 + progress * 0.04 * mult).toFixed(3);
+            customPhoto.style.transform = `translate3d(0, ${shift}px, 0) scale(${scale})`;
+          }
+          fg.style.transform = `translate3d(0, ${(-y * 0.14 * mult).toFixed(2)}px, 0)`;
           fg.style.opacity = Math.max(0, 1 - progress * 0.72).toFixed(3);
         }
 
@@ -7763,6 +7937,7 @@ async function fetchCurrentUser() {
             requestAnimationFrame(update);
           }
         }
+        window.__bsSyncParallax = update;
         window.addEventListener("scroll", onScroll, { passive: true });
         window.addEventListener("resize", onScroll, { passive: true });
         if (homePage) {
