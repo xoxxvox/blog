@@ -3119,7 +3119,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="./cream-theme.css?v=swiss-grid8" />
+  <link rel="stylesheet" href="./cream-theme.css?v=swiss-grid9" />
 </head>
 <body>
   <canvas id="appleMeshCanvas" aria-hidden="true"></canvas>
@@ -3815,6 +3815,20 @@
 
   <!-- Auth Modal -->
   <div class="contact-modal-backdrop" id="authModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" aria-hidden="true">
+    <header class="auth-gate-header" aria-label="站点页眉">
+      <div class="auth-gate-brand">
+        <img class="auth-gate-logo" id="authGateLogoImg" src="./assets/site-logo.png" alt="" width="28" height="28" />
+        <div class="auth-gate-brand-text">
+          <span class="auth-gate-brand-title" id="authGateBrandTitle" translate="no">XXOXOVX · BLOG</span>
+          <span class="auth-gate-brand-sub" id="authGateBrandSub">Notes &amp; Tech</span>
+        </div>
+      </div>
+      <div class="auth-gate-meta">
+        <span class="auth-gate-status"><i aria-hidden="true"></i><span id="authGateStatusBadge">Serverless 运行中</span></span>
+        <span class="auth-gate-clock tabular" id="authGateClock" aria-label="当前时间">--:--:--</span>
+        <button class="tactile-btn auth-gate-theme-btn" id="authGateThemeBtn" type="button" aria-label="切换浅色或深色外观">深色模式</button>
+      </div>
+    </header>
     <div class="contact-modal is-robot-card auth-split-modal" id="authModalCard" tabindex="-1">
       <div class="robot-buddy" id="robotBuddy" aria-hidden="true">
         <div class="robot-bubble" id="robotBubbleText">哔哔，是谁在那里？</div>
@@ -3873,7 +3887,34 @@
           <div class="auth-split-copy">
             <p class="auth-split-kicker tabular" translate="no">EDITORIAL ARCHIVE</p>
             <h4 class="auth-split-headline" translate="no">XXOXOVX<span class="auth-split-dot">.</span></h4>
-            <p class="auth-split-desc">记录软路由折腾、网络自动化与云原生 Serverless 实践。登录后可参与评论交流并同步个人资料。</p>
+            <p class="auth-split-desc" id="authSplitDesc">记录软路由折腾、网络自动化与云原生 Serverless 实践。登录后可参与评论交流并同步个人资料。</p>
+          </div>
+          <div class="auth-split-metrics tabular" aria-label="档案库实时统计">
+            <div class="auth-metric-cell">
+              <span class="auth-metric-val" id="authStatPosts">--</span>
+              <span class="auth-metric-lbl">篇手记</span>
+            </div>
+            <div class="auth-metric-cell">
+              <span class="auth-metric-val" id="authStatFeatured">--</span>
+              <span class="auth-metric-lbl">篇精选</span>
+            </div>
+            <div class="auth-metric-cell">
+              <span class="auth-metric-val" id="authStatCats">4</span>
+              <span class="auth-metric-lbl">个栏目</span>
+            </div>
+          </div>
+          <div class="auth-split-latest" id="authSplitLatestBox">
+            <div class="auth-latest-head tabular">
+              <span translate="no">LATEST ENTRY</span>
+              <span id="authSplitLatestDate">2026</span>
+            </div>
+            <p class="auth-latest-title" id="authSplitLatestTitle">正在同步最新技术档案…</p>
+          </div>
+          <div class="auth-split-topics" aria-label="收录栏目">
+            <span class="auth-topic-tag">科学网络</span>
+            <span class="auth-topic-tag">小众软件</span>
+            <span class="auth-topic-tag">网站优选</span>
+            <span class="auth-topic-tag">技术手记</span>
           </div>
           <div class="auth-split-foot tabular" translate="no">
             <span class="auth-split-pill">X26 // AUTH</span>
@@ -3962,6 +4003,16 @@
               </div>
               <button class="modal-btn modal-btn-primary auth-submit" id="authSubmitBtn" type="submit">登录</button>
             </form>
+            <div class="auth-form-footnote" aria-label="账号说明">
+              <div class="auth-footnote-item">
+                <span class="auth-footnote-dot" aria-hidden="true"></span>
+                <span>支持邮箱验证码自助注册，登录状态跨刷新保持 7 天</span>
+              </div>
+              <div class="auth-footnote-item">
+                <span class="auth-footnote-dot" aria-hidden="true"></span>
+                <span>登录后解锁完整技术手记、评论互动与个人资料同步</span>
+              </div>
+            </div>
           </div>
           <div id="authForgotView" style="width: 100%; display: none; flex-direction: column; gap: 12px;">
             <form class="auth-form" id="forgotForm" novalidate>
@@ -3994,6 +4045,10 @@
         </div>
       </div>
     </div>
+    <footer class="auth-gate-footer tabular" aria-label="站点页脚">
+      <span id="authGateFooterCopy">© 2026 XXOXOVX Blog · All rights reserved</span>
+      <span class="auth-gate-footer-right" translate="no">SWISS 12-COL · CLOUDFLARE D1 + R2 · TAB TO NAVIGATE</span>
+    </footer>
   </div>
 
   <!-- Switch Account Modal -->
@@ -4365,7 +4420,10 @@
       const now = new Date();
       const pad = (n) => String(n).padStart(2, "0");
       const h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
-      document.getElementById("digitalTime").textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
+      const timeStr = `${pad(h)}:${pad(m)}:${pad(s)}`;
+      document.getElementById("digitalTime").textContent = timeStr;
+      const gateClock = document.getElementById("authGateClock");
+      if (gateClock) gateClock.textContent = timeStr;
       const weekdays = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
       document.getElementById("digitalDate").textContent = `${now.getFullYear()}年${pad(now.getMonth() + 1)}月${pad(now.getDate())}日 ${weekdays[now.getDay()]}`;
       document.getElementById("hourHand").setAttribute("transform", `rotate(${(h % 12) * 30 + m * 0.5} 40 40)`);
@@ -4960,6 +5018,14 @@
       document.getElementById("brandTitleEl").textContent = normalizedSiteTitle;
       const authSplitBrandEl = document.getElementById("authSplitBrandTitle");
       if (authSplitBrandEl) authSplitBrandEl.textContent = normalizedSiteTitle;
+      const authGateBrandEl = document.getElementById("authGateBrandTitle");
+      if (authGateBrandEl) authGateBrandEl.textContent = normalizedSiteTitle;
+      const authGateSubEl = document.getElementById("authGateBrandSub");
+      if (authGateSubEl) authGateSubEl.textContent = profile.siteSub || "Notes & Tech";
+      const authGateLogoEl = document.getElementById("authGateLogoImg");
+      if (authGateLogoEl && profile.siteLogo) authGateLogoEl.src = profile.siteLogo;
+      const authSplitDescEl = document.getElementById("authSplitDesc");
+      if (authSplitDescEl && profile.heroSub) authSplitDescEl.textContent = profile.heroSub;
       document.getElementById("brandSubEl").textContent = profile.siteSub || "";
       document.getElementById("heroKickerText").textContent = profile.heroKicker || "";
       document.getElementById("heroTitleEl").textContent = profile.heroTitle || "";
@@ -4972,6 +5038,10 @@
       if (ftDesc && profile.footerDesc !== undefined) ftDesc.textContent = profile.footerDesc;
       if (ftBadge && profile.footerBadge !== undefined) ftBadge.textContent = profile.footerBadge;
       if (ftCopy && profile.footerCopyright !== undefined) ftCopy.textContent = profile.footerCopyright;
+      const authGateBadgeEl = document.getElementById("authGateStatusBadge");
+      if (authGateBadgeEl && profile.footerBadge !== undefined) authGateBadgeEl.textContent = profile.footerBadge || "Serverless 运行中";
+      const authGateCopyEl = document.getElementById("authGateFooterCopy");
+      if (authGateCopyEl && profile.footerCopyright !== undefined) authGateCopyEl.textContent = profile.footerCopyright;
 
       // 顶部公告栏
       const annBar = document.getElementById("siteAnnouncementBar");
@@ -5068,8 +5138,34 @@
     }
 
     function updateFooterStats() {
+      const featuredCount = POSTS.filter((p) => p.featured).length;
+      const catCount = new Set(POSTS.map((p) => p.category).filter(Boolean)).size || 4;
       document.getElementById("footerPostCount").textContent = `${POSTS.length} 篇手记`;
-      document.getElementById("footerFeaturedCount").textContent = `${POSTS.filter((p) => p.featured).length} 篇精选`;
+      document.getElementById("footerFeaturedCount").textContent = `${featuredCount} 篇精选`;
+      const statPosts = document.getElementById("authStatPosts");
+      const statFeatured = document.getElementById("authStatFeatured");
+      const statCats = document.getElementById("authStatCats");
+      if (statPosts) statPosts.textContent = String(POSTS.length).padStart(2, "0");
+      if (statFeatured) statFeatured.textContent = String(featuredCount).padStart(2, "0");
+      if (statCats) statCats.textContent = String(catCount);
+      const latest = POSTS[0];
+      const latestTitleEl = document.getElementById("authSplitLatestTitle");
+      const latestDateEl = document.getElementById("authSplitLatestDate");
+      if (latest && latestTitleEl) latestTitleEl.textContent = latest.title || "最新技术手记";
+      if (latest && latestDateEl) latestDateEl.textContent = latest.date || "2026";
+    }
+    const authGateThemeBtn = document.getElementById("authGateThemeBtn");
+    if (authGateThemeBtn) {
+      const syncGateThemeLabel = () => {
+        const eff = resolveTheme(currentThemeMode);
+        authGateThemeBtn.textContent = eff === "dark" ? "浅色模式" : "深色模式";
+      };
+      syncGateThemeLabel();
+      authGateThemeBtn.addEventListener("click", () => {
+        const eff = resolveTheme(currentThemeMode);
+        toggleThemeWithCircle(eff === "dark" ? "light" : "dark", authGateThemeBtn);
+        setTimeout(syncGateThemeLabel, 40);
+      });
     }
 
     // Carousel & Articles
