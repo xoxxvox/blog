@@ -3119,7 +3119,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="./cream-theme.css?v=swiss-arch11" />
+  <link rel="stylesheet" href="./cream-theme.css?v=swiss-basel2" />
 </head>
 <body>
   <canvas id="appleMeshCanvas" aria-hidden="true"></canvas>
@@ -3145,9 +3145,24 @@
       <span class="site-announcement-text" id="siteAnnouncementText"></span>
       <a class="site-announcement-link" id="siteAnnouncementLink" target="_blank" rel="noopener noreferrer" hidden>查看详情 ↗</a>
     </div>
-    <header class="top-bar arch-top-bar">
+    <div class="bs-coord-bar tabular">
+      <span>BASEL EDITION · NO. 02 / 2026</span>
+      <span class="bs-coord-clock">
+        <span>BEIJING ·</span>
+        <span class="clock-date" id="digitalDate">----年--月--日</span>
+        <span class="bs-coord-time" id="digitalTime">--:--:--</span>
+        <span>· 晴 12°C</span>
+        <svg class="analog-clock-sr" viewBox="0 0 80 80" aria-hidden="true" hidden>
+          <line id="hourHand" x1="40" y1="40" x2="40" y2="22" />
+          <line id="minuteHand" x1="40" y1="40" x2="40" y2="16" />
+          <line id="secondHand" x1="40" y1="44" x2="40" y2="14" />
+        </svg>
+      </span>
+      <span>SERVERLESS · CLOUDFLARE D1</span>
+    </div>
+    <header class="top-bar bs-masthead">
       <div class="brand" id="brandBtn" tabindex="0" role="button" aria-label="返回首页">
-        <div class="brand-icon arch-brand-mark">
+        <div class="brand-icon bs-brand-mark">
           <img id="brandLogoImg" src="./assets/site-logo.png" alt="XXOXOVX Logo" onerror="this.onerror=null;this.src='./assets/site-logo.png';" />
         </div>
         <div class="brand-text">
@@ -3156,25 +3171,7 @@
         </div>
       </div>
 
-      <nav class="category-bar arch-num-nav" id="categoryBar" aria-label="文章分类">
-        <div class="cat-indicator" id="catIndicator" aria-hidden="true"></div>
-        <button class="cat-pill is-active" type="button" data-filter="all"><span class="cat-num tabular">01</span><span class="cat-label">最新动态</span></button>
-        <button class="cat-pill" type="button" data-filter="科学网络"><span class="cat-num tabular">02</span><span class="cat-label">科学网络</span></button>
-        <button class="cat-pill" type="button" data-filter="小众软件"><span class="cat-num tabular">03</span><span class="cat-label">小众软件</span></button>
-        <button class="cat-pill" type="button" data-filter="网站优选"><span class="cat-num tabular">04</span><span class="cat-label">网站优选</span></button>
-        <button class="cat-pill" type="button" data-filter="技术手记"><span class="cat-num tabular">05</span><span class="cat-label">技术手记</span></button>
-      </nav>
-
       <div class="top-controls">
-        <div class="top-clock-readout tabular" aria-label="实时时钟与天气">
-          <span class="top-clock-loc">北京 / 晴 12°C</span>
-          <span class="top-clock-time" id="digitalTime">--:--:--</span>
-          <svg class="analog-clock-sr" viewBox="0 0 80 80" aria-hidden="true" hidden>
-            <line id="hourHand" x1="40" y1="40" x2="40" y2="22" />
-            <line id="minuteHand" x1="40" y1="40" x2="40" y2="16" />
-            <line id="secondHand" x1="40" y1="44" x2="40" y2="14" />
-          </svg>
-        </div>
         <div class="appearance-wrap" id="appearanceWrap">
           <button class="tactile-btn theme-btn" id="appearanceBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="外观设置" title="外观设置">
             <svg class="icon-morph" id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -3292,167 +3289,142 @@
       </div>
     </header>
 
-    <div class="home-page arch-home-page" id="homePage">
-      <!-- Above-the-Fold Coordinates Strip -->
-      <div class="arch-meta-strip tabular">
-        <span>软路由 · 网络自动化 · SERVERLESS</span>
-        <span class="hero-kicker arch-kicker">
-          <span class="kicker-dot" aria-hidden="true"></span>
-          <span id="heroKickerText">Tech Archive · 2026</span>
-        </span>
-        <span class="clock-date tabular" id="digitalDate">----年--月--日</span>
-      </div>
-
-      <!-- Monumental Architectural Swiss Hero -->
-      <section class="hero-card arch-hero" aria-label="站点概览">
-        <div class="arch-hero-copy">
-          <h1 class="hero-title arch-giant-title" id="heroTitleEl">XXOXOVX 的个人技术档案</h1>
-          <p class="hero-sub arch-hero-sub" id="heroSubEl">记录软路由折腾、网络自动化与云原生 Serverless 实践，在纯净通透的秩序感中保持克制而高效的数字生活。</p>
-        </div>
-
-        <div class="constructivist-stage" aria-hidden="true">
-          <svg class="constructivist-svg" viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <g stroke="var(--hairline)" stroke-width="1">
-              <line x1="20" y1="60" x2="400" y2="60" />
-              <line x1="20" y1="170" x2="400" y2="170" />
-              <line x1="20" y1="280" x2="400" y2="280" />
-              <line x1="120" y1="10" x2="120" y2="330" />
-              <line x1="240" y1="10" x2="240" y2="330" />
-              <line x1="360" y1="10" x2="360" y2="330" />
-            </g>
-            <circle cx="290" cy="126" r="102" fill="var(--accent)" />
-            <rect x="120" y="170" width="144" height="148" fill="var(--text-primary)" />
-            <line x1="120" y1="170" x2="400" y2="170" stroke="var(--text-primary)" stroke-width="1.6" />
-            <rect x="264" y="244" width="74" height="74" fill="var(--bg-page)" stroke="var(--text-primary)" stroke-width="1.4" />
-            <text x="266" y="236" fill="var(--text-primary)" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600">±0.000</text>
-            <text x="128" y="308" fill="var(--bg-page)" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">A—A</text>
-          </svg>
-        </div>
-      </section>
-
-      <!-- Bottom-of-Fold 4-Column Architectural Strip -->
-      <section class="fold-strip" aria-label="核心信息速览">
-        <div class="fold-col">
-          <span class="fold-k">01 / 关于</span>
-          <p class="fold-v">XXOXOVX（SoxMoox），全栈开发与网络自动化实践者，记录克制高效的数字生活。<a href="#authorSection" class="fold-link"> 档案 →</a></p>
-        </div>
-        <div class="fold-col">
-          <span class="fold-k">02 / 精选</span>
-          <p class="fold-v">收录精选深度技术手记、固件编译与极简工具推荐。<a href="#carouselBox" class="fold-link"> 查看 →</a></p>
-        </div>
-        <div class="fold-col">
-          <span class="fold-k">03 / 归档</span>
-          <p class="fold-v">按科学网络、小众软件、网站优选与技术手记分类检索全部文章。<a href="#publicPostsPanel" class="fold-link"> 检索 →</a></p>
-        </div>
-        <div class="fold-col">
-          <span class="fold-k">04 / 联系</span>
-          <p class="fold-v">开放 QQ / WeChat / Telegram / X / Email 交流，Serverless 持续运行。<a href="#contactSection" class="fold-link"> 联系 →</a></p>
-        </div>
-      </section>
-
-      <div class="main-grid arch-main-flow">
-        <main class="right-col arch-main-col" id="mainContent" tabindex="-1">
-          <!-- Featured Spotlight Band -->
-          <section class="arch-section-block" aria-label="精选手记">
-            <div class="arch-sec-head">
-              <h2 class="arch-sec-title">精选手记 · SPOTLIGHT</h2>
-              <div class="arch-spot-actions">
-                <button class="tactile-btn carousel-nav carousel-prev arch-nav-btn" id="carouselPrev" type="button" aria-label="上一篇精选">← 上一篇</button>
-                <button class="tactile-btn carousel-nav carousel-next arch-nav-btn" id="carouselNext" type="button" aria-label="下一篇精选">下一篇 →</button>
-              </div>
-            </div>
-
-            <div class="carousel-box arch-spotlight" id="carouselBox" tabindex="0" role="button">
-              <div class="carousel-content arch-spot-body">
-                <span class="carousel-badge tabular" id="carouselBadge">精选手记 · 1 / 2</span>
-                <h2 class="carousel-title" id="carouselTitle">优质极简站点与轻量工具推荐</h2>
-                <p class="carousel-desc" id="carouselDesc">精选兼具美学质感与高效实用性的 Web 应用程序与设计灵感库。</p>
-                <span class="carousel-meta tabular" id="carouselDate">2026-11-03</span>
-              </div>
-              <div class="arch-spot-cta" aria-hidden="true">阅读全文 →</div>
-            </div>
-          </section>
-
-          <!-- Public Posts Timetable Archive -->
-          <section class="surface content-panel arch-section-block" id="publicPostsPanel">
-            <div class="panel-header arch-sec-head">
-              <h2 class="panel-title arch-sec-title" style="margin:0;"><span id="panelTitleText">最新动态 · 最新发布</span></h2>
-              <div class="search-pill arch-search-box">
-                <span class="search-icon" aria-hidden="true">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
-                  </svg>
-                </span>
-                <input type="search" class="search-input" id="searchInput" name="blog_search_query" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" readonly onfocus="this.removeAttribute('readonly')" placeholder="搜索文章标题或简介" aria-label="搜索文章" />
-                <span class="keycap">Ctrl K</span>
-              </div>
-            </div>
-
-            <div class="articles-grid" id="articlesGrid"></div>
-            <div class="pagination-bar" id="paginationBar">
-              <div class="pagination-group">
-                <button class="tactile-btn page-btn" id="prevPageBtn" type="button">上一页</button>
-                <span class="page-info tabular" id="pageIndicatorText">1 / 1</span>
-                <button class="tactile-btn page-btn" id="nextPageBtn" type="button">下一页</button>
-              </div>
-              <div class="pagination-group">
-                <span>跳转第</span>
-                <input class="page-jump-input" id="jumpPageInput" type="number" min="1" value="1" aria-label="跳转页码" />
-                <span>页</span>
-                <button class="tactile-btn page-btn" id="jumpPageBtn" type="button">跳转</button>
-              </div>
-            </div>
-          </section>
-        </main>
-
-        <!-- Author Dossier & Contacts Architectural Band -->
-        <aside class="left-col arch-dossier-band" id="authorSection" aria-label="个人档案与联系方式">
-          <section class="surface profile-card arch-profile-card" aria-label="个人简介">
-            <div class="arch-dossier-kicker">DOSSIER · 个人档案</div>
-            <div class="profile-head">
-              <div class="avatar-ring">
-                <img id="profileAvatarImg" src="./assets/site-logo.png" alt="XXOXOVX 头像" onerror="this.onerror=null;this.src='./assets/site-logo.png';" />
-              </div>
-              <div class="profile-head-meta">
-                <div class="profile-name" id="profileNameEl">XXOXOVX</div>
-                <div class="profile-tags" id="profileTagsEl" hidden></div>
-              </div>
-            </div>
-            <figure class="profile-photo-frame" id="profilePhotoFrame">
-              <img id="profilePhotoImg" alt="个人照片" loading="lazy" />
-              <figcaption id="profilePhotoCaption"></figcaption>
-            </figure>
-            <div class="info-list" id="profileInfoList">
-              <div class="info-row"><span class="info-key">姓名</span><span class="info-val" id="infoNameVal">SoxMoox</span></div>
-              <div class="info-row"><span class="info-key">性别</span><span class="info-val" id="infoGenderVal">男</span></div>
-              <div class="info-row"><span class="info-key">年龄</span><span class="info-val tabular" id="infoAgeVal">27 岁</span></div>
-            </div>
-          </section>
-
-          <section class="surface contact-card arch-contact-card" id="contactSection" aria-label="联系方式">
-            <div class="arch-dossier-kicker">CONTACTS · 联系方式</div>
-            <div class="card-heading">保持联系</div>
-            <div class="contact-list" id="contactListEl"></div>
-          </section>
-        </aside>
-      </div>
-
-      <footer class="surface footer-card arch-footer">
-        <div class="footer-top">
+    <div class="home-page bs-home-page" id="homePage">
+      <!-- Band 1: Asymmetric 7:5 Broadsheet Hero + Inverted Spotlight -->
+      <section class="hero-card bs-hero-band" aria-label="站点概览与精选手记">
+        <div class="bs-hero-left">
           <div>
-            <div class="brand-title" id="footerTitleEl" style="margin-bottom: 4px;">XXOXOVX Blog · 数字生活档案</div>
+            <div class="hero-kicker bs-kicker">
+              <span class="kicker-dot" aria-hidden="true"></span>
+              <span id="heroKickerText">Tech Archive · 2026</span>
+            </div>
+            <h1 class="hero-title bs-hero-title" id="heroTitleEl">XXOXOVX 的个人技术档案</h1>
+            <p class="hero-sub bs-hero-sub" id="heroSubEl">记录软路由折腾、网络自动化与云原生 Serverless 实践，在纯净通透的秩序感中保持克制而高效的数字生活。</p>
+          </div>
+          <div class="bs-hero-metrics tabular">
+            <div><span class="bs-metric-val" id="bsMetricPosts">05</span><span class="bs-metric-lbl">Published Notes</span></div>
+            <div><span class="bs-metric-val" id="bsMetricFeatured">02</span><span class="bs-metric-lbl">Featured Picks</span></div>
+            <div><span class="bs-metric-val">04</span><span class="bs-metric-lbl">Active Topics</span></div>
+          </div>
+        </div>
+
+        <aside class="carousel-box bs-spotlight" id="carouselBox" tabindex="0" role="button" aria-label="精选手记">
+          <div class="bs-spot-head">
+            <span class="carousel-badge tabular" id="carouselBadge">SPOTLIGHT · 01 / 02</span>
+            <div class="bs-spot-nav">
+              <button class="bs-inv-btn carousel-nav carousel-prev" id="carouselPrev" type="button" aria-label="上一篇精选">←</button>
+              <button class="bs-inv-btn carousel-nav carousel-next" id="carouselNext" type="button" aria-label="下一篇精选">→</button>
+            </div>
+          </div>
+          <div class="carousel-content bs-spot-body">
+            <h2 class="carousel-title" id="carouselTitle">优质极简站点与轻量工具推荐</h2>
+            <p class="carousel-desc" id="carouselDesc">精选兼具美学质感与高效实用性的 Web 应用程序与设计灵感库。</p>
+          </div>
+          <div class="bs-spot-foot">
+            <span class="carousel-meta tabular" id="carouselDate">2026-11-03</span>
+            <span class="bs-inv-cta" aria-hidden="true">阅读全文 →</span>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Band 2: Filter & Search Strip -->
+      <section class="bs-filter-band" aria-label="分类筛选与搜索">
+        <nav class="category-bar bs-cat-strip" id="categoryBar" aria-label="文章分类">
+          <div class="cat-indicator" id="catIndicator" aria-hidden="true"></div>
+          <button class="cat-pill is-active" type="button" data-filter="all">最新动态</button>
+          <button class="cat-pill" type="button" data-filter="科学网络">科学网络</button>
+          <button class="cat-pill" type="button" data-filter="小众软件">小众软件</button>
+          <button class="cat-pill" type="button" data-filter="网站优选">网站优选</button>
+          <button class="cat-pill" type="button" data-filter="技术手记">技术手记</button>
+        </nav>
+        <div class="search-pill bs-search-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+            </svg>
+          </span>
+          <input type="search" class="search-input" id="searchInput" name="blog_search_query" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" readonly onfocus="this.removeAttribute('readonly')" placeholder="搜索文章标题或简介…" aria-label="搜索文章" />
+          <span class="keycap">Ctrl K</span>
+        </div>
+      </section>
+
+      <!-- Band 3: Full-Width Swiss Railway Timetable Index -->
+      <main class="right-col bs-archive-main" id="mainContent" tabindex="-1">
+        <section class="surface content-panel bs-archive-section" id="publicPostsPanel">
+          <div class="panel-header bs-panel-head">
+            <h2 class="panel-title bs-panel-title"><span id="panelTitleText">最新动态 · 最新发布</span></h2>
+            <span class="bs-panel-count tabular" id="bsEntryCount">05 ENTRIES</span>
+          </div>
+          <div class="bs-tt-head tabular" aria-hidden="true">
+            <span>NO.</span>
+            <span>DATE</span>
+            <span>TOPIC</span>
+            <span>TITLE &amp; ABSTRACT</span>
+            <span style="text-align:right;">LENGTH</span>
+          </div>
+          <div class="articles-grid bs-timetable" id="articlesGrid"></div>
+          <div class="pagination-bar bs-pagination" id="paginationBar">
+            <div class="pagination-group">
+              <button class="tactile-btn page-btn" id="prevPageBtn" type="button">上一页</button>
+              <span class="page-info tabular" id="pageIndicatorText">1 / 1</span>
+              <button class="tactile-btn page-btn" id="nextPageBtn" type="button">下一页</button>
+            </div>
+            <div class="pagination-group">
+              <span>跳转第</span>
+              <input class="page-jump-input" id="jumpPageInput" type="number" min="1" value="1" aria-label="跳转页码" />
+              <span>页</span>
+              <button class="tactile-btn page-btn" id="jumpPageBtn" type="button">跳转</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Band 4: 3-Column Broadsheet Colophon (Author + Contacts + Site Meta) -->
+      <footer class="bs-colophon" id="authorSection" aria-label="作者档案、联系方式与页脚">
+        <section class="surface profile-card bs-col-author" aria-label="个人简介">
+          <div class="bs-col-kicker">EDITOR · 个人档案</div>
+          <div class="profile-head">
+            <div class="avatar-ring">
+              <img id="profileAvatarImg" src="./assets/site-logo.png" alt="XXOXOVX 头像" onerror="this.onerror=null;this.src='./assets/site-logo.png';" />
+            </div>
+            <div class="bs-author-meta">
+              <div class="profile-name" id="profileNameEl">XXOXOVX</div>
+              <div class="profile-tags" id="profileTagsEl" hidden></div>
+            </div>
+          </div>
+          <figure class="profile-photo-frame" id="profilePhotoFrame" hidden>
+            <img id="profilePhotoImg" alt="个人照片" loading="lazy" />
+            <figcaption id="profilePhotoCaption"></figcaption>
+          </figure>
+          <div class="info-list bs-info-list" id="profileInfoList">
+            <div class="info-row"><span class="info-key">姓名</span><span class="info-val" id="infoNameVal">SoxMoox</span></div>
+            <div class="info-row"><span class="info-key">性别</span><span class="info-val" id="infoGenderVal">男</span></div>
+            <div class="info-row"><span class="info-key">年龄</span><span class="info-val tabular" id="infoAgeVal">27 岁</span></div>
+          </div>
+        </section>
+
+        <section class="surface contact-card bs-col-contacts" id="contactSection" aria-label="联系方式">
+          <div class="bs-col-kicker">CONTACTS · 联系方式</div>
+          <div class="card-heading">保持联系</div>
+          <div class="contact-list" id="contactListEl"></div>
+        </section>
+
+        <section class="surface footer-card bs-col-meta" aria-label="站点信息">
+          <div>
+            <div class="bs-col-kicker">COLOPHON</div>
+            <div class="brand-title" id="footerTitleEl" style="margin: 8px 0 4px;">XXOXOVX Blog · 数字生活档案</div>
             <div class="hero-sub" id="footerDescEl" style="font-size: 13px;">专注于软路由、网络自动化、云原生 Serverless 架构与极简数字生活记录。</div>
           </div>
           <div class="footer-stats tabular">
-            <span class="stat-pill" id="footerPostCount">4 篇手记</span>
+            <span class="stat-pill" id="footerPostCount">5 篇手记</span>
             <span class="stat-pill" id="footerFeaturedCount">2 篇精选</span>
             <span class="stat-pill" id="footerBadgeEl">Serverless 运行中</span>
           </div>
-        </div>
-        <div class="footer-bottom">
-          <span id="footerCopyrightEl">© 2026 XXOXOVX Blog · All rights reserved</span>
-          <a href="#top" class="back-top">返回顶部 ↑</a>
-        </div>
+          <div class="footer-bottom">
+            <span id="footerCopyrightEl">© 2026 XXOXOVX Blog · All rights reserved</span>
+            <a href="#top" class="back-top">TOP ↑</a>
+          </div>
+        </section>
       </footer>
     </div>
 
@@ -4233,7 +4205,7 @@
       siteTitle: "XXOXOVX  ·  BLOG",
       siteSub: "Notes & Tech",
       heroKicker: "Tech Archive · 2026",
-      heroTitle: "xxoxovx 的个人技术档案",
+      heroTitle: "XXOXOVX 的个人技术档案",
       heroSub: "记录软路由折腾、网络自动化与云原生 Serverless 实践，在纯净通透的秩序感中保持克制而高效的数字生活。",
       avatar: "./assets/site-logo.png",
       profileName: "XXOXOVX",
@@ -5281,6 +5253,12 @@
         return matchCat && matchQuery;
       });
       panelTitleText.textContent = state.filter === "all" ? "最新动态 · 最新发布" : state.filter;
+      const bsEntryCount = document.getElementById("bsEntryCount");
+      if (bsEntryCount) bsEntryCount.textContent = `${String(filtered.length).padStart(2, "0")} ENTRIES`;
+      const bsMetricPosts = document.getElementById("bsMetricPosts");
+      if (bsMetricPosts) bsMetricPosts.textContent = String(POSTS.length).padStart(2, "0");
+      const bsMetricFeatured = document.getElementById("bsMetricFeatured");
+      if (bsMetricFeatured) bsMetricFeatured.textContent = String(POSTS.filter((p) => p.featured).length).padStart(2, "0");
 
       if (filtered.length === 0) {
         articlesGrid.innerHTML = `
@@ -5319,10 +5297,8 @@
           return `
           <article class="article-card swiss-index-row is-entering" style="animation-delay: ${baseDelay + Math.min(idx, 12) * 35}ms" data-id="${escapeHtml(post.id)}" tabindex="0" role="button">
             <span class="article-index-num tabular">${indexNum}</span>
-            <div class="article-index-meta tabular">
-              <span>${escapeHtml(post.date)}</span>
-              <span class="article-tag">${escapeHtml(post.category)}</span>
-            </div>
+            <time class="bs-tt-date tabular">${escapeHtml(post.date)}</time>
+            <span class="bs-tt-cat article-tag tabular">${escapeHtml(post.category)}</span>
             <div class="article-index-body">
               <h3 class="article-card-title">${escapeHtml(post.title)}</h3>
               <p class="article-card-desc">${escapeHtml(post.excerpt)}</p>
