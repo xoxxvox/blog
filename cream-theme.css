@@ -3259,10 +3259,6 @@ html[data-theme="dark"][data-palette="purple"] {
 }
 
 /* === 全屏独立登录页模式（开屏撕裂后进入，登录成功后切入主页） === */
-.auth-gate-header,
-.auth-gate-footer {
-  display: none;
-}
 body.is-auth-gate {
   overflow: hidden;
 }
@@ -3271,8 +3267,7 @@ body.is-auth-gate {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  justify-content: center;
   min-height: 100dvh;
   overflow-y: auto;
   padding: max(20px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
@@ -3289,107 +3284,6 @@ body.is-auth-gate {
   max-width: 960px;
   width: min(960px, 100%);
   margin-block: auto;
-}
-#authModalBackdrop.is-gate-page .auth-gate-header {
-  width: min(1080px, 100%);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--hairline-strong);
-  flex-shrink: 0;
-}
-.auth-gate-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
-.auth-gate-logo {
-  width: 28px;
-  height: 28px;
-  object-fit: cover;
-  border-radius: 4px;
-  flex-shrink: 0;
-}
-.auth-gate-brand-text {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  min-width: 0;
-}
-.auth-gate-brand-title {
-  font-size: 0.875rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  line-height: 1.2;
-  color: var(--text-primary);
-}
-.auth-gate-brand-sub {
-  font-size: 0.75rem;
-  line-height: 1.25;
-  color: var(--text-muted);
-}
-.auth-gate-meta {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  flex-shrink: 0;
-}
-.auth-gate-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-.auth-gate-status i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: var(--positive);
-  display: inline-block;
-}
-.auth-gate-clock {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  letter-spacing: 0.06em;
-}
-.auth-gate-theme-btn {
-  min-height: 36px;
-  padding: 0 12px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  border: 1px solid var(--hairline-strong);
-  background-color: var(--bg-card);
-  color: var(--text-primary);
-  border-radius: 2px;
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
-}
-.auth-gate-theme-btn:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-#authModalBackdrop.is-gate-page .auth-gate-footer {
-  width: min(1080px, 100%);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-top: 14px;
-  border-top: 1px solid var(--hairline);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.05em;
-  color: var(--text-muted);
-  flex-shrink: 0;
 }
 
 /* === 左侧导览区新增：实时统计、最新文章预告、栏目索引 === */
@@ -3535,21 +3429,10 @@ body.is-auth-gate {
 }
 
 @media (max-width: 768px) {
-  .auth-gate-status,
-  .auth-gate-clock,
-  .auth-gate-footer-right,
   .auth-split-metrics,
   .auth-split-latest,
   .auth-split-topics {
     display: none;
-  }
-  #authModalBackdrop.is-gate-page .auth-gate-header {
-    padding-bottom: 10px;
-  }
-  #authModalBackdrop.is-gate-page .auth-gate-footer {
-    justify-content: center;
-    text-align: center;
-    padding-top: 10px;
   }
 }
 
