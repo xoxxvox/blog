@@ -3119,7 +3119,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="./cream-theme.css?v=swiss-basel3" />
+  <link rel="stylesheet" href="./cream-theme.css?v=swiss-basel4" />
 </head>
 <body>
   <canvas id="appleMeshCanvas" aria-hidden="true"></canvas>
@@ -3145,22 +3145,7 @@
       <span class="site-announcement-text" id="siteAnnouncementText"></span>
       <a class="site-announcement-link" id="siteAnnouncementLink" target="_blank" rel="noopener noreferrer" hidden>查看详情 ↗</a>
     </div>
-    <div class="bs-coord-bar tabular">
-      <span>BASEL EDITION · NO. 02 / 2026</span>
-      <span class="bs-coord-clock">
-        <span>BEIJING ·</span>
-        <span class="clock-date" id="digitalDate">----年--月--日</span>
-        <span class="bs-coord-time" id="digitalTime">--:--:--</span>
-        <span>· 晴 12°C</span>
-        <svg class="analog-clock-sr" viewBox="0 0 80 80" aria-hidden="true" hidden>
-          <line id="hourHand" x1="40" y1="40" x2="40" y2="22" />
-          <line id="minuteHand" x1="40" y1="40" x2="40" y2="16" />
-          <line id="secondHand" x1="40" y1="44" x2="40" y2="14" />
-        </svg>
-      </span>
-      <span>SERVERLESS · CLOUDFLARE D1</span>
-    </div>
-    <header class="top-bar bs-masthead">
+    <header class="top-bar bs-masthead is-over-hero" id="siteMasthead">
       <div class="brand" id="brandBtn" tabindex="0" role="button" aria-label="返回首页">
         <div class="brand-icon bs-brand-mark">
           <img id="brandLogoImg" src="./assets/site-logo.png" alt="XXOXOVX Logo" onerror="this.onerror=null;this.src='./assets/site-logo.png';" />
@@ -3290,16 +3275,89 @@
     </header>
 
     <div class="home-page bs-home-page" id="homePage">
-      <!-- Band 1: Asymmetric 7:5 Broadsheet Hero + Inverted Spotlight -->
-      <section class="hero-card bs-hero-band" aria-label="站点概览与精选手记">
+      <!-- 3/4-Screen (75svh) Multi-Plane GPU Parallax Hero -->
+      <section class="bs-parallax-hero" id="bsParallaxHero" aria-label="站点视差头图">
+        <div class="bs-hero-stage" aria-hidden="true">
+          <div class="bs-hero-layer" data-parallax-speed="0.10">
+            <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="bsSkyAlpine" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#141a22"/>
+                  <stop offset="48%" stop-color="#222d39"/>
+                  <stop offset="100%" stop-color="#364452"/>
+                </linearGradient>
+                <radialGradient id="bsSunAlpine" cx="76%" cy="28%" r="36%">
+                  <stop offset="0%" stop-color="#f2dfd0" stop-opacity="0.72"/>
+                  <stop offset="45%" stop-color="#d7b398" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#d7b398" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="1600" height="900" fill="url(#bsSkyAlpine)"/>
+              <rect width="1600" height="900" fill="url(#bsSunAlpine)"/>
+              <circle cx="1216" cy="248" r="38" fill="#f7e9dc" fill-opacity="0.88"/>
+            </svg>
+          </div>
+          <div class="bs-hero-layer" data-parallax-speed="0.24">
+            <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+              <path d="M0 540 L210 430 L390 485 L620 355 L860 460 L1080 320 L1320 420 L1600 340 L1600 900 L0 900 Z" fill="#1c2530"/>
+              <path d="M0 615 C240 540, 440 605, 720 515 C980 430, 1240 535, 1600 455 L1600 900 L0 900 Z" fill="#161e27" fill-opacity="0.88"/>
+            </svg>
+          </div>
+          <div class="bs-hero-layer" data-parallax-speed="0.38">
+            <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+              <path d="M0 680 C280 610, 560 700, 880 620 C1150 555, 1380 640, 1600 580 L1600 900 L0 900 Z" fill="#0d1116"/>
+              <line x1="80" y1="740" x2="1520" y2="740" stroke="#f8f7f3" stroke-opacity="0.12" stroke-width="1"/>
+            </svg>
+          </div>
+        </div>
+        <div class="bs-hero-scrim" aria-hidden="true"></div>
+        <div class="bs-hero-grid-overlay" aria-hidden="true"></div>
+
+        <div class="bs-parallax-fg" id="bsParallaxFg">
+          <div class="bs-coord-bar bs-parallax-meta tabular">
+            <span>BASEL EDITION · NO. 02 / 2026</span>
+            <span class="bs-coord-clock">
+              <span>BEIJING ·</span>
+              <span class="clock-date" id="digitalDate">----年--月--日</span>
+              <span class="bs-coord-time" id="digitalTime">--:--:--</span>
+              <span>· 晴 12°C</span>
+              <svg class="analog-clock-sr" viewBox="0 0 80 80" aria-hidden="true" hidden>
+                <line id="hourHand" x1="40" y1="40" x2="40" y2="22" />
+                <line id="minuteHand" x1="40" y1="40" x2="40" y2="16" />
+                <line id="secondHand" x1="40" y1="44" x2="40" y2="14" />
+              </svg>
+            </span>
+            <span>SERVERLESS · CLOUDFLARE D1</span>
+          </div>
+
+          <div class="bs-parallax-bottom">
+            <div class="bs-parallax-headline">
+              <div class="hero-kicker bs-kicker">
+                <span class="kicker-dot" aria-hidden="true"></span>
+                <span id="heroKickerText">Tech Archive · 2026</span>
+              </div>
+              <h1 class="hero-title bs-hero-title" id="heroTitleEl">XXOXOVX 的个人技术档案</h1>
+              <p class="hero-sub bs-hero-sub" id="heroSubEl">记录软路由折腾、网络自动化与云原生 Serverless 实践，在纯净通透的秩序感中保持克制而高效的数字生活。</p>
+            </div>
+            <div class="bs-parallax-aside">
+              <div class="bs-parallax-hud tabular" aria-hidden="true">
+                <span>PARALLAX</span>
+                <b>0.32×</b>
+                <span>·</span>
+                <b id="bsParallaxProgress">00%</b>
+              </div>
+              <a href="#bsSummaryBand" class="bs-scroll-cue">向下阅读档案 ↓</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 1: Asymmetric 7:5 Broadsheet Summary + Inverted Spotlight -->
+      <section class="hero-card bs-hero-band bs-summary-band" id="bsSummaryBand" aria-label="站点概览与精选手记">
         <div class="bs-hero-left">
           <div>
-            <div class="hero-kicker bs-kicker">
-              <span class="kicker-dot" aria-hidden="true"></span>
-              <span id="heroKickerText">Tech Archive · 2026</span>
-            </div>
-            <h1 class="hero-title bs-hero-title" id="heroTitleEl">XXOXOVX 的个人技术档案</h1>
-            <p class="hero-sub bs-hero-sub" id="heroSubEl">记录软路由折腾、网络自动化与云原生 Serverless 实践，在纯净通透的秩序感中保持克制而高效的数字生活。</p>
+            <div class="bs-col-kicker" style="margin-bottom: 10px;">OVERVIEW · 档案索引</div>
+            <p class="bs-summary-lead">专注软路由、网络自动化与云原生 Serverless 实践，按瑞士时刻表索引归档每一篇技术手记。</p>
           </div>
           <div class="bs-hero-metrics tabular">
             <div><span class="bs-metric-val" id="bsMetricPosts">05</span><span class="bs-metric-lbl">Published Notes</span></div>
@@ -7666,6 +7724,53 @@ async function fetchCurrentUser() {
         syncReaderOpen();
         new MutationObserver(syncReaderOpen).observe(readerEl, { attributes: true, attributeFilter: ["class"] });
       }
+      // 75svh Multi-Plane GPU Parallax Hero Engine (rAF + passive scroll, 0ms past hero)
+      (function initBaselParallaxHero() {
+        const hero = document.getElementById("bsParallaxHero");
+        const fg = document.getElementById("bsParallaxFg");
+        const masthead = document.getElementById("siteMasthead");
+        const homePage = document.getElementById("homePage");
+        const hudProgress = document.getElementById("bsParallaxProgress");
+        if (!hero || !fg) return;
+        const layers = Array.from(hero.querySelectorAll("[data-parallax-speed]"));
+        const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+        let rafPending = false;
+
+        function update() {
+          rafPending = false;
+          const homeVisible = homePage && !homePage.classList.contains("is-hidden");
+          const y = window.scrollY || window.pageYOffset || 0;
+          const h = hero.offsetHeight || 600;
+          if (masthead) {
+            masthead.classList.toggle("is-over-hero", Boolean(homeVisible && y < h - 72));
+          }
+          if (!homeVisible) return;
+          const progress = Math.max(0, Math.min(1, y / h));
+          if (hudProgress) hudProgress.textContent = `${String(Math.round(progress * 100)).padStart(2, "0")}%`;
+          if ((reduced && reduced.matches) || y > h + 40) return;
+
+          for (let i = 0; i < layers.length; i++) {
+            const speed = parseFloat(layers[i].dataset.parallaxSpeed || "0.2");
+            layers[i].style.transform = `translate3d(0, ${(y * speed).toFixed(2)}px, 0)`;
+          }
+          fg.style.transform = `translate3d(0, ${(-y * 0.14).toFixed(2)}px, 0)`;
+          fg.style.opacity = Math.max(0, 1 - progress * 0.72).toFixed(3);
+        }
+
+        function onScroll() {
+          if (!rafPending) {
+            rafPending = true;
+            requestAnimationFrame(update);
+          }
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll, { passive: true });
+        if (homePage) {
+          new MutationObserver(onScroll).observe(homePage, { attributes: true, attributeFilter: ["class"] });
+        }
+        update();
+      })();
+
       try {
         if (!sessionStorage.getItem("xxoxovx_blog_visited")) {
           sessionStorage.setItem("xxoxovx_blog_visited", "1");
