@@ -1655,8 +1655,15 @@ html {
   scroll-padding-block-end: 96px;
   overflow-x: clip;
 }
-@media (hover: hover) and (pointer: fine) {
-  html { scrollbar-gutter: stable; }
+html, body, *, *::before, *::after {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  scrollbar-gutter: auto !important;
+}
+html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
 }
 body {
   font-weight: var(--weight-normal);
@@ -4859,16 +4866,6 @@ html[data-theme="dark"][data-palette="purple"] { --bs-inv-accent: #881d36; }
   z-index: 1;
   pointer-events: none;
   background: linear-gradient(to bottom, rgba(11, 13, 16, 0.44) 0%, rgba(11, 13, 16, 0.1) 28%, rgba(11, 13, 16, 0.24) 60%, rgba(11, 13, 16, 0.8) 100%);
-}
-
-.bs-hero-grid-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  max-width: 1320px;
-  margin-inline: auto;
-  border-inline: 1px solid rgba(248, 247, 243, 0.08);
 }
 
 .bs-parallax-fg {
