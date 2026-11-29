@@ -2115,3 +2115,56 @@ html {
     transform: none !important;
   }
 }
+
+
+/* === Layout Spacing & Padding Fix === */
+.content-panel.surface,
+.content-panel {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+}
+.profile-card {
+  padding: 20px;
+  gap: 16px;
+}
+.contact-card {
+  padding: 18px 20px;
+  gap: 12px;
+}
+.carousel-box {
+  padding: 24px 56px;
+}
+.articles-grid {
+  margin-top: 16px;
+  gap: 12px;
+}
+.article-card.swiss-index-row {
+  padding: 18px 22px;
+  gap: 18px;
+}
+.pagination-bar {
+  padding: 16px 4px 4px;
+}
+.footer-card.surface,
+.footer-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 20px 26px calc(18px + env(safe-area-inset-bottom, 0px));
+}
+@media (max-width: 768px) {
+  .carousel-box {
+    padding: 18px 44px;
+  }
+  .article-card.swiss-index-row {
+    padding: 14px 16px;
+  }
+  .footer-card.surface,
+  .footer-card {
+    padding: 18px 18px calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+}
