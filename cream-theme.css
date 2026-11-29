@@ -4183,10 +4183,10 @@ html[data-theme="dark"][data-palette="purple"] { --bs-inv-accent: #881d36; }
   padding-block-start: 20px !important;
 }
 
-/* Band 4: 3-Column Broadsheet Colophon (Author + Contacts + Site Meta) */
+/* Band 4: 3-Column Broadsheet Colophon (Compact Author + Narrow Contacts + Balanced Site Meta) */
 .bs-colophon {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 400px) minmax(0, 300px) minmax(0, 1fr);
   gap: 32px;
   padding-block-start: 44px;
   margin-block-start: 16px;
@@ -4216,7 +4216,7 @@ html[data-theme="dark"][data-palette="purple"] { --bs-inv-accent: #881d36; }
 }
 
 .bs-col-author {
-  grid-column: span 5;
+  grid-column: auto;
   display: flex;
   flex-direction: column;
   align-items: stretch !important;
@@ -4263,11 +4263,11 @@ html[data-theme="dark"][data-palette="purple"] { --bs-inv-accent: #881d36; }
   line-height: 1.5;
 }
 
-/* Flush-aligned Swiss Editorial Bio Body: 140px portrait locked flush to info table */
+/* Flush-aligned Swiss Editorial Bio Body: 124px portrait locked flush to compact info table */
 .bs-author-body {
   display: grid;
-  grid-template-columns: 140px minmax(0, 1fr);
-  gap: 20px;
+  grid-template-columns: 124px minmax(0, 1fr);
+  gap: 16px;
   align-items: stretch;
   width: 100%;
   flex: 1;
@@ -4279,7 +4279,7 @@ html[data-theme="dark"][data-palette="purple"] { --bs-inv-accent: #881d36; }
 }
 
 .bs-col-author .profile-photo-frame {
-  width: 140px !important;
+  width: 124px !important;
   margin: 0 !important;
   padding: 4px !important;
   border-radius: 0 !important;
@@ -4332,7 +4332,7 @@ html[data-theme="dark"][data-palette="purple"] { --bs-inv-accent: #881d36; }
 }
 
 .bs-col-contacts {
-  grid-column: span 4;
+  grid-column: auto;
   border-inline-start: 1px solid var(--hairline) !important;
   padding-inline-start: 32px !important;
   display: flex;
@@ -4436,7 +4436,7 @@ html[data-theme="dark"][data-palette="purple"] { --bs-inv-accent: #881d36; }
 }
 
 .bs-col-meta {
-  grid-column: span 3;
+  grid-column: auto;
   border-inline-start: 1px solid var(--hairline) !important;
   padding-inline-start: 32px !important;
   display: flex;
@@ -4622,6 +4622,9 @@ html[data-theme="dark"][data-palette="purple"] { --bs-inv-accent: #881d36; }
 
 /* Responsive Rules */
 @media (max-width: 1024px) {
+  .bs-colophon {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .hero-card.bs-hero-band > .bs-hero-left,
   .hero-card.bs-hero-band > .carousel-box.bs-spotlight,
   .bs-col-author,
