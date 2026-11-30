@@ -1313,6 +1313,7 @@ html.keyboard-input *, html.keyboard-input *::before, html.keyboard-input *::aft
   display: none;
 }
 
+<<<<<<< Updated upstream
 
 /* Swiss Editorial Account Settings (#consolePage) */
 .console-container {
@@ -4956,4 +4957,26 @@ html[data-theme="dark"][data-palette="purple"] { --bs-inv-accent: #881d36; }
     right: max(16px, env(safe-area-inset-right, 0px));
     bottom: max(16px, env(safe-area-inset-bottom, 0px));
   }
+=======
+/* Article thumbnails retain 16:10 at every breakpoint. */
+.article-card.swiss-index-row.has-cover {
+  grid-template-columns: 40px 110px clamp(100px, 13vw, 184px) minmax(0, 1fr) 80px;
+  align-items: center;
+}
+.article-index-cover { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 3px; background: var(--bg-subcard); }
+.article-index-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 1000px) and (min-width: 769px) {
+  .article-card.swiss-index-row.has-cover { grid-template-columns: 30px 86px 100px minmax(0, 1fr); gap: 12px; }
+  .has-cover .article-index-action { grid-column: 4; justify-self: start; }
+  .has-cover .article-index-cover { grid-column: 3; grid-row: 1 / 3; }
+  .has-cover .article-index-body { grid-column: 4; grid-row: 1; }
+}
+@media (max-width: 768px) {
+  .article-card.swiss-index-row.has-cover { grid-template-columns: 30px minmax(0, 1fr) clamp(88px, 24vw, 144px); gap: 8px 10px; }
+  .has-cover .article-index-num { grid-column: 1; grid-row: 1; }
+  .has-cover .article-index-meta { grid-column: 2; grid-row: 1; flex-wrap: wrap; }
+  .has-cover .article-index-cover { grid-column: 3; grid-row: 1 / 4; align-self: center; }
+  .has-cover .article-index-body { grid-column: 1 / 3; grid-row: 2; }
+  .has-cover .article-index-action { grid-column: 1 / 3; grid-row: 3; justify-self: start; }
+>>>>>>> Stashed changes
 }

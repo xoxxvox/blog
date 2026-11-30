@@ -3119,7 +3119,11 @@
       }
     }
   </style>
+<<<<<<< Updated upstream
   <link rel="stylesheet" href="./cream-theme.css?v=swiss-basel10" />
+=======
+  <link rel="stylesheet" href="./cream-theme.css?v=article-covers1" />
+>>>>>>> Stashed changes
 </head>
 <body>
   <canvas id="appleMeshCanvas" aria-hidden="true"></canvas>
@@ -5326,6 +5330,14 @@
         </div>`).join("");
     }
 
+    function postCoverUrl(raw) {
+      const value = String(raw || '').trim();
+      if (!value) return '';
+      try {
+        const url = new URL(value, location.href);
+        return ['http:', 'https:', ...(location.protocol === 'file:' ? ['file:'] : [])].includes(url.protocol) ? value : '';
+      } catch { return ''; }
+    }
     function renderArticles() {
       document.getElementById("publicPostsPanel").hidden = false;
       const q = state.query.trim().toLowerCase();
@@ -5376,11 +5388,22 @@
           const seq = startIdx + idx + 1;
           const indexNum = seq < 10 ? `0${seq}` : String(seq);
           const readLabel = post.readTime ? escapeHtml(post.readTime) : "阅读";
+          const showCover = currentProfile?.postCoversEnabled !== false;
+          const defaultCover = postCoverUrl(currentProfile?.defaultPostCover) || './assets/post-cover-default.svg';
+          const coverUrl = postCoverUrl(post.cover) || defaultCover;
           return `
-          <article class="article-card swiss-index-row is-entering" style="animation-delay: ${baseDelay + Math.min(idx, 12) * 35}ms" data-id="${escapeHtml(post.id)}" tabindex="0" role="button">
+          <article class="article-card swiss-index-row ${showCover ? 'has-cover' : ''} is-entering" style="animation-delay: ${baseDelay + Math.min(idx, 12) * 35}ms" data-id="${escapeHtml(post.id)}" tabindex="0" role="button">
             <span class="article-index-num tabular">${indexNum}</span>
+<<<<<<< Updated upstream
             <time class="bs-tt-date tabular">${escapeHtml(post.date)}</time>
             <span class="bs-tt-cat article-tag tabular">${escapeHtml(post.category)}</span>
+=======
+            <div class="article-index-meta tabular">
+              <span>${escapeHtml(post.date)}</span>
+              <span class="article-tag">${escapeHtml(post.category)}</span>
+            </div>
+            ${showCover ? `<div class="article-index-cover"><img src="${escapeHtml(coverUrl)}" data-fallback="${escapeHtml(defaultCover)}" alt="${escapeHtml(post.cover ? post.coverAlt || '' : '')}" width="320" height="200" loading="lazy" decoding="async" /></div>` : ''}
+>>>>>>> Stashed changes
             <div class="article-index-body">
               <h3 class="article-card-title">${escapeHtml(post.title)}</h3>
               <p class="article-card-desc">${escapeHtml(post.excerpt)}</p>
@@ -5392,6 +5415,14 @@
           </article>`;
         }).join("");
 
+      articlesGrid.querySelectorAll('.article-index-cover img').forEach(img => {
+        let fallbackStep = 0;
+        img.addEventListener('error', () => {
+          if (fallbackStep === 0) { fallbackStep++; img.src = img.dataset.fallback; }
+          else if (fallbackStep === 1) { fallbackStep++; img.src = './assets/post-cover-default.svg'; }
+          else { img.style.visibility = 'hidden'; }
+        });
+      });
       articlesGrid.querySelectorAll(".article-card[data-id]").forEach((card) => {
         const open = () => openReader(card.dataset.id);
         card.addEventListener("click", open);

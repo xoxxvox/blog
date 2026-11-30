@@ -1,4 +1,5 @@
 import { isSuperAdmin } from "./_permissions.js";
+import { normalizePostCover, normalizeCoverSettings } from "./_post-covers.js";
 import { json, errorJson, getSessionUser, githubGetFile, githubPutFile, githubDeleteFile } from "./_lib.js";
 
 const POSTS_PATH = "data/posts.json";
@@ -31,6 +32,8 @@ function formatPostMarkdown(post) {
     `readTime: ${esc(post.readTime || "")}`,
     `featured: ${Boolean(post.featured)}`,
     `excerpt: ${esc(post.excerpt || "")}`,
+    `cover: ${esc(post.cover || "")}`,
+    `coverAlt: ${esc(post.coverAlt || "")}`,
     "---",
     "",
     String(post.body || ""),
@@ -92,10 +95,10 @@ export async function onRequestPost({ request, env }) {
       if (!Array.isArray(body.posts)) {
         return errorJson("posts 必须是数组", 400);
       }
-      const nextPosts = body.posts.map((p) => ({
-        ...p,
-        category: normalizeCategory(p.category),
-      }));
+      let nextPosts;
+      try {
+        nextPosts = body.posts.map((p) => normalizePostCover({ ...p, category: normalizeCategory(p.category) }));
+      } catch (err) { return errorJson(err.message || '配图数据无效', 400); }
 
       let prevPosts = [];
       try {
@@ -148,13 +151,16 @@ export async function onRequestPost({ request, env }) {
       if (!body.profile || typeof body.profile !== "object") {
         return errorJson("profile 数据无效", 400);
       }
+      let profile;
+      try { profile = normalizeCoverSettings(body.profile); }
+      catch (err) { return errorJson(err.message || '配图设置无效', 400); }
       await githubPutFile(
         env,
         PROFILE_PATH,
-        JSON.stringify(body.profile, null, 2),
+        JSON.stringify(profile, null, 2),
         `chore(blog): update profile by ${user.username}`
       );
-      return json({ ok: true, profile: body.profile });
+      return json({ ok: true, profile });
     }
 
     return errorJson("未知的保存类型", 400);
