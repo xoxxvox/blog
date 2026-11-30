@@ -3119,11 +3119,7 @@
       }
     }
   </style>
-<<<<<<< Updated upstream
-  <link rel="stylesheet" href="./cream-theme.css?v=swiss-basel10" />
-=======
-  <link rel="stylesheet" href="./cream-theme.css?v=article-covers1" />
->>>>>>> Stashed changes
+  <link rel="stylesheet" href="./cream-theme.css?v=swiss-basel11" />
 </head>
 <body>
   <canvas id="appleMeshCanvas" aria-hidden="true"></canvas>
@@ -5394,16 +5390,9 @@
           return `
           <article class="article-card swiss-index-row ${showCover ? 'has-cover' : ''} is-entering" style="animation-delay: ${baseDelay + Math.min(idx, 12) * 35}ms" data-id="${escapeHtml(post.id)}" tabindex="0" role="button">
             <span class="article-index-num tabular">${indexNum}</span>
-<<<<<<< Updated upstream
             <time class="bs-tt-date tabular">${escapeHtml(post.date)}</time>
             <span class="bs-tt-cat article-tag tabular">${escapeHtml(post.category)}</span>
-=======
-            <div class="article-index-meta tabular">
-              <span>${escapeHtml(post.date)}</span>
-              <span class="article-tag">${escapeHtml(post.category)}</span>
-            </div>
             ${showCover ? `<div class="article-index-cover"><img src="${escapeHtml(coverUrl)}" data-fallback="${escapeHtml(defaultCover)}" alt="${escapeHtml(post.cover ? post.coverAlt || '' : '')}" width="320" height="200" loading="lazy" decoding="async" /></div>` : ''}
->>>>>>> Stashed changes
             <div class="article-index-body">
               <h3 class="article-card-title">${escapeHtml(post.title)}</h3>
               <p class="article-card-desc">${escapeHtml(post.excerpt)}</p>
