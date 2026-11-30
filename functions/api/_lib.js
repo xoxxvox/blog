@@ -261,7 +261,9 @@ export async function githubGetFile(env, filePath) {
   );
   if (res.status === 404) return null;
   if (!res.ok) {
-    throw new Error(`GitHub 读取失败 (${res.status})`);
+    const error = new Error(`GitHub 读取失败 (${res.status})`);
+    error.status = res.status;
+    throw error;
   }
   const data = await res.json();
   const bytes = base64ToBytes(data.content || "");

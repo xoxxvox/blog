@@ -43,16 +43,31 @@ function formatPostMarkdown(post) {
 }
 
 export async function onRequestGet({ request, env }) {
+  function readError(error, path) {
+    const missing = ['GITHUB_TOKEN', 'GITHUB_OWNER', 'GITHUB_REPO'].filter(key => !env[key]);
+    if (missing.length) return { code: 'missing_config', message: `博客 API 缺少环境变量：${missing.join('、')}` };
+    if (error?.status === 401) return { code: 'github_unauthorized', message: 'GitHub 令牌无效或已过期，请更新博客 API 的 GITHUB_TOKEN' };
+    if (error?.status === 403 || error?.status === 429) return { code: 'github_forbidden', message: `GitHub 拒绝读取（HTTP ${error.status}），请检查令牌权限、仓库授权或 API 限额` };
+    if (error?.code === 'missing_file') return { code: 'missing_file', message: `GitHub 未找到 ${path}，请检查 GITHUB_OWNER、GITHUB_REPO、GITHUB_BRANCH、文件路径和令牌的仓库访问权限` };
+    if (error instanceof SyntaxError || error?.code === 'invalid_content') return { code: 'invalid_content', message: `GitHub 的 ${path} 内容格式无效` };
+    return { code: 'github_unavailable', message: `GitHub 暂时无法读取 ${path}，请稍后同步重试` };
+  }
   async function readContent(path) {
+    let failure;
     try {
       const file = await githubGetFile(env, path);
-      if (file) return { value: JSON.parse(file.text), live: true };
-    } catch {}
+      if (!file) throw Object.assign(new Error('missing file'), { code: 'missing_file' });
+      const value = JSON.parse(file.text);
+      if (path === POSTS_PATH ? !Array.isArray(value) : !value || typeof value !== 'object' || Array.isArray(value)) {
+        throw Object.assign(new Error('invalid content'), { code: 'invalid_content' });
+      }
+      return { value, live: true };
+    } catch (error) { failure = readError(error, path); }
     try {
       const response = await env.ASSETS.fetch(new URL(`/${path}`, request.url));
-      if (response.ok) return { value: await response.json(), live: false };
+      if (response.ok) return { value: await response.json(), live: false, error: failure };
     } catch {}
-    return { value: null, live: false };
+    return { value: null, live: false, error: failure };
   }
   const [user, posts, profile] = await Promise.all([
     getSessionUser(request, env),
@@ -72,7 +87,13 @@ export async function onRequestGet({ request, env }) {
     };
   }
   return json(
-    { posts: posts.value, profile: safeProfile, source: posts.live && profile.live ? "github" : "fallback" },
+    {
+      posts: posts.value, profile: safeProfile, source: posts.live && profile.live ? "github" : "fallback",
+      ...(isSuperAdmin(user) ? { contentStatus: {
+        posts: { source: posts.live ? 'github' : 'fallback', error: posts.error || null },
+        profile: { source: profile.live ? 'github' : 'fallback', error: profile.error || null },
+      } } : {}),
+    },
     200,
     { "Cache-Control": "private, no-store", Vary: "Cookie" }
   );

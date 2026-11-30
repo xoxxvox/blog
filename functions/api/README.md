@@ -20,3 +20,11 @@
 - **D1 数据库绑定**：变量名 `DB`
 - **R2 存储桶绑定（推荐）**：变量名 `IMAGES`
 - **环境变量（Secrets）**：`GITHUB_TOKEN`、`GITHUB_OWNER`、`GITHUB_REPO`、`GITHUB_BRANCH`、`ADMIN_INVITE_CODE`、`ADMIN_ORIGIN`（独立后台完整来源，如 `https://admin.xxx.com`）
+
+### 后台提示“博客内容当前为只读”
+
+`GET /api/content` 返回 HTTP 200 不代表 GitHub 连接成功。仅当 `source` 为 `github` 且文章、站点资料均可用时，后台允许保存；`fallback` 代表发布快照，不能用它覆盖仓库中的最新内容。
+
+在部署 **blog API** 的 Cloudflare 项目生产环境中检查 `GITHUB_OWNER`（本仓库为 `xoxxvox`）、`GITHUB_REPO`（`blog`）、`GITHUB_BRANCH`（通常为 `main`）及 `GITHUB_TOKEN`。令牌需获此仓库的 Contents 读写授权，修改环境变量后重新部署，再在后台同步。不要将令牌填进公开的 blog-admin/config.js。
+
+管理员登录后，接口的 `contentStatus.posts` 和 `contentStatus.profile` 分别提供数据来源及经过脱敏的错误原因，区分配置缺失、401、403/429、404 和 JSON 格式异常。游客和普通用户响应不包含这些诊断信息；错误原因不包含令牌或 GitHub 原始错误响应。
